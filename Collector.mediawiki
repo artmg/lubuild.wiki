@@ -1,0 +1,686 @@
+==IN==
+
+http://askubuntu.com/questions/312604/how-do-i-install-xxdiff-in-13-04
+
+
+
+==Shutdown issues==
+
+ "GDBus.Error:org.freedesktop.DBus.Error.NoReply"
+message bus security policy ???
+
+Also restore from hibernate - wifi not active and connot be enabled or disabled!
+
+==Apps==
+
+* Choose a PIM that works well on Lubuntu AND is available on PortableApps.com, 
+as a GUI for editing Private Contacts in WS 
+* Any other than Thunderbird?
+* What about gVim with vCard syntax
+* Open Contacts is Windows only http://www.fonlow.com/opencontacts/Developer/BigPictures.htm
+
+===A3KDu===
+
+* HPLIP
+* XSANE scanner
+* VNC daemon ??
+* Skype
+* "USB Tablet Manager"
+* AVEO PC camera for U2HGCV3P31048 (microscope)
+
+N/A?
+* Legoland (incl compatibility fix and WinCDEmu)
+* 
+
+
+==Desktop==
+
+==Audio==
+
+===PulseAudio===
+Troubleshooting help - http://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/PerfectSetup/
+
+ # Restart Audio
+ # http://askubuntu.com/questions/230888/is-there-another-way-to-restart-ubuntu-12-04s-sound-system-if-pulseaudio-alsa-d 
+ pulseaudio -k && sudo alsa force-reload
+
+
+
+
+==sync==
+
+ rsync -av --delete --inplace /sr/folder/ /dest/folder/
+
+==Disks==
+
+===Rename USB===
+ # Rename USB drive or flash / SD card to change label:
+ # help > https://help.ubuntu.com/community/RenameUSBDrive
+
+===choose Boot Parititon===
+use fdisk to make a partition bootable
+
+e.g.
+ sudo fdisk /dev/sdb
+ # p - print table
+ # a1 - make partition 1 active
+ # p - reprint table
+ # w - write and exit
+
+if that doesn't work use syslinux to install bootloader
+
+ sudo apt-get install syslinux mtools
+
+ syslinux -s /dev/sdc
+
+
+==Apps==
+
+
+===Wine===
+
+ sudo apt-get install wine
+
+ # to get the VERY latest version
+ # credit > http://www.winehq.org/download/ubuntu
+ sudo add-apt-repository ppa:ubuntu-wine/ppa
+ sudo apt-get update
+ sudo apt-get install wine1.5
+
+ # might want to consider adding exec option to fstab/disks
+
+====Wine Shortcuts====
+
+* Create new shortcut
+* browse to file in Windows partition
+* prepend "wine "
+* don't choose an icon
+
+
+====Wine compatibility====
+
+ # on 64 bit systems, you may get 32 bit issues with wine 
+ # to make sure wine is registered as 32 bit
+ # credit > http://askubuntu.com/questions/74690/how-to-install-32-bit-wine-on-64-bit-ubuntu
+
+ export WINEARCH=win32
+ export WINEPREFIX=~/.wine32
+ wine /media/Windows/PortableApps/KeePassPortable/App/keepass/KeePass.exe 
+
+ # first time you run this it will create the wine "prefix" configuration
+ # so will be a little slower
+
+
+===Citrix===
+
+Really struggling here
+ http://askubuntu.com/questions/359864/cannot-install-icaclient-due-to-problem-with-ia32-libs
+ http://ubuntuforums.org/archive/index.php/t-2166020.html
+ http://ubuntuforums.org/archive/index.php/t-1338800.html
+ https://help.ubuntu.com/community/CitrixICAClientHowTo
+ also see section in http://debianhelp.wordpress.com/2012/09/29/to-do-list-after-installing-ubuntu-13-10-aka-saucy-salamander-os/
+
+tried loads of stuff but it still failed to run
+
+did
+    ldd /opt/Citrix/ICAClient/wfcmgr
+and got errors
+	libXp.so.6 => not found
+	libXpm.so.4 => not found
+so
+    sudo apt-get install libXp6:i386
+    sudo apt-get install libXpm4:i386
+
+
+==Desktop==
+===Launchers===
+
+ # alternative means to create programmatically...
+ # EITHER...
+  echo "
+  [Desktop Entry]
+  # etc ...
+  " > ~/.local/share/applications/dropbox.desktop
+ #
+ # OR...
+  cat > ~/.local/share/applications/dropbox.desktop<<EOF
+  [Desktop Entry]
+  # etc ...
+  EOF
+ #
+
+
+ shortcut location
+;current user only
+: ~/.local/share/applications/
+;all users
+: /usr/share/applications
+
+ mkdir ~/.local/share/applications
+
+if should be for all users...
+ cd /usr/share/applications/
+ sudo mv ~/.local/share/applications/dropbox.desktop ./
+ sudo chown --reference=defaults.list dropbox.desktop
+ # sudo chgrp --reference=defaults.list dropbox.desktop
+
+
+===Sessions & Users===
+====Desktop Session settings====
+
+ # Lubuntu session settings (valid at v13.10)
+ # lxsession system DEFAULTS
+ sudo editor /etc/xdg/lxsession/Lubuntu/desktop.conf
+
+ # if the system defaults don't modify behaviour, it might have been overriden in user settings...
+ # sudo editor ~/.config/lxsession/Lubuntu/desktop.conf 
+ # user settings gui
+ # lxsession-default-apps
+
+====Screensaver that allows Switch User====
+''search for other ScreenSaver refs in doc''
+  # credit > https://wiki.archlinux.org/index.php/Xscreensaver#LXDM
+  # credit > https://wiki.archlinux.org/index.php/LXDM#Simultaneous_Users_and_Switching_Users
+
+  echo newLoginCommand: lxdm -c USER_SWITCH | tee -a ~/.xscreensaver
+  cat ~/.xscreensaver
+
+===Environment===
+====Alternative Keyboards====
+credit > http://noobish-nix.blogspot.co.uk/2012/06/how-to-add-and-switch-keyboard-layout.html
+
+ editor ~/.config/lxsession/Lubuntu/autostart
+ @lxkeymap --autostart
+ # http://ubuntuforums.org/showthread.php?t=2130981&p=12644858#post12644858
+
+
+====Accented characters====
+
+Use Hex
+ e.g. CTRL-SHIFT-U e 9 ENTER as 0x00e9 is é
+http://askubuntu.com/questions/32764/using-alt-keycode-for-accents
+
+ Use ComposeKey
+ SHIFT-ALTGR <release> e ' = é
+ https://help.ubuntu.com/community/ComposeKey
+
+===Policy Kit===
+
+freedesktop.org Policy Kit (polkit-1)
+e.g. 
+* Allow all users to add wifi connections
+* "Authentication is required to unlock the encrypted device"
+
+
+====Polkit rules==== 
+ # http://www.freedesktop.org/software/polkit/docs/latest/polkit.8.html
+ # Actions are defined by applications
+ # Rules are how Sys Admins control authorisation
+ # also corroborated by https://wiki.archlinux.org/index.php/Polkit
+ # which suggests the javascript .rules files go under
+ # /usr/share/polkit-1/rules.d   for third parties and
+ # /etc/polkit-1/rules.d   for local configuration
+
+ # sample rules files...
+ # https://gist.github.com/grawity/3886114
+ # https://wiki.mageia.org/en/Useful_polkit_policies
+ 
+ # to allow users to unlock encrypted devices
+ # action id="org.freedesktop.udisks2.encrypted-unlock" 
+ # action id="org.freedesktop.udisks2.encrypted-unlock-system"
+ # or setting up loops
+ # action id="org.freedesktop.udisks2.loop-setup"  
+ # help > http://udisks.freedesktop.org/docs/1.97.0/udisks-polkit-actions.html
+
+ # don't forget some of the risks of allowing regular users to mount...
+ # > http://unix.stackexchange.com/questions/65039/why-does-mount-require-root-privileges
+ # > http://unix.stackexchange.com/questions/32008/mount-an-loop-file-without-root-permission
+ # so consider either picking certain users to extend the privilege to ...
+ # or simply adding any common mounts to fstab
+
+ # this is VERY granular control of what people can do with loops
+ # http://166291.blogspot.co.uk/2013/07/mounting-luks-loopbacks-with-gvfs.html
+
+ 
+
+====polkit actions==== 
+
+ # many examples show modifying the actions, but could these change during updates?
+ # e.g. http://ubuntuforums.org/showthread.php?t=1873477&page=2&p=11780597#post11780597
+ # and https://bugs.launchpad.net/ubuntu/+source/network-manager/+bug/964705/comments/16
+
+ # however action files do allow wildcards so you could ...
+ # permit all users ...   Identity=unix-user:* 
+
+ [All all users to modify network settings without typing password]
+ Identity=unix-user:*
+ Action=org.freedesktop.NetworkManager.settings.modify.system
+ ResultInactive=no
+ ResultActive=yes
+
+ # help > http://www.admin-magazine.com/Articles/Assigning-Privileges-with-sudo-and-PolicyKit
+
+ # OR EVEN...
+ # permit all actions (VERY DANGEROUS!)  Action=*
+ # credit - http://askubuntu.com/questions/98006/how-do-i-prevent-policykit-from-asking-for-a-password
+
+ # nb there is an lxpolkit package but not sure this is yet mainstream
+
+ # also ...
+ man pklocalauthority 
+ # describes the tree including
+ # /etc/polkit-1/localauthority  sub folders such as 30-site.d and 50-local.d which are useful scopes
+ # but these are all .conf files
+
+==Hardware==
+===Audio===
+====Troubleshooting====
+install:
+ pavucontrol pulseaudio
+ blueman
+ (desktop icon)
+ pulseaudio-module-bluetooth
+
+ /etc/pulse/system.pa
+ ### add at the end of the file
+ ### Automatically redirect to newly available sinks
+ load-module module-switch-on-connect
+
+ # credit > http://ubuntuforums.org/showthread.php?t=2069124
+ /etc/bluetooth/audio.conf
+ AutoConnect=true
+
+====Other Sound issues====
+ pulseaudio
+ # gets volume control in panel
+ #  and fn key vol?
+ # what about pavucontrol?
+ # help > https://help.ubuntu.com/community/Lubuntu/Setup#Sound
+
+===Webcam===
+
+ ~/.config/guvcview/video0
+ # force use of PulseAudio (sound API: 0- Portaudio  1- Pulseaudio)
+ snd_api=1
+ # see also - http://www.ideasonboard.org/uvc/
+
+ # for other ideas on troubleshooting odd webcam behaviour google for
+ uvcvideo quirks 
+
+ # some systemwide settings can be changed using modprobe
+ # e.g. 
+ echo 'options uvcvideo quirks=2' | sudo tee -a /etc/modprobe.d/uvcvideo.conf
+ # credit - http://ubuntuhandboo k.org/index.php/2013/10/disable-laptop-camera-ubuntu-13-10-saucy/
+
+ # help - http://kylewilliams.co.za/2009/03/05/getting-the-lenovo-sl300-camera-to-work-on-linux/comment-page-1
+ # see also - http://blog.gmane.org/gmane.linux.drivers.uvc.devel
+ 
+===Network download speed===
+
+ # the fastest ubuntu mirror seems to be kent for the moment
+ wget 'http://www.mirrorservice.org/sites/cdimage.ubuntu.com/cdimage/lubuntu/releases/13.10/release/lubuntu-13.10-desktop-amd64.iso' -O /dev/null
+ # 400-500KB/s is reasonable over wifi, 1MB/s is possible over ethernet
+ # or try germany...
+ wget 'http://mirror.skylink-datacenter.de/ubuntu-releases/13.10/ubuntu-13.10-desktop-amd64.iso' -O /dev/null
+
+ # quite a close sever for browser-based testing
+ x-www-browser http://speedtest.uk.net/
+
+
+
+===Power Management===
+
+====Hibernate with Encrypted swap====
+
+If you have an encrypted swap and want to enable hibernate
+ https://help.ubuntu.com/community/EnableHibernateWithEncryptedSwap
+
+===Laptop===
+
+====turn touchpad off when lid closes====
+ # credit - http://askubuntu.com/questions/91534/disable-touchpad-while-the-lid-is-down
+ /etc/acpi/local/lid.sh.post
+ with the following content:
+
+ export XAUTHORITY=`ls -1 /home/*/.Xauthority | head -n 1`
+ export DISPLAY=":`ls -1 /tmp/.X11-unix/ | sed -e s/^X//g | head -n 1`"
+
+ grep -q closed /proc/acpi/button/lid/*/state
+ xinput set-int-prop 12 "Device Enabled" 8 $?
+
+=====does this go here or in utils/code snippets?=====
+ xinput list|grep pad|grep id=|cut -f 2|cut -f 2 -d =
+ # credit - http://askubuntu.com/questions/290977/grep-how-to-show-only-one-word-after-found-one
+
+===Laptop===
+
+ # edit desktop conf (see Session settings)
+ # [State]
+ # laptop_mode=yes
+ # credit > http://askubuntu.com/a/361286
+
+ # this should also autostart xfce4-power-manager - if not 
+ # power_manager/command=xfce4-power-manager
+ # credit > http://ubuntuforums.org/showthread.php?t=2185546&p=12837478#post12837478
+
+===Laptop lid===
+
+ # lubuntu lid power settings workaround
+ sudo editor /etc/systemd/logind.conf
+ # Set "HandleLidSwitch=ignore"
+ # help > https://bugs.launchpad.net/ubuntu/+source/xfce4-power-manager/+bug/1222021
+
+ # deprecated
+ # kit for power management on laptop, as alternative to little tweaks all over the place
+ # sudo apt-get install laptop-mode-tools
+
+
+
+
+
+==Devices==
+===Android Tools===
+ # android tools now in main repo
+ # sudo add-apt-repository ppa:nilarimogard/webupd8
+ sudo apt-get install android-tools-adb android-tools-fastboot
+
+access android app private files internal storage over adb without rooting:
+ http://blog.shvetsov.com/2013/02/access-android-app-data-without-root.html
+
+
+==LiveUSB==
+
+====startup disk creator troubleshooting====
+If you are having issues with usb-creator-gtk crashing, 
+then ensure that your FAT partition covers the whole disk 
+(no small empty slice at the beginning)
+
+===Alternative to Live USB for regular use===
+If you always use a Live USB in the same PC, then there is no advantage. 
+Also, there are restictions using encrypted home with Live USB
+
+In this case we have an 8GB USB and a PC with 8GB RAM.
+
+The only use for Swap here would be hibernate - consider setting later using parition on HDD
+* Launch Install from other USB as Live
+* Plug in USB during install
+* Choose entire volume as root and reformat
+* accept "no swap?" dialog and choose to Continue
+* Enter computer name e.g. ALUH (Art Lubuntu Usb HP)
+* Encrypt my home folder - failed with error ???? - unselected
+
+
+Later, to enable hiberate, we need a swap = GB RAM, preferably encrypted
+ # help - https://help.ubuntu.com/community/SwapFaq
+
+
+
+
+===Live Persistent====
+
+
+
+Once CDROM is remounted as RW add to File Mgr as Places
+ Browse to		Add Bookmark as 
+ /cdrom		ALLP root
+ /cdrom/Media/In.various		ALLP.IN
+
+
+
+====Safe User====
+
+* Create a new user account and choose to encrypt the home folder
+* Use a strong passphrase as the user logon password, as this is the key who's entropy determines the strength of the encryption against brute force
+
+With previous versions it was much harder - here are some notes for posterity
+
+uses pam_mount to authenticate the user and use their password to mount the cryptoloop device
+ http://blog.felipe-alfaro.com/2006/08/19/encrypted-home-on-ubuntu-using-cryptoloop/
+
+using pam_mount to encrpyt at a block file with LUKS or alternatively file by file with ecryptfs (the way the ubuntu encrypts user homes) - http://www.mayrhofer.eu.org/encrypted-home-dirs - EncFS may be a file-level alternative
+
+Background on Ubuntu Encryption - mentions some of the folders that may contain sensitive data outside of the home folder - https://help.ubuntu.com/community/EncryptedFilesystemHowto
+
+To later see the contents of the encrypted home from elsewhere...
+ http://askubuntu.com/questions/238047/how-do-i-mount-an-encrypted-home-directory-on-another-ubuntu-machine
+ https://help.ubuntu.com/community/EncryptedPrivateDirectory#Live_CD_method_of_opening_a_encrypted_home_directory
+
+See Hardware for enabling hibernate with encrypted swap
+
+====Ubuntu Live Persisent Encrypted Home====
+
+
+Q? Can the new user have a mount passphrase without needing a user login password?
+
+G?: ecryptfs FAQ
+
+G?: persistent casper ecryptfs encrypted home 
+
+G?: Subject: [Bug 545570] Re: Oops when mounting ecryptfs on
+persistent live usb	system - msg#64799
+
+!!!!!!!!!
+ https://bugs.launchpad.net/ecryptfs/+bug/1021376
+"mount: Operation not permitted" on every login or after ecryptfs-mount-private on persistent USB
+
+!!!!!!!!!!
+ http://web.archiveorange.com/archive/v/PqQ0RHxJfbrKzoNQuG6E
+[NEW] Oops when mounting ecryptfs on persistent live usb system 
+
+?????????
+ http://ubuntuforums.org/archive/index.php/t-1882157.html
+
+
+ http://forumarray.com/ubuntu-home-directory-not-decrypting-on-login-1004-ecryptfs-668050
+CRAP aggregator, but has similar Qs as mine for more learning
+
+
+ https://help.ubuntu.com/community/EncryptedHome
+ABOUT 
+
+ http://bodhizazen.net/Tutorials/Ecryptfs/
+LOADS ABOUT encrypted homes, put SIMPLY
+
+e.g. How to use F6 Esc to add 'user-setup/encrypt-home=true' during a Full Install 
+
+
+ http://askubuntu.com/questions/239503/how-to-log-in-after-logout-in-l-ubuntu-live-persistent-usb
+States that Lubuntu 12.10 used and new user added, and only issue was that couldn't log BACK on with builtin (lubuntu) account unless rebooted
+
+ http://ubuntuforums.org/showthread.php?t=1702816
+mentions CLI for creating encrypted homed user requires ecryptfs-utils and is...
+    sudo adduser --encrypt-home username
+
+to encrypt later use ecryptfs-migrate-home   - doh!
+
+ http://blog.dustinkirkland.com/2011/04/introducing-ecryptfs-recover-private.html
+and run 'sudo ecryptfs-recover-private' from LiveUSB to recover data from encrypted home 
+
+ https://wiki.ubuntu.com/LiveUsbPendrivePersistent
+explains how to partition USB stick for Persistent Live in early ubuntu versions - may give some ideas if encrypted home cannot go inside casper drive
+
+ http://members.iinet.net/~herman546/p19.html
+Blow-by-blow how to install ubuntu to a USB drive with encryption (full installation and full encryption)
+
+ http://manpg.es/ecryptfs-setup-swap
+If you want to encrypt swap use  ecryptfs-setup-swap to alter /etc/fstab and /etc/crypttab that ensure your swap space is encrypted at every boot
+
+ https://help.ubuntu.com/community/EncryptedFilesystemsOnRemovableStorage
+using cryptsetup to encrypt whole filesystems - not much use :(
+
+ http://ubuntuforums.org/showthread.php?t=1014968&p=6466219#post6466219
+mentions that setting a password for the live session user makes the account unusable - this is aimed at the auto session user but may apply to others in persistent live?? Unfortunately no explanation is given :(
+
+
+ http://shallowsky.com/blog/linux/install/ubuntu-persistent-live-cd.html
+Vague mention of issues with password entry when creating users in Ubuntu Oneric
+
+ research - http://shallowsky.com/blog/linux/install/ubuntu-persistent-live-cd.html
+Vague mention of issues with password entry when creating users in Ubuntu Oneric
+
+
+====Windows Conversion====
+(just after Wine...)
+
+  # convert Outlook PST mailbox file into VCards and other files containing the data from each mailbox folder
+  readpst
+  # consider also pst-utils?
+
+
+===Security or Troublehooting?===
+====Scan for Viruses====
+''gather disparate parts from around doc''
+
+ # credit > https://help.ubuntu.com/community/ClamAV
+ sudo apt-get install clamav 
+ sudo freshclam
+
+ clamscan -r -i /media/MyDrive/
+
+
+ # AVG Free Linux DEB 
+ # search on site and install .deb
+ # credit > http://forums.avg.com/gb-en/avg-forums?sec=thread&act=show&id=218426
+
+ sudo avgupdate
+
+ sudo avgscan /media/MyDrive -a -H -c --ignerrors
+
+
+==Services==
+
+===Sharing Folders===
+
+ # to share folders locally use bindfs to mount a location in different places
+ sudo apt-get install bindfs
+ # help > https://help.ubuntu.com/community/Bindfs-SharedDirectoryLocalUsers
+
+ # use symlinks if you want it to appear elsewhere for the other users
+ # .e.g. ...
+ ln -s -T /home/shared /home/username/Documents/Pictures
+
+===Smartphone Media Remote===
+
+* http://www.unifiedremote.com/3
+* also http://www.openremote.org/
+* sshmote
+* what about plex or xbmc?
+* gmote?
+
+==Encrypted Volumes==
+
+ # current instructions are
+ #  cryptsetup -c aes-xts-plain -s 512 luksFormat
+ # for new volumes consider
+ # PBKDF2-sha256 aes-xts
+
+ # plain dm-crypt might not be so useful - see plain vs LUKS section
+ # http://code.google.com/p/cryptsetup/wiki/FrequentlyAskedQuestions
+ # 
+
+ mkdir ~/bin
+ cat <<-EOF! > ~/bin/volumes_open.sh
+ #!/bin/bash
+ sudo losetup /dev/loop0 /media/Windows/Wallet/ws.vol
+ sudo losetup /dev/loop1 /media/Windows/Wallet/jtb.vol
+ EOF!
+ cat <<-EOF! > ~/bin/volumes_close.sh
+ #!/bin/bash
+ sudo losetup -d /dev/loop0
+ sudo losetup -d /dev/loop1
+ EOF!
+ chmod +x ~/bin/volumes_open.sh
+ chmod +x ~/bin/volumes_close.sh
+ cat <<-EOF! > ~/Desktop/Volumes_Open.desktop
+ [Desktop Entry]
+ Encoding=UTF-8
+ Type=Application
+ Name=Volumes_Open
+ Exec=${HOME}/bin/volumes_open.sh
+ Terminal=true
+ EOF!
+ cat <<-EOF! > ~/Desktop/Volumes_Close.desktop
+ [Desktop Entry]
+ Encoding=UTF-8
+ Type=Application
+ Name=Volumes_Close
+ Terminal=true
+ Exec=${HOME}/bin/volumes_close.sh
+ EOF!
+
+
+
+==Troubleshooting==
+
+===Computer hardware===
+ # check the BIOS version
+ sudo dmidecode -s bios-version
+
+===OS Architecture===
+
+ # Detect Processor Arch
+ uname -m
+ # i686 = 32-bit
+ # x86_64 = 64-bit
+
+===Shell===
+ which shell and version?
+ which $0 && $0 --version
+ # http://wiki.ubuntu-it.org/Programmazione/LinguaggioBash
+
+===Log Files===
+
+logs are in
+ /var/log/
+
+if you want to force rotation then check there is a .conf file in
+ /etc/logrotate.d/
+and run (e.g.)
+ logrotate -df /etc/logrotate.d/rsyslog
+to see what would happen then
+ sudo logrotate -f /etc/logrotate.d/rsyslog
+to force rotation
+
+===OS Boot Repair===
+ help > http://paste.ubuntu.com/1606498/
+
+===Issues with hibernate or suspend===
+
+ # credit - https://bugs.launchpad.net/ubuntu/+source/lubuntu-default-settings/+bug/961122
+ sudo pm-hibernate
+
+ # https://bugs.launchpad.net/ubuntu/+source/systemd-shim/+bug/1184262
+ sudo gdbus call -y -d org.freedesktop.login1 -o /org/freedesktop/login1 -m org.freedesktop.login1.Manager.Suspend true
+
+ # see also https://bugs.launchpad.net/ubuntu/+source/ubuntu-docs/+bug/1241786
+
+some log items indicate screen driver issues - check whether on open source or proprietary drivers
+
+===Issues after waking from hibernate or suspend===
+
+====Network====
+
+ # credit - http://askubuntu.com/questions/365112/lubuntu-13-10-laptop-loses-wireless-after-sleep
+ # sudo not required :)
+ nmcli nm sleep false
+
+ # https://bugs.launchpad.net/ubuntu/+source/systemd-shim/+bug/1184262
+ sudo restart network-manager
+ # or   sudo killall NetworkManager
+ # and this article may have a bugfix to help
+
+ # cat <<-EOF! > ~/.local/share/applications/Wake_up_Wifi.desktop
+ cat <<-EOF! | sudo tee /usr/share/applications/Wake_up_Wifi.desktop
+ [Desktop Entry]
+ Type=Application
+ Name=Wake up Wifi
+ Exec=nmcli nm sleep false
+ Terminal=false
+ Categories=System;
+ Icon=nm-signal-50
+ EOF!
+
+====PulseAudio====
+ # Restart Audio
+ # http://askubuntu.com/questions/230888/is-there-another-way-to-restart-ubuntu-12-04s-sound-system-if-pulseaudio-alsa-d 
+ pulseaudio -k && sudo alsa force-reload
