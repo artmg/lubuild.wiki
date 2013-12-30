@@ -1,4 +1,12 @@
 ==From Collector==
+
+===Default Apps===
+
+Update-Alternatives
+
+x-www-browser
+
+
 ===Launchers===
 
  # alternative means to create programmatically...
