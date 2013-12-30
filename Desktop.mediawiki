@@ -1,0 +1,140 @@
+==From Collector==
+===Launchers===
+
+ # alternative means to create programmatically...
+ # EITHER...
+  echo "
+  [Desktop Entry]
+  # etc ...
+  " > ~/.local/share/applications/dropbox.desktop
+ #
+ # OR...
+  cat > ~/.local/share/applications/dropbox.desktop<<EOF
+  [Desktop Entry]
+  # etc ...
+  EOF
+ #
+
+
+ shortcut location
+;current user only
+: ~/.local/share/applications/
+;all users
+: /usr/share/applications
+
+ mkdir ~/.local/share/applications
+
+if should be for all users...
+ cd /usr/share/applications/
+ sudo mv ~/.local/share/applications/dropbox.desktop ./
+ sudo chown --reference=defaults.list dropbox.desktop
+ # sudo chgrp --reference=defaults.list dropbox.desktop
+
+
+===Sessions & Users===
+====Desktop Session settings====
+
+ # Lubuntu session settings (valid at v13.10)
+ # lxsession system DEFAULTS
+ sudo editor /etc/xdg/lxsession/Lubuntu/desktop.conf
+
+ # if the system defaults don't modify behaviour, it might have been overriden in user settings...
+ # sudo editor ~/.config/lxsession/Lubuntu/desktop.conf 
+ # user settings gui
+ # lxsession-default-apps
+
+====Screensaver that allows Switch User====
+''search for other ScreenSaver refs in doc''
+  # credit > https://wiki.archlinux.org/index.php/Xscreensaver#LXDM
+  # credit > https://wiki.archlinux.org/index.php/LXDM#Simultaneous_Users_and_Switching_Users
+
+  echo newLoginCommand: lxdm -c USER_SWITCH | tee -a ~/.xscreensaver
+  cat ~/.xscreensaver
+
+===Environment===
+====Alternative Keyboards====
+credit > http://noobish-nix.blogspot.co.uk/2012/06/how-to-add-and-switch-keyboard-layout.html
+
+ editor ~/.config/lxsession/Lubuntu/autostart
+ @lxkeymap --autostart
+ # http://ubuntuforums.org/showthread.php?t=2130981&p=12644858#post12644858
+
+
+====Accented characters====
+
+Use Hex
+ e.g. CTRL-SHIFT-U e 9 ENTER as 0x00e9 is é
+http://askubuntu.com/questions/32764/using-alt-keycode-for-accents
+
+ Use ComposeKey
+ SHIFT-ALTGR <release> e ' = é
+ https://help.ubuntu.com/community/ComposeKey
+
+===Policy Kit===
+
+freedesktop.org Policy Kit (polkit-1)
+e.g. 
+* Allow all users to add wifi connections
+* "Authentication is required to unlock the encrypted device"
+
+
+====Polkit rules==== 
+ # http://www.freedesktop.org/software/polkit/docs/latest/polkit.8.html
+ # Actions are defined by applications
+ # Rules are how Sys Admins control authorisation
+ # also corroborated by https://wiki.archlinux.org/index.php/Polkit
+ # which suggests the javascript .rules files go under
+ # /usr/share/polkit-1/rules.d   for third parties and
+ # /etc/polkit-1/rules.d   for local configuration
+
+ # sample rules files...
+ # https://gist.github.com/grawity/3886114
+ # https://wiki.mageia.org/en/Useful_polkit_policies
+ 
+ # to allow users to unlock encrypted devices
+ # action id="org.freedesktop.udisks2.encrypted-unlock" 
+ # action id="org.freedesktop.udisks2.encrypted-unlock-system"
+ # or setting up loops
+ # action id="org.freedesktop.udisks2.loop-setup"  
+ # help > http://udisks.freedesktop.org/docs/1.97.0/udisks-polkit-actions.html
+
+ # don't forget some of the risks of allowing regular users to mount...
+ # > http://unix.stackexchange.com/questions/65039/why-does-mount-require-root-privileges
+ # > http://unix.stackexchange.com/questions/32008/mount-an-loop-file-without-root-permission
+ # so consider either picking certain users to extend the privilege to ...
+ # or simply adding any common mounts to fstab
+
+ # this is VERY granular control of what people can do with loops
+ # http://166291.blogspot.co.uk/2013/07/mounting-luks-loopbacks-with-gvfs.html
+
+ 
+
+====polkit actions==== 
+
+ # many examples show modifying the actions, but could these change during updates?
+ # e.g. http://ubuntuforums.org/showthread.php?t=1873477&page=2&p=11780597#post11780597
+ # and https://bugs.launchpad.net/ubuntu/+source/network-manager/+bug/964705/comments/16
+
+ # however action files do allow wildcards so you could ...
+ # permit all users ...   Identity=unix-user:* 
+
+ [All all users to modify network settings without typing password]
+ Identity=unix-user:*
+ Action=org.freedesktop.NetworkManager.settings.modify.system
+ ResultInactive=no
+ ResultActive=yes
+
+ # help > http://www.admin-magazine.com/Articles/Assigning-Privileges-with-sudo-and-PolicyKit
+
+ # OR EVEN...
+ # permit all actions (VERY DANGEROUS!)  Action=*
+ # credit - http://askubuntu.com/questions/98006/how-do-i-prevent-policykit-from-asking-for-a-password
+
+ # nb there is an lxpolkit package but not sure this is yet mainstream
+
+ # also ...
+ man pklocalauthority 
+ # describes the tree including
+ # /etc/polkit-1/localauthority  sub folders such as 30-site.d and 50-local.d which are useful scopes
+ # but these are all .conf files
+
