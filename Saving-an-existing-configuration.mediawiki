@@ -1,0 +1,25 @@
+This is a list of files you may wish to back up before doing a full re-install (just in case you need to bring them forward, rather than recreating them from scratch)
+
+===etc===
+many system-wide config files are in /etc/ 
+;/etc/fstab
+:filesystems to automount
+;/etc/passwd
+:system users
+;/etc/shadow
+:user passwords
+;/etc/group
+:group membership
+;/etc/sudoers
+:admins
+;/etc/hostname
+:
+;/etc/hosts
+:
+
+===var===
+
+;/var/www/
+:apache web root
+
+ # credit > http://askubuntu.com/questions/9135/best-way-to-backup-all-settings-list-of-installed-packages-tweaks-etc
