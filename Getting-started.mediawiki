@@ -6,3 +6,7 @@ Assuming you are going to be contributing at the same time as using the '''lubui
  # git config --global user.email newuser@example.com
  git clone https://github.com/artmg/lubuild.git
  git clone https://github.com/artmg/lubuild.wiki.git
+
+===refresh with updates===
+
+ # git pull ''what options?
