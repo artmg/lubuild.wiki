@@ -22,4 +22,5 @@ many system-wide config files are in /etc/
 ;/var/www/
 :apache web root
 
+===package lists and sources===
  # credit > http://askubuntu.com/questions/9135/best-way-to-backup-all-settings-list-of-installed-packages-tweaks-etc
