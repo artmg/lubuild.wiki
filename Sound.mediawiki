@@ -1,0 +1,15 @@
+Two pieces of software are frequently mentioned in relation to sound configuration on Linux, especially Ubuntu derivatives:
+* ALSA
+* PulseAudio
+It can be very useful to understand how they differ, how they ''can'' compliment each other, and how applications could or should interact with one or both of them, so here's a ''really'' quick intro the architecture of sound systems on operating systems, including Ubuntu-flavoured Linux.
+==The Sound Stack==
+Sound is produced or recorded by pieces of hardware called sound cards. Applications want to use these to make or pick up sounds, and fortunately modern operating systems offer layers to make it easier for apps to communicate with the hardware
+; Sound card
+: The device that converts digital audio streams into audible signals and back again. Even though it's a physical bit of kit, it still runs software. 
+; Sound driver
+: A component of the operating system kernel that communicates directly with a variety of different sound cards from different manufacturers
+; Sound mixer
+: a piece of software that facilitates the communication between multiple sound devices, and allows users to choose levels, settings, defaults etc, often through a nice graphical interface
+; Application
+: the software that gives the features that people actually want to use, like playing discs, recording sounds, sequencing music scores or talking to each other across continents.
+Each of these bits of software sits ''on top of the lower layer'', so together these layers are referred to as a ''stack''.
