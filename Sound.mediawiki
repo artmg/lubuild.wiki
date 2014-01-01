@@ -13,3 +13,11 @@ Sound is produced or recorded by pieces of hardware called sound cards. Applicat
 ; Application
 : the software that gives the features that people actually want to use, like playing discs, recording sounds, sequencing music scores or talking to each other across continents.
 Each of these bits of software sits ''on top of the lower layer'', so together these layers are referred to as a ''stack''.
+==Ubuntu sound software==
+So now you know about the layers in the sound stack, you will understand the differentiation, that '''ALSA''' is a '''sound driver''' and '''PulseAudio''' is a '''sound mixer'''. And now you can begin to see how they might compliment each other.
+
+ALSA stands for '''Advanced Linux Sound Architecture''' and replaced ''OSS'' as the default sound driver in the Linux kernel. See the [http://en.wikipedia.org/wiki/Advanced_Linux_Sound_Architecture wikipedia article] or the [http://www.alsa-project.org/ developers' site] if you want to read more.
+
+PulseAudio is the sound mixer (also called a ''sound server'') that ships by default in Ubuntu and many derivatives. See the [http://en.wikipedia.org/wiki/PulseAudio wikipedia article] or the [http://www.freedesktop.org/wiki/Software/PulseAudio/ developers' site] if you want to read more.
+
+So PulseAudio makes it easier for users to control multiple sound devices in their computer, using ALSA to communicate with each of them. However in some cases adding this extra layer can complicate matters for developers of application software, and as versions and features are upgraded, incompatibilities can creep in. Therefore there are some troubleshooting guides that recommend suspending or removing PulseAudio is the simplest way to make applications work, allowing them to communicate directly with the lower-lever ALSA sound driver. Although this removes some of the useful features of the PulseAudio mixer, applications are what users really want to use, and if cutting PulseAudio out of the equation is a quick way to make an application work, then this sacrifice may be worthwhile. 
