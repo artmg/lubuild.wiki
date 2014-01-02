@@ -19,6 +19,22 @@ as a GUI for editing Private Contacts in WS
 * What about gVim with vCard syntax
 * Open Contacts is Windows only http://www.fonlow.com/opencontacts/Developer/BigPictures.htm
 
+===Alternative music players===
+Audacious works but not great interface for finding tracks in big library
+* LXMusic might be too simple as well
+* Banshee does it out of the box
+* VLC might be getting into album art browsing
+* Clementine has strong fan base
+* Musique is lightweight and QT-based
+* did YaRock continue developing?
+* Rhythmbox is commonly used
+** Cover Art is still a Third party plug in:
+*** sudo add-apt-repository ppa:fossfreedom/rhythmbox-plugins
+*** sudo apt-get update && sudo apt-get install rhythmbox-plugin-coverart-browser
+** can preset library using gsettings set org/gnome/rhythmbox/rhythmdb locations or similar
+** https://help.ubuntu.com/community/Rhythmbox#Multiple_Library_Directories
+
+
 ===A3KDu===
 
 * HPLIP
