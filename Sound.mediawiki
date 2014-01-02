@@ -27,3 +27,7 @@ Therefore there are some troubleshooting guides that recommend suspending or rem
 Alternative solutions could be installing another sound mixer, like [http://jackaudio.org/ JACK] (see also [http://en.wikipedia.org/wiki/JACK_Audio_Connection_Kit article]), or configuring the application and/or PulseAudio to work together in harmony, or even hoping the next upgrade to the OS or the application includes sufficient bugfixes to make the issue disappear. 
 
 However some people might find the ''quick fix'' of removing the sound mixer appealing. And some of the user features of sound mixers may still be available via '''dmix''' (an ALSA plugin), '''qasmixer''', or another mixer that is highly integrated into ALSA itself.
+
+==Troubleshooting links==
+* https://help.ubuntu.com/community/SoundTroubleshootingProcedure
+* https://wiki.ubuntu.com/Audio
