@@ -129,6 +129,11 @@ so
     sudo apt-get install libXp6:i386
     sudo apt-get install libXpm4:i386
 
+===Uninstall===
+
+if you have installed a .deb package then use this to remove it and any dependencies
+ sudo dpkg -r package.deb
+ sudo apt-get autoremove
 
 ==Hardware==
 ===Audio===
