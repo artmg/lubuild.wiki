@@ -1,4 +1,3 @@
-
 ==Manual bits==
 after running the application install scripts, there are some configs that can be easier by hand
 
