@@ -28,6 +28,9 @@ Alternative solutions could be installing another sound mixer, like [http://jack
 
 However some people might find the ''quick fix'' of removing the sound mixer appealing. And some of the user features of sound mixers may still be available via '''dmix''' (an ALSA plugin), '''qasmixer''', or another mixer that is highly integrated into ALSA itself.
 
+===Links===
+There is an alternative summary of this in a comment in [http://tuxradar.com/content/how-it-works-linux-audio-explained#comment-7448 this article] and the article at the top goes into plenty more detail.
+  
 ==Troubleshooting links==
 * https://help.ubuntu.com/community/SoundTroubleshootingProcedure
 * https://wiki.ubuntu.com/Audio
