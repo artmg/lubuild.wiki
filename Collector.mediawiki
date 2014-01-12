@@ -193,6 +193,13 @@ install:
 
  # help - http://kylewilliams.co.za/2009/03/05/getting-the-lenovo-sl300-camera-to-work-on-linux/comment-page-1
  # see also - http://blog.gmane.org/gmane.linux.drivers.uvc.devel
+
+sudo apt-get remove uvcdynctrl
+# stops PC becoming totally unusable when 
+# /var/log/uvcdynctrl-udev.log grows to fill disk
+# credit > https://bugs.launchpad.net/ubuntu/+source/libwebcam/+bug/811604
+
+
  
 ===Network download speed===
 
