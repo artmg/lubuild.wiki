@@ -155,3 +155,11 @@ e.g.
  # /etc/polkit-1/localauthority  sub folders such as 30-site.d and 50-local.d which are useful scopes
  # but these are all .conf files
 
+==Background==
+
+The '''User Privileges''' in the ''Users & Groups'' GUI '''users-admin''' actually refer to groups of which they are made members.
+
+To see which groups the initial install user was put into use
+
+ sudo grep user-setup /var/log/installer/syslog
+ # help and credit - http://askubuntu.com/questions/219083/
