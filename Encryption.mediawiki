@@ -1,4 +1,3 @@
-
 ==Encrypted Volumes==
 
 ===Using Existing Volumes===
@@ -42,8 +41,14 @@
  Exec=${HOME}/bin/volumes_close.sh
  EOF!
 
-== Encrypted Home Folders ==
+== Utilities ==
 
+=== Generate Password ===
+
+ # generate pwd
+ apg -m 16 -s
+
+== Encrypted Home Folders ==
 
 ====Safe User====
 
