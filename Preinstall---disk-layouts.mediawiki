@@ -1,6 +1,13 @@
+==Disks==
+
+===Rename USB===
+ # Rename USB drive or flash / SD card to change label:
+ # help > https://help.ubuntu.com/community/RenameUSBDrive
+
+==Layouts==
 Here are some sample disk layouts depending on your needs
 
-==ALUT==
+===ALUT===
 Objectives: 
 * Full App suite install
 * Permanent install (not LiveUSB) to permit use of encrypted home
@@ -16,4 +23,24 @@ Using '''32GB flash drive'''
 NB: there is an additional pretty large SWAP on host PC home drive which may be better for hibernate, however may not be available if running on other PCs
 
 Install with generic build user, add real users with encrypted homes later
+
+== Troubleshooting==
+
+see '''boot-repair''' for great and powerful GUI
+
+===choose Boot Parititon===
+use fdisk to make a partition bootable
+
+e.g.
+ sudo fdisk /dev/sdb
+ # p - print table
+ # a1 - make partition 1 active
+ # p - reprint table
+ # w - write and exit
+
+if that doesn't work use syslinux to install bootloader
+
+ sudo apt-get install syslinux mtools
+
+ syslinux -s /dev/sdc
 
