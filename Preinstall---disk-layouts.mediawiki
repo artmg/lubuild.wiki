@@ -1,0 +1,19 @@
+Here are some sample disk layouts depending on your needs
+
+==ALUT==
+Objectives: 
+* Full App suite install
+* Permanent install (not LiveUSB) to permit use of encrypted home
+* Allow multi-OS media transfers
+
+Using '''32GB flash drive'''
+
+*  8GB Ext4 / root for os & app installs
+*  2GB swap and hibernate
+*  6GB Ext4 /home 
+* 16GB FAT  for media transfer
+
+NB: there is an additional pretty large SWAP on host PC home drive which may be better for hibernate, however may not be available if running on other PCs
+
+Install with generic build user, add real users with encrypted homes later
+
