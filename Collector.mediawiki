@@ -4,15 +4,6 @@
 ==OUT==
 
 
-== Sample Desktop icon commands ==
-  cat <<-EOF! > ~/.local/share/applications/Wake_up_Wifi.desktop
-  [Desktop Entry]
-  EOF!
-
-  cat <<-EOF! | sudo tee /usr/share/applications/wake-up-wifi.desktop
-  [Desktop Entry]
-  EOF!
-
 
 ==Shutdown issues==
 
