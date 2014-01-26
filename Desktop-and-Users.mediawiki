@@ -1,20 +1,4 @@
-==Users==
-
- NEWUSER=''<username>''
- # If the user needs to have admin privilege they must be a ''sudoer''
- groups $NEWUSER
-
- sudo adduser $NEWUSER sudo
- # credit - http://askubuntu.com/questions/7477/
-
 ==From Collector==
-
-===Default Apps===
-
-Update-Alternatives
-
-x-www-browser
-
 
 ===Launchers===
 
@@ -33,7 +17,17 @@ x-www-browser
  #
 
 
- shortcut location
+==== Sample Desktop icon commands ====
+  cat <<-EOF! > ~/.local/share/applications/Wake_up_Wifi.desktop
+  [Desktop Entry]
+  EOF!
+
+  cat <<-EOF! | sudo tee /usr/share/applications/wake-up-wifi.desktop
+  [Desktop Entry]
+  EOF!
+
+
+==== shortcut location ====
 ;current user only
 : ~/.local/share/applications/
 ;all users
