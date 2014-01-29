@@ -2,7 +2,8 @@
 
 ===Laptop===
 
- # edit desktop conf (see [Desktop_Session_settings](https://github.com/artmg/lubuild/wiki/Desktop-and-Users#wiki-Desktop_Session_settings) [Session settings|Desktop and Users]] #wiki-Desktop_Session_settings )
+(see [[Desktop and Users#wiki-Desktop_Session_settings|Session settings]])
+ # edit desktop conf 
  # [State]
  # laptop_mode=yes
  # credit > http://askubuntu.com/a/361286
