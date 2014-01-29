@@ -1,9 +1,7 @@
-===Laptop===
+==Laptop Mode==
 
-===Laptop===
-
-(see [[Desktop and Users#wiki-Desktop_Session_settings|Session settings]])
  # edit desktop conf 
+(see [[Desktop and Users#wiki-Desktop_Session_settings|Session settings]])
  # [State]
  # laptop_mode=yes
  # credit > http://askubuntu.com/a/361286
@@ -11,6 +9,11 @@
  # this should also autostart xfce4-power-manager - if not 
  # power_manager/command=xfce4-power-manager
  # credit > http://ubuntuforums.org/showthread.php?t=2185546&p=12837478#post12837478
+
+ # if this does not persist on reboot then in same file...
+ # [Session]
+ # disable_autostart=no
+ # credit - http://askubuntu.com/a/361511
 
 ===Laptop lid===
 
