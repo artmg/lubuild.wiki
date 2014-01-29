@@ -16,7 +16,7 @@
  # disable_autostart=no
  # credit - http://askubuntu.com/a/361511
 
-===Laptop lid===
+==Laptop lid==
 
  # lubuntu lid power settings workaround
  sudo editor /etc/systemd/logind.conf
@@ -27,7 +27,7 @@
  # kit for power management on laptop, as alternative to little tweaks all over the place
  # sudo apt-get install laptop-mode-tools
 
-====turn touchpad off when lid closes====
+===turn touchpad off when lid closes===
  # credit - http://askubuntu.com/questions/91534/disable-touchpad-while-the-lid-is-down
  /etc/acpi/local/lid.sh.post
  with the following content:
@@ -38,7 +38,7 @@
  grep -q closed /proc/acpi/button/lid/*/state
  xinput set-int-prop 12 "Device Enabled" 8 $?
 
-=====does this go here or in utils/code snippets?=====
+==does this go here or in utils/code snippets?==
  xinput list|grep pad|grep id=|cut -f 2|cut -f 2 -d =
  # credit - http://askubuntu.com/questions/290977/grep-how-to-show-only-one-word-after-found-one
 
