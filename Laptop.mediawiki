@@ -1,23 +1,8 @@
 ===Laptop===
 
-====turn touchpad off when lid closes====
- # credit - http://askubuntu.com/questions/91534/disable-touchpad-while-the-lid-is-down
- /etc/acpi/local/lid.sh.post
- with the following content:
-
- export XAUTHORITY=`ls -1 /home/*/.Xauthority | head -n 1`
- export DISPLAY=":`ls -1 /tmp/.X11-unix/ | sed -e s/^X//g | head -n 1`"
-
- grep -q closed /proc/acpi/button/lid/*/state
- xinput set-int-prop 12 "Device Enabled" 8 $?
-
-=====does this go here or in utils/code snippets?=====
- xinput list|grep pad|grep id=|cut -f 2|cut -f 2 -d =
- # credit - http://askubuntu.com/questions/290977/grep-how-to-show-only-one-word-after-found-one
-
 ===Laptop===
 
- # edit desktop conf (see [[Session settings|Desktop and Users]] #wiki-Desktop_Session_settings )
+ # edit desktop conf (see [Desktop_Session_settings](https://github.com/artmg/lubuild/wiki/Desktop-and-Users#wiki-Desktop_Session_settings) [Session settings|Desktop and Users]] #wiki-Desktop_Session_settings )
  # [State]
  # laptop_mode=yes
  # credit > http://askubuntu.com/a/361286
@@ -36,6 +21,21 @@
  # deprecated
  # kit for power management on laptop, as alternative to little tweaks all over the place
  # sudo apt-get install laptop-mode-tools
+
+====turn touchpad off when lid closes====
+ # credit - http://askubuntu.com/questions/91534/disable-touchpad-while-the-lid-is-down
+ /etc/acpi/local/lid.sh.post
+ with the following content:
+
+ export XAUTHORITY=`ls -1 /home/*/.Xauthority | head -n 1`
+ export DISPLAY=":`ls -1 /tmp/.X11-unix/ | sed -e s/^X//g | head -n 1`"
+
+ grep -q closed /proc/acpi/button/lid/*/state
+ xinput set-int-prop 12 "Device Enabled" 8 $?
+
+=====does this go here or in utils/code snippets?=====
+ xinput list|grep pad|grep id=|cut -f 2|cut -f 2 -d =
+ # credit - http://askubuntu.com/questions/290977/grep-how-to-show-only-one-word-after-found-one
 
 
 
