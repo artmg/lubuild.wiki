@@ -130,47 +130,6 @@ sudo apt-get remove uvcdynctrl
 If you have an encrypted swap and want to enable hibernate
  https://help.ubuntu.com/community/EnableHibernateWithEncryptedSwap
 
-===Laptop===
-
-====turn touchpad off when lid closes====
- # credit - http://askubuntu.com/questions/91534/disable-touchpad-while-the-lid-is-down
- /etc/acpi/local/lid.sh.post
- with the following content:
-
- export XAUTHORITY=`ls -1 /home/*/.Xauthority | head -n 1`
- export DISPLAY=":`ls -1 /tmp/.X11-unix/ | sed -e s/^X//g | head -n 1`"
-
- grep -q closed /proc/acpi/button/lid/*/state
- xinput set-int-prop 12 "Device Enabled" 8 $?
-
-=====does this go here or in utils/code snippets?=====
- xinput list|grep pad|grep id=|cut -f 2|cut -f 2 -d =
- # credit - http://askubuntu.com/questions/290977/grep-how-to-show-only-one-word-after-found-one
-
-===Laptop===
-
- # edit desktop conf (see Session settings)
- # [State]
- # laptop_mode=yes
- # credit > http://askubuntu.com/a/361286
-
- # this should also autostart xfce4-power-manager - if not 
- # power_manager/command=xfce4-power-manager
- # credit > http://ubuntuforums.org/showthread.php?t=2185546&p=12837478#post12837478
-
-===Laptop lid===
-
- # lubuntu lid power settings workaround
- sudo editor /etc/systemd/logind.conf
- # Set "HandleLidSwitch=ignore"
- # help > https://bugs.launchpad.net/ubuntu/+source/xfce4-power-manager/+bug/1222021
-
- # deprecated
- # kit for power management on laptop, as alternative to little tweaks all over the place
- # sudo apt-get install laptop-mode-tools
-
-
-
 
 
 ==Devices==
