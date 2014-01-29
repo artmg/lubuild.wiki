@@ -1,7 +1,8 @@
 ==Laptop Mode==
 
- # edit desktop conf 
+ # edit desktop conf - user as it's often in defaults to overide
 (see [[Desktop and Users#wiki-Desktop_Session_settings|Session settings]])
+ sudo editor ~/.config/lxsession/Lubuntu/desktop.conf 
  # [State]
  # laptop_mode=yes
  # credit > http://askubuntu.com/a/361286
