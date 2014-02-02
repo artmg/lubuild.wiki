@@ -45,7 +45,8 @@
  sudo hp-setup
 
 ===Recover password===
-Boot into recovery mode:
+
+ # first boot into recovery mode, then:
  mount -rw -o remount /
  passwd yourusername
  
