@@ -1,23 +1,104 @@
 ==IN==
 
-apt-get -y dist-upgrade
-apt-get -y autoremove
-aptitude -y purge '~c'
-aptitude -y purge `dpkg --get-selections | grep deinstall | awk '{print $1}'`
-apt-get autoclean
+ apt-get -y dist-upgrade
+ apt-get -y autoremove
+ aptitude -y purge '~c'
+ aptitude -y purge `dpkg --get-selections | grep deinstall | awk '{print $1}'`
+ apt-get autoclean
 
 
-http://www.microhowto.info/howto/perform_an_unattended_installation_of_a_debian_package.html
+ http://www.microhowto.info/howto/perform_an_unattended_installation_of_a_debian_package.html
 
-export DEBIAN_FRONTEND=noninteractive
-apt-get update -q
-apt-get install -q -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confnew" package 1 package2
+ export DEBIAN_FRONTEND=noninteractive
+ apt-get update -q
+ apt-get install -q -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confnew" package 1 package2
 
-# while read -r line; do [[ $line = \#* ]] && continue; sudo apt-get install -q -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confnew" $line; done < package_list
+ # while read -r line; do [[ $line = \#* ]] && continue; sudo apt-get install -q -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confnew" $line; done < package_list
 
-install debconf-utils
-debconf-get-selections | grep unatt
-echo mysql-server-5.5 mysql-server/root_password password xyzzy | debconf-set-selections
+ install debconf-utils
+ debconf-get-selections | grep unatt
+ echo mysql-server-5.5 mysql-server/root_password password xyzzy | debconf-set-selections
+
+===User Privilege===
+
+* How do User Privileges in User Mgr relate to freedesktop privilege?
+* How are the defaults (for new users) set?
+* Why does the Adminsitrator level EXCLUDE wifi and audio??
+
+** Or does wake-up-wifi need to be Terminal=True?
+
+ # After installing epiphany-browser make FF default
+ sudo update-alternatives --set x-www-browser /user/bin/firefox
+
+* Dropbox
+* Hplip
+* Komposer
+
+* Wine??
+
+===HPLIP===
+ # now in Repos...
+ # help - https://help.ubuntu.com/community/HpAllInOne
+ # in case not installed
+ sudo apt-get install hplip
+
+ sudo hp-setup
+
+===Recover password===
+Boot into recovery mode:
+ mount -rw -o remount /
+ passwd yourusername
+ 
+ reboot
+ # credit - http://askubuntu.com/questions/24006/how-do-i-reset-a-lost-administrative-password
+
+=== other 131211 ===
+System policy prevents:
+* modification of network settings for all users
+
+
+===Swap===
+
+ # help - https://help.ubuntu.com/community/SwapFaq
+ # check what swap is set up
+ cat /proc/swaps
+ 
+ # get the UUID of the device
+ sudo blkid
+
+ sudo editor /etc/fstab
+
+ # add in the UUID without quotes and make something like
+ # UUID=0b3fb4b3-f645-468e-a7d5-c39a19edc07c none swap sw 0 0 
+ 
+ # enable the swap now if you want...
+ sudo swapon -a
+ 
+ # check it's there
+ cat /proc/swaps
+ 
+ sudo leafpad /etc/default/grub
+ # Look for the line GRUB_CMDLINE_LINUX="" 
+ # and make sure it looks like this (using your UUID of course) 
+ # GRUB_CMDLINE_LINUX="resume=UUID=41e86209-3802-424b-9a9d-d7683142dab7" 
+ # and save the file
+
+ sudo update-grub
+ 
+ sudo leafpad /etc/initramfs-tools/conf.d/resume
+ # and make sure its contents are 
+ # resume=UUID=41e86209-3802-424b-9a9d-d7683142dab7 (with your UUID of course in place of mine). Save the file!
+ 
+ sudo update-initramfs -u
+Reboot! 
+
+===Desktop Conf laptop mode===
+ # credit - http://askubuntu.com/questions/360520/lubuntu-how-do-i-autostart-xfce4-power-manager
+ leafpad ~/.config/lxsession/Lubuntu/desktop.conf
+
+What about system-wide??
+
+
 
 ==OUT==
 
