@@ -44,12 +44,12 @@
 
  sudo hp-setup
 
-===Recover password===
+=== Recover password ===
 
  # first boot into recovery mode, then:
- mount -rw -o remount /
+ mount -rw -o remount / 
  passwd yourusername
- 
+
  reboot
  # credit - http://askubuntu.com/questions/24006/how-do-i-reset-a-lost-administrative-password
 
