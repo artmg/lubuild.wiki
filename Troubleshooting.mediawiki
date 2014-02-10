@@ -16,6 +16,16 @@
  which $0 && $0 --version
  # http://wiki.ubuntu-it.org/Programmazione/LinguaggioBash
 
+===OS Boot Repair===
+help - https://help.ubuntu.com/community/Boot-Repair
+help > http://paste.ubuntu.com/1606498/
+
+===Which Applications===
+
+ # output a list of all application commands from the start menus into Downloads folder
+ # credit - https://help.ubuntu.com/community/Lubuntu/Setup#Applications
+ sed -nrs '/^\[Desktop Entry\]/d;/^(\[|Name=|Exec=)/p;${g;p}' /usr/share/applications/*.desktop > ~/Downloads/Names-n-Commands.txt 
+ 
 ===Log Files===
 
 logs are in
@@ -28,10 +38,6 @@ and run (e.g.)
 to see what would happen then
  sudo logrotate -f /etc/logrotate.d/rsyslog
 to force rotation
-
-===OS Boot Repair===
-help - https://help.ubuntu.com/community/Boot-Repair
-help > http://paste.ubuntu.com/1606498/
 
 ===Issues with hibernate or suspend===
 
