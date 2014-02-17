@@ -10,12 +10,15 @@
  # display more detail...
  sudo lshw
 
-===BIOS Version===
+=== BIOS Version ===
+ 
  # check the BIOS version
  sudo dmidecode -s bios-version
  
  # help - https://wiki.ubuntu.com/BIOSandUbuntu
- # ''A buggy BIOS can cause many different and subtle problems to Linux, ranging from reboot problems, incorrect battery power readings, suspend/resume not working correctly, and strange ACPI issues''
+ # quote - A buggy BIOS can cause many different and subtle problems to Linux, 
+ # ranging from reboot problems, incorrect battery power readings, 
+ # suspend/resume not working correctly, and strange ACPI issues''
  
  # Install FirmWare Tests
  sudo apt-get install fwts
@@ -25,26 +28,30 @@
  # IF you need to update see...
  # help - https://help.ubuntu.com/community/BIOSUpdate
  # includes links to using FreeDos disk to run vendors' DOS-based BIOS update utility
-
+ 
 ==Troubleshooting the OS==
 
 ===OS Version===
+ 
  # What version is my system
  uname
  lsb_release
-
+ 
 ===OS Architecture===
+ 
  # Detect Processor Arch
  uname -m
  # i686 = 32-bit
  # x86_64 = 64-bit
 
 ===Shell===
- which shell and version?
+ 
+ # which shell and version?
  which $0 && $0 --version
  # http://wiki.ubuntu-it.org/Programmazione/LinguaggioBash
 
 ===OS Boot Repair===
+ 
  # if you are having trouble with booting, 
  # or wish to return from using GRUB to the original Windows MBR, see ...
  #
@@ -55,6 +62,7 @@
 ===Check Application version===
 
 === Which version of XYZ is installed? ===
+ 
  # Check the exact name of the package
  dpkg -l | grep mypackage
  
@@ -102,8 +110,8 @@ to force rotation
 
 ===Issues with hibernate or suspend===
  # help - https://wiki.ubuntu.com/BIOSandUbuntu
- # ''A buggy BIOS can cause many different and subtle problems to Linux, ranging from reboot problems, incorrect battery power readings, suspend/resume not working correctly, and strange ACPI issues''
-see [[#BIOS Version]]
+ # A buggy BIOS can cause many different and subtle problems to Linux, ranging from reboot problems, incorrect battery power readings, suspend/resume not working correctly, and strange ACPI issues
+see [[Troubleshooting#BIOS_Version]]
  
  # credit - https://bugs.launchpad.net/ubuntu/+source/lubuntu-default-settings/+bug/961122
  sudo pm-hibernate
