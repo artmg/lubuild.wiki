@@ -111,8 +111,18 @@ to force rotation
 
 ===Issues with hibernate or suspend===
  # help - https://wiki.ubuntu.com/BIOSandUbuntu
- # A buggy BIOS can cause many different and subtle problems to Linux, ranging from reboot problems, incorrect battery power readings, suspend/resume not working correctly, and strange ACPI issues
+ # quote: A buggy BIOS can cause many different and subtle problems to Linux, 
+ # ranging from reboot problems, incorrect battery power readings, 
+ # suspend/resume not working correctly, and strange ACPI issues
+ 
 see [[Troubleshooting#BIOS_Version]]
+ 
+ # soak test suspend...
+ sudo fwts s3 --s3-multiple=20
+ 
+ # HOW TO DEBUG...
+ # help - https://wiki.ubuntu.com/DebuggingKernelSuspend
+ #
  
  # credit - https://bugs.launchpad.net/ubuntu/+source/lubuntu-default-settings/+bug/961122
  sudo pm-hibernate
@@ -125,6 +135,7 @@ see [[Troubleshooting#BIOS_Version]]
 some log items indicate screen driver issues - check whether on open source or proprietary drivers
 
 ===Issues after waking from hibernate or suspend===
+Network wake up now sorted via shortcut 
 
 === Performance and Tuning ===
 Some of these are old links...
