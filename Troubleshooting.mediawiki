@@ -24,6 +24,7 @@
  sudo apt-get install fwts
  # run the automated batch tests
  sudo fwts
+ # view the logs appended to a log file "results.log"
  
  # IF you need to update see...
  # help - https://help.ubuntu.com/community/BIOSUpdate
