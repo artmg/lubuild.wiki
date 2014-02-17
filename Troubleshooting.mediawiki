@@ -1,11 +1,39 @@
-==Troubleshooting==
+==Troubleshooting Hardware==
 
 ===Computer hardware===
+ # check hardware details
+ cat /proc/cpuinfo
+ cat /proc/meminfo
+ # count processor cores
+ grep -c processor /proc/cpuinfo
+ # credit &gt; http://www.cyberciti.biz/faq/ubuntu-cpu-information/
+ # display more detail...
+ sudo lshw
+
+===BIOS Version===
  # check the BIOS version
  sudo dmidecode -s bios-version
+ 
+ # help - https://wiki.ubuntu.com/BIOSandUbuntu
+ # ''A buggy BIOS can cause many different and subtle problems to Linux, ranging from reboot problems, incorrect battery power readings, suspend/resume not working correctly, and strange ACPI issues''
+ 
+ # Install FirmWare Tests
+ sudo apt-get install fwts
+ # run the automated batch tests
+ sudo fwts
+ 
+ # IF you need to update see...
+ # help - https://help.ubuntu.com/community/BIOSUpdate
+ # includes links to using FreeDos disk to run vendors' DOS-based BIOS update utility
+
+==Troubleshooting the OS==
+
+===OS Version===
+ # What version is my system
+ uname
+ lsb_release
 
 ===OS Architecture===
-
  # Detect Processor Arch
  uname -m
  # i686 = 32-bit
@@ -17,8 +45,21 @@
  # http://wiki.ubuntu-it.org/Programmazione/LinguaggioBash
 
 ===OS Boot Repair===
-help - https://help.ubuntu.com/community/Boot-Repair
-help > http://paste.ubuntu.com/1606498/
+ # if you are having trouble with booting, 
+ # or wish to return from using GRUB to the original Windows MBR, see ...
+ #
+ # help - https://help.ubuntu.com/community/Boot-Repair
+ # help > http://paste.ubuntu.com/1606498/
+
+==Troubleshooting Apps==
+===Check Application version===
+
+=== Which version of XYZ is installed? ===
+ # Check the exact name of the package
+ dpkg -l | grep mypackage
+ 
+ # Then get detailed version info
+ dpkg -s fullpackagename
 
 ===Which Applications===
 
@@ -26,7 +67,10 @@ help > http://paste.ubuntu.com/1606498/
  # credit - https://help.ubuntu.com/community/Lubuntu/Setup#Applications
  sed -nrs '/^\[Desktop Entry\]/d;/^(\[|Name=|Exec=)/p;${g;p}' /usr/share/applications/*.desktop > ~/Downloads/Names-n-Commands.txt 
  
+==Troubleshooting Diagnostics==
 ===Log Files===
+ # Check the log
+ dmesg | tail
 
 logs are in
  /var/log/
@@ -39,8 +83,28 @@ to see what would happen then
  sudo logrotate -f /etc/logrotate.d/rsyslog
 to force rotation
 
-===Issues with hibernate or suspend===
+==Troubleshooting Startup / Shutdown==
 
+=== Shutdown / reboot ===
+ # Reboot neatly
+ sudo reboot
+ 
+ # neatly shutdown now
+ sudo shutdown now -P
+ 
+ # Immediately pull the plug
+ sudo halt
+
+=== Startup Apps ===
+ # To control what runs at startup, install &amp; use
+ sysv-rc-conf
+
+
+===Issues with hibernate or suspend===
+ # help - https://wiki.ubuntu.com/BIOSandUbuntu
+ # ''A buggy BIOS can cause many different and subtle problems to Linux, ranging from reboot problems, incorrect battery power readings, suspend/resume not working correctly, and strange ACPI issues''
+see [[#BIOS Version]]
+ 
  # credit - https://bugs.launchpad.net/ubuntu/+source/lubuntu-default-settings/+bug/961122
  sudo pm-hibernate
 
@@ -52,6 +116,21 @@ to force rotation
 some log items indicate screen driver issues - check whether on open source or proprietary drivers
 
 ===Issues after waking from hibernate or suspend===
+
+=== Performance and Tuning ===
+Some of these are old links...
+ # Check the top CPU consuming processes:
+ top
+ # Check if anything is swapping heavily
+ sudo apt-get install sysstat
+ iostat -k 5
+
+ # 10 ways to make Linux boot faster (July 24th, 2008 - Jack Wallen)
+ # http://blogs.techrepublic.com.com/10things/?p=387
+ 
+ # Make Linux faster, lighter and more powerful -
+ # http://www.techradar.com/news/computing/pc/make-linux-faster-lighter-and-more-powerful-641317?artc_pg=1
+
 
 ====Network====
 
