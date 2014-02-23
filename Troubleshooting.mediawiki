@@ -1,6 +1,6 @@
 ==Troubleshooting Hardware==
 
-===Computer hardware===
+=== CPU hardware ===
  # check hardware details
  cat /proc/cpuinfo
  cat /proc/meminfo
@@ -29,12 +29,20 @@
  # IF you need to update see...
  # help - https://help.ubuntu.com/community/BIOSUpdate
  # includes links to using FreeDos disk to run vendors' DOS-based BIOS update utility
- 
+
+=== Radios enabled/disabled ===
+ # show the current state of any hardware switch options
+ # to enable or disable radios (like wifi or bluetoot)
+ rfkill list all
+  
 === Drivers ===
-==== Detect Video ====
+ ### Detect Video ###
  lspci -k | grep -A3 VGA
  # credit - http://ubuntuforums.org/showthread.php?t=2173550&p=12784913#post12784913
-
+ 
+ ### Detect Wifi ###
+ lspci -k | grep -iA3 wireless
+ # 
 ==Troubleshooting the OS==
 
 ===OS Version===
@@ -141,7 +149,7 @@ some log items indicate screen driver issues - check whether on open source or p
 
 ====Other diagnostic suggestions====
  # credit - http://ubuntuforums.org/showthread.php?t=2173550&p=12784913#post12784913
- cat /var/log/pm-suspend.log
+ cat cat /var/log/pm-suspend.log
  cat /var/log/syslog | grep PM:
 
 
