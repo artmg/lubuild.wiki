@@ -30,6 +30,11 @@
  # help - https://help.ubuntu.com/community/BIOSUpdate
  # includes links to using FreeDos disk to run vendors' DOS-based BIOS update utility
  
+=== Drivers ===
+==== Detect Video ====
+ lspci -k | grep -A3 VGA
+ # credit - http://ubuntuforums.org/showthread.php?t=2173550&p=12784913#post12784913
+
 ==Troubleshooting the OS==
 
 ===OS Version===
@@ -133,6 +138,12 @@ see [[Troubleshooting#BIOS_Version]]
  # see also https://bugs.launchpad.net/ubuntu/+source/ubuntu-docs/+bug/1241786
 
 some log items indicate screen driver issues - check whether on open source or proprietary drivers
+
+====Other diagnostic suggestions====
+ # credit - http://ubuntuforums.org/showthread.php?t=2173550&p=12784913#post12784913
+ cat /var/log/pm-suspend.log
+ cat /var/log/syslog | grep PM:
+
 
 ===Issues after waking from hibernate or suspend===
 Network wake up now sorted via shortcut 
