@@ -14,6 +14,8 @@
  #
  # for a bash script to get this path deterministically, see http://askubuntu.com/a/342549 
 
+NB: some proprietary MTP implementations (such as Samsung Galaxy S4) may not allow command line access. Perhaps '''go-mtpfs''' might have slightly better support?
+
 ==Layouts==
 Here are some sample disk layouts depending on your needs
 
