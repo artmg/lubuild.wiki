@@ -35,6 +35,16 @@
  # to enable or disable radios (like wifi or bluetoot)
  rfkill list all
   
+==== Wifi won't turn on====
+NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, which is now resolved by a shortcut
+
+; Wifi appears blocked by hardware key
+: NB: this was an issue with a specific model (HP Mini 110) that was NOT using the proprietary Broadcom driver 
+ sudo rm /var/lib/NetworkManager/NetworkManager.state
+ sudo reboot
+ # credit - http://ubuntuforums.org/showthread.php?t=1793994
+ 
+
 === Drivers ===
  ### Detect Video ###
  lspci -k | grep -A3 VGA
@@ -171,9 +181,6 @@ Some of these are old links...
  # http://www.techradar.com/news/computing/pc/make-linux-faster-lighter-and-more-powerful-641317?artc_pg=1
 
 
-====Network====
-
- 
 ====Network download speed====
 
  # the fastest ubuntu mirror seems to be kent for the moment
