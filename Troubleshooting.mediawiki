@@ -98,6 +98,14 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
  # output a list of all application commands from the start menus into Downloads folder
  # credit - https://help.ubuntu.com/community/Lubuntu/Setup#Applications
  sed -nrs '/^\[Desktop Entry\]/d;/^(\[|Name=|Exec=)/p;${g;p}' /usr/share/applications/*.desktop > ~/Downloads/Names-n-Commands.txt 
+
+===Specific App Issues===
+====Geany====
+====Geany====
+ # ''Geany tried to access the Unix Domain socket of another instance running as another user''
+ # credit - http://forum.tinycorelinux.net/index.php?topic=7072.0
+ rm ~/.config/geany/geany_socket*
+
  
 ==Troubleshooting Diagnostics==
 ===Log Files===
@@ -133,6 +141,23 @@ to force rotation
 
 
 ===Issues with hibernate or suspend===
+
+
+===Suspend Issues===
+====latest==== 
+ # Try adding USB devices to rc.local 
+ sudo gedit /etc/rc.local
+ # http://askubuntu.com/questions/144932/why-does-my-laptop-resume-immediately-after-suspend
+ 
+ # Try removing Modules: http://ubuntuforums.org/showthread.php?t=1775514&page=4
+ # other ideas for rc.local changes http://ubuntuforums.org/showthread.php?t=1969615
+ 
+ # try with latest non-daily mainline kernel  https://wiki.ubuntu.com/DebuggingKernelSuspend
+ # or try the alternatives listed at the end
+ 
+ # background: https://wiki.ubuntu.com/UnderstandingSuspend
+
+====Previous notes====
  # help - https://wiki.ubuntu.com/BIOSandUbuntu
  # quote: A buggy BIOS can cause many different and subtle problems to Linux, 
  # ranging from reboot problems, incorrect battery power readings, 
