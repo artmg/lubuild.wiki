@@ -84,6 +84,7 @@ Later, to enable hiberate, we need a swap = GB RAM, preferably encrypted
  # help - https://help.ubuntu.com/community/SwapFaq
 
 ===set up Swap, post install===
+''Check the code in case of format errors!''
  # help - https://help.ubuntu.com/community/SwapFaq
  # check what swap is set up
  cat /proc/swaps
@@ -117,9 +118,6 @@ Later, to enable hiberate, we need a swap = GB RAM, preferably encrypted
  
  sudo update-initramfs -u
 Reboot! 
-
-
-
 
 ===Live Persistent====
 
