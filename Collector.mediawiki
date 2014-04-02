@@ -41,41 +41,6 @@ System policy prevents:
 * modification of network settings for all users
 
 
-===Swap===
-
- # help - https://help.ubuntu.com/community/SwapFaq
- # check what swap is set up
- cat /proc/swaps
- 
- # get the UUID of the device
- sudo blkid
-
- sudo editor /etc/fstab
-
- # add in the UUID without quotes and make something like
- # UUID=0b3fb4b3-f645-468e-a7d5-c39a19edc07c none swap sw 0 0 
- 
- # enable the swap now if you want...
- sudo swapon -a
- 
- # check it's there
- cat /proc/swaps
- 
- sudo leafpad /etc/default/grub
- # Look for the line GRUB_CMDLINE_LINUX="" 
- # and make sure it looks like this (using your UUID of course) 
- # GRUB_CMDLINE_LINUX="resume=UUID=41e86209-3802-424b-9a9d-d7683142dab7" 
- # and save the file
-
- sudo update-grub
- 
- sudo leafpad /etc/initramfs-tools/conf.d/resume
- # and make sure its contents are 
- # resume=UUID=41e86209-3802-424b-9a9d-d7683142dab7 (with your UUID of course in place of mine). Save the file!
- 
- sudo update-initramfs -u
-Reboot! 
-
 ===Desktop Conf laptop mode===
  # credit - http://askubuntu.com/questions/360520/lubuntu-how-do-i-autostart-xfce4-power-manager
  leafpad ~/.config/lxsession/Lubuntu/desktop.conf
