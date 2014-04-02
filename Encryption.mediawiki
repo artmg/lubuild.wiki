@@ -50,6 +50,32 @@
 
 == Encrypted Home Folders ==
 
+===Detect if Home is encrypted===
+ # credit - http://askubuntu.com/a/53244
+ #
+ # is home drive encrypted?
+ #
+ sudo ls -lA /home/username/
+ #
+ # should include entries like
+ # lrwxrwxrwx 1 username username 56 2011-05-08 18:12 Access-Your-Private-Data.desktop -> /usr/share/ecryptfs-utils/ecryptfs-mount-private.desktop
+ # lrwxrwxrwx 1 username username 38 2011-05-08 18:12 .ecryptfs -> /home/.ecryptfs/username/.ecryptfs
+ # lrwxrwxrwx 1 username username 37 2011-05-08 18:12 .Private -> /home/.ecryptfs/username/.Private
+ # lrwxrwxrwx 1 username username 52 2011-05-08 18:12 README.txt -> /usr/share/ecryptfs-utils/ecryptfs-mount-private.txt
+ #
+ #
+ #
+ # Is swap encrypted?
+ #
+ sudo blkid | grep swap
+ #
+ # e.g. 
+ # /dev/mapper/cryptswap1: UUID="95f3d64d-6c46-411f-92f7-867e92991fd0" TYPE="swap" 
+ #
+ # if it shows standard /dev/sdxN then it's not
+ #
+
+===Research Notes===
 ====Safe User====
 
 * Create a new user account and choose to encrypt the home folder
