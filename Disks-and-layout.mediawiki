@@ -36,6 +36,18 @@ NB: there is an additional pretty large SWAP on host PC home drive which may be 
 
 Install with generic build user, add real users with encrypted homes later
 
+== Diagnostics ==
+
+=== USB speed and capacity tests ===
+In Windows there are utilities like:
+* H2testw
+* ChkFlsh
+* Crystal Disk Mark * 
+Check for Ubuntu apps, e.g.
+* as ssd
+* iometer
+* atto
+
 == Troubleshooting==
 
 see '''boot-repair''' for great and powerful GUI
