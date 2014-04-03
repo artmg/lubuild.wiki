@@ -38,7 +38,7 @@ Install with generic build user, add real users with encrypted homes later
 
 == Diagnostics ==
 
-=== USB speed and capacity tests ===
+=== Flash Drive speed and capacity tests ===
 In Windows there are utilities like:
 * H2testw
 * ChkFlsh
