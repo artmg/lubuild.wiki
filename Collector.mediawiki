@@ -92,6 +92,7 @@ If you have an encrypted swap and want to enable hibernate
 
 ===Sharing Folders===
 
+====Locally====
  # to share folders locally use bindfs to mount a location in different places
  sudo apt-get install bindfs
  # help > https://help.ubuntu.com/community/Bindfs-SharedDirectoryLocalUsers
@@ -99,6 +100,18 @@ If you have an encrypted swap and want to enable hibernate
  # use symlinks if you want it to appear elsewhere for the other users
  # .e.g. ...
  ln -s -T /home/shared /home/username/Documents/Pictures
+
+====Across LAN====
+
+ ### NAME RESOLUTION ###
+ # enable mDNS '.local' name resolution (only needed on Lubuntu, is already enabled on Ubuntu)
+ # credit - http://superuser.com/a/725533
+  
+ sudo apt-get install -y libnss-mdns
+ # this also auto-adds the mdns entries to /etc/nsswitch.conf
+ 
+ # later might consider the full Avihi / ZeroConf stack
+
 
 ===Smartphone Media Remote===
 
