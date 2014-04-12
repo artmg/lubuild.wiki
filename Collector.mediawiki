@@ -123,6 +123,7 @@ Choices:
 : 
 ; NFS
 : lightwight | can automount in fstab or avahi (https://wiki.archlinux.org/index.php/avahi#NFS)
+: see https://help.ubuntu.com/community/SettingUpNFSHowTo
 ; Avahi - Giver
 : Push only!
 
@@ -170,11 +171,23 @@ Choices:
   
  sudo apt-get install -y libnss-mdns
  # this also auto-adds the mdns entries to /etc/nsswitch.conf
+ # later perhaps consider the full Avihi / ZeroConf stack
  
- # later might consider the full Avihi / ZeroConf stack
-
-
+ ### GUI Access
  # help - https://help.ubuntu.com/community/Lubuntu/PCManFM#Browse_Windows_PCs_with_Samba
+ 
+ ### CLI Access
+ # allow mounting samba / CIFS 
+ sudo apt-get install -y cifs-utils
+ 
+ ### prepare mount
+ sudo mkdir -p /media/mylocalmount
+ sudo mount -t cifs -o -ro //otherpc.local/sharename /media/mylocalmount
+
+ # sync contents
+ # NB this is TEST ONLY MODE with dry run
+ rsync --dry-run -av --modify-window=3605 /media/mylocalmount/ /media/localdrive/localcopy/ 
+ 
 
 ===Smartphone Media Remote===
 
