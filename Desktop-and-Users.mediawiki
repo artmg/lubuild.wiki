@@ -194,6 +194,7 @@ System policy prevents:
  passwd $NEW_USER
  reboot
 
+==== manually create home drive ====
  ## if this failed to create the home directory because the home drive was NOT mounted then
  mount -all
  export NEW_USER=<username>
