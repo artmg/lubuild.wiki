@@ -157,3 +157,27 @@ To see which groups the initial install user was put into use
 
  sudo grep user-setup /var/log/installer/syslog
  # help and credit - http://askubuntu.com/questions/219083/
+
+==Privileged Users - sudo / admin==
+
+=== Recover password ===
+
+ # first boot into recovery mode, then:
+ mount -rw -o remount / 
+ passwd yourusername
+
+ reboot
+ # credit - http://askubuntu.com/questions/24006/how-do-i-reset-a-lost-administrative-password
+
+=== add new admin user ===
+
+ # credit - http://askubuntu.com/a/70240
+ # first boot into recovery mode, then:
+ mount -rw -o remount / 
+ adduser <username> --group sudo
+ ## this is the equivalent of
+ # useradd <username>
+ # adduser <username> sudo
+ passwd <username>
+ reboot
+
