@@ -158,6 +158,18 @@ To see which groups the initial install user was put into use
  sudo grep user-setup /var/log/installer/syslog
  # help and credit - http://askubuntu.com/questions/219083/
 
+=== Questions around User Privilege===
+
+* How do User Privileges in User Mgr relate to freedesktop privilege?
+* How are the defaults (for new users) set?
+* Why does the Adminsitrator level EXCLUDE wifi and audio??
+
+** Or does wake-up-wifi need to be Terminal=True?
+
+=== other 131211 ===
+System policy prevents:
+* modification of network settings for all users
+
 ==Privileged Users - sudo / admin==
 
 === Recover password ===
