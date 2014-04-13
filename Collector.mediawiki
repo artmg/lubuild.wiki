@@ -19,14 +19,6 @@
  debconf-get-selections | grep unatt
  echo mysql-server-5.5 mysql-server/root_password password xyzzy | debconf-set-selections
 
-===User Privilege===
-
-* How do User Privileges in User Mgr relate to freedesktop privilege?
-* How are the defaults (for new users) set?
-* Why does the Adminsitrator level EXCLUDE wifi and audio??
-
-** Or does wake-up-wifi need to be Terminal=True?
-
  # After installing epiphany-browser make FF default
  sudo update-alternatives --set x-www-browser /user/bin/firefox
 
@@ -35,10 +27,6 @@
 * Komposer
 
 * Wine??
-
-=== other 131211 ===
-System policy prevents:
-* modification of network settings for all users
 
 
 ===Desktop Conf laptop mode===
