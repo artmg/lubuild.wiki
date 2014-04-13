@@ -202,7 +202,8 @@ System policy prevents:
  grep $NEW_USER /etc/passwd
  ls -l /home
  mkdir /home/$NEW_USER
+ cp /etc/skel/* /home/$NEW_USER
  chown $NEW_USER:$NEW_USER /home/$NEW_USER
- ls -l /home/$NEW_USER
  ls -l /home
+ ls -lA /home/$NEW_USER
 
