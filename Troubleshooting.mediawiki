@@ -298,13 +298,7 @@ sudo apt-get remove uvcdynctrl
 ===Security===
 ==== Recover password ====
 
- # first boot into recovery mode, then:
- mount -rw -o remount / 
- passwd yourusername
-
- reboot
- # credit - http://askubuntu.com/questions/24006/how-do-i-reset-a-lost-administrative-password
-
+See Desktop & Users / Recover password
 
 ====Scan for Viruses====
 ''gather disparate parts from around doc''
