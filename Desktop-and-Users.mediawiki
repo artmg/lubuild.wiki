@@ -186,10 +186,22 @@ System policy prevents:
  # credit - http://askubuntu.com/a/70240
  # first boot into recovery mode, then:
  mount -rw -o remount / 
- adduser <username> --group sudo
+ export NEW_USER=<username>
+ adduser $NEW_USER --group sudo
  ## this is the equivalent of
- # useradd <username>
- # adduser <username> sudo
- passwd <username>
+ # useradd $NEW_USER
+ # adduser $NEW_USER sudo
+ passwd $NEW_USER
  reboot
+
+ ## if this failed to create the home directory because the home drive was NOT mounted then
+ mount -all
+ export NEW_USER=<username>
+ # credit - http://askubuntu.com/a/336115
+ grep $NEW_USER /etc/passwd
+ ls -l /home
+ mkdir /home/$NEW_USER
+ chown $NEW_USER:$NEW_USER /home/$NEW_USER
+ ls -l /home/$NEW_USER
+ ls -l /home
 
