@@ -43,7 +43,12 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
  sudo rm /var/lib/NetworkManager/NetworkManager.state
  sudo reboot
  # credit - http://ubuntuforums.org/showthread.php?t=1793994
- 
+
+===Printers===
+====HP====
+ # if HP Device Manager not in menu then
+ hp-info
+
 
 === Drivers ===
  ### Detect Video ###
@@ -53,6 +58,7 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
  ### Detect Wifi ###
  lspci -k | grep -iA3 wireless
  # 
+
 ==Troubleshooting the OS==
 
 ===OS Version===
@@ -305,20 +311,12 @@ sudo apt-get remove uvcdynctrl
 # credit > https://bugs.launchpad.net/ubuntu/+source/libwebcam/+bug/811604
 
 
-
-==Devices==
-===Printers===
-====HP====
- # if HP Device Manager not in menu then
- hp-info
-
-
-===Security===
-==== Recover password ====
+==Security===
+=== Recover password ===
 
 See Desktop & Users / Recover password
 
-====Scan for Viruses====
+===Scan for Viruses===
 ''gather disparate parts from around doc''
 
  # credit > https://help.ubuntu.com/community/ClamAV
