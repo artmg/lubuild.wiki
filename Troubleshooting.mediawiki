@@ -82,6 +82,24 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
  # help - https://help.ubuntu.com/community/Boot-Repair
  # help > http://paste.ubuntu.com/1606498/
 
+===Disk space===
+
+ # check the (spare) capacity on all disks
+ df 
+ # check the first level folders
+ du --max-depth=1
+ # sort it
+ du --max-depth=1 -a | sort -nr | head
+
+ ## If you delete large files but they are still in use in process handles the space cannot be freed
+ # until you flush one of these handles - credit - http://unix.stackexchange.com/a/64737
+ lsof | grep deleted | grep MyBigFile
+ # pick one of the pids and check its handles
+ ls -l /proc/<Pid>/fd
+ # flush the relevant handle by sending it 'nothing' 
+ > /proc/<Pid>/fd/<HandleId>
+
+
 ==Troubleshooting Apps==
 ===Check Application version===
 
