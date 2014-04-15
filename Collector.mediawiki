@@ -50,6 +50,13 @@ Also restore from hibernate - wifi not active and connot be enabled or disabled!
 
 ==Apps==
 
+=== CD ripping ===
+
+Asunder is simple, does MP3s and is in repos - gets some +1s
+Sound Juicer is Ubuntu default but has had issues in past
+abcde CLI that gets lots of +1s
+RubyRipper well +1ed but not in repos
+apparently a lot rippers use CDparanoia under covers  
 
 ===A3KDu===
 
