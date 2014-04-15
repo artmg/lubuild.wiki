@@ -1,64 +1,3 @@
-==Troubleshooting Hardware==
-
-=== CPU hardware ===
- # check hardware details
- cat /proc/cpuinfo
- cat /proc/meminfo
- # count processor cores
- grep -c processor /proc/cpuinfo
- # credit &gt; http://www.cyberciti.biz/faq/ubuntu-cpu-information/
- # display more detail...
- sudo lshw
-
-=== BIOS Version ===
- 
- # check the BIOS version
- sudo dmidecode -s bios-version
- 
- # help - https://wiki.ubuntu.com/BIOSandUbuntu
- # quote - A buggy BIOS can cause many different and subtle problems to Linux, 
- # ranging from reboot problems, incorrect battery power readings, 
- # suspend/resume not working correctly, and strange ACPI issues''
- 
- # Install FirmWare Tests
- sudo apt-get install fwts
- # run the automated batch tests
- sudo fwts
- # view the logs appended to a log file "results.log"
- 
- # IF you need to update see...
- # help - https://help.ubuntu.com/community/BIOSUpdate
- # includes links to using FreeDos disk to run vendors' DOS-based BIOS update utility
-
-=== Radios enabled/disabled ===
- # show the current state of any hardware switch options
- # to enable or disable radios (like wifi or bluetoot)
- rfkill list all
-  
-==== Wifi won't turn on====
-NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, which is now resolved by a shortcut
-
-; Wifi appears blocked by hardware key
-: NB: this was an issue with a specific model (HP Mini 110) that was NOT using the proprietary Broadcom driver 
- sudo rm /var/lib/NetworkManager/NetworkManager.state
- sudo reboot
- # credit - http://ubuntuforums.org/showthread.php?t=1793994
-
-===Printers===
-====HP====
- # if HP Device Manager not in menu then
- hp-info
-
-
-=== Drivers ===
- ### Detect Video ###
- lspci -k | grep -A3 VGA
- # credit - http://ubuntuforums.org/showthread.php?t=2173550&p=12784913#post12784913
- 
- ### Detect Wifi ###
- lspci -k | grep -iA3 wireless
- # 
-
 ==Troubleshooting the OS==
 
 ===OS Version===
@@ -105,6 +44,96 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
  # flush the relevant handle by sending it 'nothing' 
  > /proc/<Pid>/fd/<HandleId>
 
+
+==Troubleshooting Hardware==
+
+=== CPU hardware ===
+ # check hardware details
+ cat /proc/cpuinfo
+ cat /proc/meminfo
+ # count processor cores
+ grep -c processor /proc/cpuinfo
+ # credit &gt; http://www.cyberciti.biz/faq/ubuntu-cpu-information/
+ # display more detail...
+ sudo lshw
+
+=== BIOS Version ===
+ 
+ # check the BIOS version
+ sudo dmidecode -s bios-version
+ 
+ # help - https://wiki.ubuntu.com/BIOSandUbuntu
+ # quote - A buggy BIOS can cause many different and subtle problems to Linux, 
+ # ranging from reboot problems, incorrect battery power readings, 
+ # suspend/resume not working correctly, and strange ACPI issues''
+ 
+ # Install FirmWare Tests
+ sudo apt-get install fwts
+ # run the automated batch tests
+ sudo fwts
+ # view the logs appended to a log file "results.log"
+ 
+ # IF you need to update see...
+ # help - https://help.ubuntu.com/community/BIOSUpdate
+ # includes links to using FreeDos disk to run vendors' DOS-based BIOS update utility
+
+=== Radios ===
+
+==== enabled/disabled ====
+ # show the current state of any hardware switch options
+ # to enable or disable radios (like wifi or bluetoot)
+ rfkill list all
+  
+==== Wifi won't turn on====
+NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, which is now resolved by a shortcut
+
+; Wifi appears blocked by hardware key
+: NB: this was an issue with a specific model (HP Mini 110) that was NOT using the proprietary Broadcom driver 
+ sudo rm /var/lib/NetworkManager/NetworkManager.state
+ sudo reboot
+ # credit - http://ubuntuforums.org/showthread.php?t=1793994
+
+==== Bluetooth devices ====
+
+
+=== HIDs (Human Input Devices) ===
+
+==== Keyboard ====
+ # simple list of input devices
+ xinput -list
+ # credit - http://superuser.com/questions/75817/two-keyboards-on-one-computer-when-i-write-with-a-i-want-a-us-keyboard-layout
+  
+ # test the input (using the id)
+ xinput test 14
+ # credit - http://stackoverflow.com/a/21819422
+ 
+ # list intput device details
+ cat /proc/bus/input/devices
+ # check corresponding Handlers 
+ cat /proc/bus/input/handlers 
+
+ # other diagnostic info 
+ dmesg|tail
+ cat /var/log/Xorg.0.log|tail
+ lsmod
+ # credit - https://wiki.ubuntu.com/DebuggingKeyboardDetection#In_case_your_keyboard_doesn.27t_work_at_all
+
+
+
+===Printers===
+====HP====
+ # if HP Device Manager not in menu then
+ hp-info
+
+
+=== Drivers ===
+ ### Detect Video ###
+ lspci -k | grep -A3 VGA
+ # credit - http://ubuntuforums.org/showthread.php?t=2173550&p=12784913#post12784913
+ 
+ ### Detect Wifi ###
+ lspci -k | grep -iA3 wireless
+ # 
 
 ==Troubleshooting Apps==
 ===Check Application version===
