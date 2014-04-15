@@ -66,7 +66,8 @@ Also restore from hibernate - wifi not active and connot be enabled or disabled!
  # Create Playlist: No
  # Eject when finished: Yes
  # Music Filenames: %N %T
- # OGG Quality: 3
+ # OGG Quality: 1
+
 /dev/cdrom
 /media/Windows/Media/Music.IN
 0
@@ -80,7 +81,7 @@ Also restore from hibernate - wifi not active and connot be enabled or disabled!
 0
 1
 10
-3
+1
 5
 unused
 600
@@ -105,7 +106,6 @@ freedb.freedb.org
 2
 0
 0
-
 
 * Asunder is simple, does MP3s and is in repos - gets some +1s (like apparently a lot of rippers) uses CDparanoia under covers  
 * Sound Juicer is Ubuntu default but has had issues in past
