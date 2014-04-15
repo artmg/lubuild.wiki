@@ -52,11 +52,65 @@ Also restore from hibernate - wifi not active and connot be enabled or disabled!
 
 === CD ripping ===
 
-Asunder is simple, does MP3s and is in repos - gets some +1s
-Sound Juicer is Ubuntu default but has had issues in past
-abcde CLI that gets lots of +1s
-RubyRipper well +1ed but not in repos
-apparently a lot rippers use CDparanoia under covers  
+ sudo apt-get install -y asunder
+ # Add Asunder to options when inserting CD
+ sudo leafpad /usr/share/applications/asunder.desktop
+
+ # add the following line
+ MimeType=x-content/audio-cdda;
+
+ # Not sure about getting LAME working for MP3 output so use ogg
+
+ # changes to config stored in ~/.config/asunder
+ # Destination Folder: choose Media.IN/Music.IN
+ # Create Playlist: No
+ # Eject when finished: Yes
+ # Music Filenames: %N %T
+ # OGG Quality: 3
+/dev/cdrom
+/media/Windows/Media/Music.IN
+0
+1
+%N %T
+%A - %L
+%A - %L
+0
+0
+1
+0
+1
+10
+3
+5
+unused
+600
+450
+1
+1
+0
+10.0.0.1
+8080
+0
+1
+1
+3
+0
+freedb.freedb.org
+8880
+0
+2
+0
+60
+0
+2
+0
+0
+
+
+* Asunder is simple, does MP3s and is in repos - gets some +1s (like apparently a lot of rippers) uses CDparanoia under covers  
+* Sound Juicer is Ubuntu default but has had issues in past
+* abcde CLI that gets lots of +1s
+* RubyRipper well +1ed but not in repos
 
 ===A3KDu===
 
@@ -191,4 +245,3 @@ Choices:
 * sshmote
 * what about plex or xbmc?
 * gmote?
-
