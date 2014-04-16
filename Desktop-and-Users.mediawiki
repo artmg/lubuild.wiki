@@ -1,3 +1,50 @@
+== Display Manager (login screen) ==
+===Auto login===
+
+ ### Lubuntu LightDM autologon 
+ # edit the global config file
+ sudo xxx-gnome-editor /etc/lightdm/lightdm.conf
+ # NB: there are per-user config files called .dmrc in users' home folders
+
+ # You can edit the config file directly:
+ #  user-session=
+ # to configure autologin
+ #   autologin-user=MyUserName
+ #   autologin-user-timeout=0
+
+ # old Notes on LXDM Autologon
+ # check that the right file is set 
+ update-alternatives --get-selections|grep lxdm
+ # then edit it, e.g.
+ sudo gedit /etc/xdg/lubuntu/lxdm/lxdm.conf
+
+=== Auto Start ===
+ # XFCE & LXDE use .desktop files in
+ # 
+ ls ~/.config/autostart/
+ # In Xubuntu, to diagnose issues with applications added into startup apps, also check :
+ ls ~/Desktop/Autostart/
+ # /etc/X11/gdm/PostLogin/Default
+
+ # manual alternatives:
+ # Ubuntu: System / Preferences / Startup applications
+ # Xubuntu: Applications / Settings / Session and Startup / Application Autostart
+
+===Switch DM===
+
+ # which Display Manager (login screen) are you currently using?
+ suco cat /etc/X11/default-display-manager
+ # If you want to swap to a different display manager, then perhaps a safer alternative to editing that file would be to 
+ sudo dpkg-reconfigure yourDM
+ # where yourDM could be   lightdm    or     lxdm      
+
+ # list all session types (desktop environments) available 
+ ls /usr/share/xsessions
+ # CAT the specific file to see details of what starts up. 
+ # You can set the default session by putting the name from the .desktop file into the command:
+ sudo /usr/lib/lightdm/lightdm-set-defaults -s New-Session-Name
+
+
 ==From Collector==
 
 ===Launchers===
