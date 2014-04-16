@@ -5,6 +5,7 @@
  # What version is my system
  uname
  lsb_release
+ # lsb_release -sr
  
 ===OS Architecture===
  
@@ -148,12 +149,27 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
 
 ===Which Applications===
 
+ # list all installed packages
+ dpkg --get-selections
+
+ # find if certain applications are installed:
+ dpkg --get-selections | grep searchterm
+
+
  # output a list of all application commands from the start menus into Downloads folder
  # credit - https://help.ubuntu.com/community/Lubuntu/Setup#Applications
  sed -nrs '/^\[Desktop Entry\]/d;/^(\[|Name=|Exec=)/p;${g;p}' /usr/share/applications/*.desktop > ~/Downloads/Names-n-Commands.txt 
 
+ # list packages in ascending order of size
+ dpkg-query -W --showformat='${Installed-Size;10}\t${Package}\n' | sort -k1,1n
+ # credit - http://ubuntuforums.org/showpost.php?p=5846974&amp;postcount=2
+
+ # list files and locations from package
+ dpkg -L gedit
+ # credit - UBUNTU HACKS by Jonathan Oxer, Kyle Rankin &amp; Bill Childers (O'Reilly ISBN 0-596-52720-9)
+ # source - http://ubuntuforums.org/showpost.php?p=1666921&amp;postcount=5
+
 ===Specific App Issues===
-====Geany====
 ====Geany====
  # ''Geany tried to access the Unix Domain socket of another instance running as another user''
  # credit - http://forum.tinycorelinux.net/index.php?topic=7072.0
