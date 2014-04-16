@@ -112,6 +112,17 @@ freedb.freedb.org
 * abcde CLI that gets lots of +1s
 * RubyRipper well +1ed but not in repos
 
+=== XBMC ===
+
+ # credit http://wiki.xbmc.org/index.php?title=HOW-TO:Install_XBMC_for_Linux
+ sudo apt-get install python-software-properties pkg-config
+ sudo apt-get install software-properties-common
+ sudo add-apt-repository -y ppa:team-xbmc/ppa
+ sudo apt-get update
+ sudo apt-get install xbmc
+
+ 
+
 ===A3KDu===
 
 * VNC daemon ??
