@@ -86,7 +86,7 @@
  rfkill list all
   
 ==== Wifi won't turn on====
-NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, which is now resolved by a shortcut
+NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, which is now resolved by a shortcut to '''nmcli'''
 
 ; Wifi appears blocked by hardware key
 : NB: this was an issue with a specific model (HP Mini 110) that was NOT using the proprietary Broadcom driver 
@@ -96,6 +96,16 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
 
 ==== Bluetooth devices ====
 
+===== disconnection issues after suspend =====
+
+ cat /var/log/syslog|grep -i blue|tail
+ # may show something like...
+ # Bluetooth: hci0 link tx timeout
+ # Bluetooth: hci0 killing stalled connection 10:73:00:00:06:02
+
+ # reset the adapter
+ sudo hciconfig hci0 reset
+ # credit - https://help.ubuntu.com/community/BluetoothSetup
 
 === HIDs (Human Input Devices) ===
 
