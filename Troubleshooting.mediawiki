@@ -45,6 +45,11 @@
  # flush the relevant handle by sending it 'nothing' 
  > /proc/<Pid>/fd/<HandleId>
 
+=== Hostname ===
+
+# to check the hostname (works on remotely attached drives)
+cat /etc/hostname
+# to change the hostname see http://askubuntu.com/a/16443
 
 ==Troubleshooting Hardware==
 
