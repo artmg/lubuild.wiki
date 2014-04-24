@@ -28,6 +28,18 @@
  # help - https://help.ubuntu.com/community/Boot-Repair
  # help > http://paste.ubuntu.com/1606498/
 
+===Resource utilisation===
+
+ # CLI...
+ top
+ # htop as alternative, showing process hierarchy - needs installing
+ # consider respected CLI 'glances' tool - http://askubuntu.com/a/293447
+ 
+ # GUI (or via System Tools menu)
+ lxtask
+ # or in Ubuntu...
+ gnome-system-monitor
+
 ===Disk space===
 
  # check the (spare) capacity on all disks
