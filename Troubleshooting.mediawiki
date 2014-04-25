@@ -174,7 +174,7 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
  # Then get detailed version info
  dpkg -s fullpackagename
 
-===Which Applications===
+===Which Applications ...===
 
  # list all installed packages
  dpkg --get-selections
@@ -195,6 +195,15 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
  dpkg -L gedit
  # credit - UBUNTU HACKS by Jonathan Oxer, Kyle Rankin &amp; Bill Childers (O'Reilly ISBN 0-596-52720-9)
  # source - http://ubuntuforums.org/showpost.php?p=1666921&amp;postcount=5
+
+====...are default file handlers?====
+
+ gnome-text-editor ~/.local/share/applications/mimeapps.list
+ # If firefox does not recognise the file type it will also use this file to choose the default handler
+ # credit - https://bugs.launchpad.net/ubuntu/+source/firefox/+bug/918019/comments/12
+ # also - http://forums.opensuse.org/showthread.php/477775
+ # help - http://askubuntu.com/a/223921
+ # help - http://www.libre-software.net/change-the-default-application-ubuntu-linux
 
 ===Specific App Issues===
 ====Geany====
