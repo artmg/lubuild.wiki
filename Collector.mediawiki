@@ -112,6 +112,15 @@ freedb.freedb.org
 * abcde CLI that gets lots of +1s
 * RubyRipper well +1ed but not in repos
 
+=== DVD ripping ===
+
+ # MakeMKV wraps to single file (nicely for XBMC) but no compression
+ # Handbrake supports MKV too but excellent balance of quality and compression in h264
+ # AcidRip and dvd::rip are in multiverse 
+ # help - https://help.ubuntu.com/community/RestrictedFormats/RippingDVDs
+ sudo apt-get install dvdrip
+
+
 === XBMC ===
 
  # credit http://wiki.xbmc.org/index.php?title=HOW-TO:Install_XBMC_for_Linux
