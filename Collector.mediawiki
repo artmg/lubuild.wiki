@@ -207,8 +207,8 @@ If you have an encrypted swap and want to enable hibernate
  sudo cp /etc/samba/smb.conf /etc/samba/smb.conf.master
  # edit master file
  sudo gnome-text-editor /etc/samba/smb.conf.master
-
-
+ 
+ 
  ### Sample shares ####
  # unauthenticated access to a share
  [ShareName]
@@ -222,10 +222,9 @@ If you have an encrypted swap and want to enable hibernate
  # deprecated options
  # writable = (opposite of read only = )
  # public = (equivalent to guest ok = )
-
-
+ 
  # test the master file and create real conf file
- testparm -s /etc/samba/smb.conf.master && testparm -s /etc/samba/smb.conf.master|sudo tee /etc/samba/smb.conf
+ testparm -s /etc/samba/smb.conf.master && testparm -s /etc/samba/smb.conf.master | sudo tee /etc/samba/smb.conf
  # credit - http://ubuntuforums.org/showthread.php?t=1462926
  
  ### Restart services with new config ###
