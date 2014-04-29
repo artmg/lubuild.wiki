@@ -172,7 +172,7 @@ If you have an encrypted swap and want to enable hibernate
 
 ====Across LAN====
 
-=====Share them====
+=====Prepare=====
 
  ## FIRST Ensure underlying disks are mounted at logon
  ##  - via GUI using Disks program
@@ -185,7 +185,7 @@ If you have an encrypted swap and want to enable hibernate
  # sudo mkdir /mnt/Label1
  # sudo mount -a
 
-Choices:
+=====Choices=====
 ; Samba
 : Heavier | Windows compatible | ??Secure?? | common | simple from client
 ; STFP (FTP over SSH)
@@ -196,7 +196,9 @@ Choices:
 ; Avahi - Giver
 : Push only!
 
- ### SAMBA ###
+=====Share with Samba=====
+
+ ### SAMBA ### 
  sudo apt-get install -y samba
  
  # back up original
