@@ -205,6 +205,16 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
  # help - http://askubuntu.com/a/223921
  # help - http://www.libre-software.net/change-the-default-application-ubuntu-linux
 
+====...are currently selected alternatives?====
+
+ update-alternatives --get-selections
+ 
+ # check what is available in a specific <name> group
+ # in ascending order of detail returned...
+ update-alternatives --list <name>
+ update-alternatives --display <name>
+ update-alternatives --query <name>
+
 ===Specific App Issues===
 ====Geany====
  # ''Geany tried to access the Unix Domain socket of another instance running as another user''
