@@ -40,6 +40,10 @@
  # or in Ubuntu...
  gnome-system-monitor
 
+ # some performance tweaks, including swapiness
+ cat /proc/sys/vm/swappiness
+ # see more at - https://sites.google.com/site/easylinuxtipsproject/speed
+
 ===Disk space===
 
  # check the (spare) capacity on all disks
