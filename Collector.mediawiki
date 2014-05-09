@@ -50,6 +50,13 @@ Also restore from hibernate - wifi not active and connot be enabled or disabled!
 
 ==Apps==
 
+=== Java ===
+
+ # help - https://help.ubuntu.com/community/Java
+ 
+ # completely replacing open java with Oracle
+ # https://biomedguyproject.wordpress.com/2013/01/01/lubuntu-tweak-7-oracle-java-jre/
+
 === CD ripping ===
 
  sudo apt-get install -y asunder
