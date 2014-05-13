@@ -220,6 +220,25 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
  update-alternatives --query <name>
 
 ===Specific App Issues===
+
+==== Firefox memory usage and performance ====
+
+ # view current memory usage
+ about:memory
+ # you can measure to understand, and also use the Minimise Memory Usage button to clear some out
+ #
+ # view current cache usage
+ about:cache  
+ # 
+ # Firefox performance issues are often down to extensions or plugins, see
+ # https://support.mozilla.org/en-US/kb/troubleshoot-extensions-themes-to-fix-problems
+ # 
+ # some users report that disabling UbuFox extension dramatically increases performance
+ # but there may have been specific issues
+ # 
+ # If you discover you cannot reduce Firefox memory usage
+ # consider the tweaks for swapiness under OS troubleshooting
+
 ====Geany====
  # ''Geany tried to access the Unix Domain socket of another instance running as another user''
  # credit - http://forum.tinycorelinux.net/index.php?topic=7072.0
