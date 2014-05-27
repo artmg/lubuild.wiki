@@ -186,7 +186,6 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
  # find if certain applications are installed:
  dpkg --get-selections | grep searchterm
 
-
  # output a list of all application commands from the start menus into Downloads folder
  # credit - https://help.ubuntu.com/community/Lubuntu/Setup#Applications
  sed -nrs '/^\[Desktop Entry\]/d;/^(\[|Name=|Exec=)/p;${g;p}' /usr/share/applications/*.desktop > ~/Downloads/Names-n-Commands.txt 
@@ -218,6 +217,9 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
  update-alternatives --list <name>
  update-alternatives --display <name>
  update-alternatives --query <name>
+
+==== ...depend on this one?====
+ apt-cache rdepends packagename
 
 ===Specific App Issues===
 
