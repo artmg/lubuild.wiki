@@ -31,8 +31,8 @@ Encoding=UTF-8
 Type=Application
 Name=Open Volumes
 Icon=gcr-key
-Exec=${HOME}/bin/volumes_open.sh
-Terminal=true
+Exec=lxterminal -e "${HOME}/bin/volumes_open.sh"
+Terminal=false
 EOF!
 cat <<-EOF! > ~/Desktop/Volumes_Close.desktop
 [Desktop Entry]
@@ -40,8 +40,8 @@ Encoding=UTF-8
 Type=Application
 Name=Close Volumes
 Icon=gcr-key
-Exec=${HOME}/bin/volumes_close.sh
-Terminal=true
+Exec=lxterminal -e "${HOME}/bin/volumes_close.sh"
+Terminal=false
 EOF!
 ```
 
