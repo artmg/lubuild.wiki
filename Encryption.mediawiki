@@ -29,7 +29,7 @@ cat <<-EOF! > ~/Desktop/Volumes_Open.desktop
 [Desktop Entry]
 Encoding=UTF-8
 Type=Application
-Name=Volumes_Open
+Name=Open Volumes
 Icon=gcr-key
 Exec=${HOME}/bin/volumes_open.sh
 Terminal=true
@@ -38,7 +38,7 @@ cat <<-EOF! > ~/Desktop/Volumes_Close.desktop
 [Desktop Entry]
 Encoding=UTF-8
 Type=Application
-Name=Volumes_Close
+Name=Close Volumes
 Icon=gcr-key
 Exec=${HOME}/bin/volumes_close.sh
 Terminal=true
