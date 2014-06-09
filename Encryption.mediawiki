@@ -11,35 +11,39 @@
  # http://code.google.com/p/cryptsetup/wiki/FrequentlyAskedQuestions
  # 
 
- mkdir ~/bin
- cat <<-EOF! > ~/bin/volumes_open.sh
- #!/bin/bash
- sudo losetup /dev/loop0 /media/Windows/Wallet/ws.vol
- sudo losetup /dev/loop1 /media/Windows/Wallet/jtb.vol
- EOF!
- cat <<-EOF! > ~/bin/volumes_close.sh
- #!/bin/bash
- sudo losetup -d /dev/loop0
- sudo losetup -d /dev/loop1
- EOF!
- chmod +x ~/bin/volumes_open.sh
- chmod +x ~/bin/volumes_close.sh
- cat <<-EOF! > ~/Desktop/Volumes_Open.desktop
- [Desktop Entry]
- Encoding=UTF-8
- Type=Application
- Name=Volumes_Open
- Exec=${HOME}/bin/volumes_open.sh
- Terminal=true
- EOF!
- cat <<-EOF! > ~/Desktop/Volumes_Close.desktop
- [Desktop Entry]
- Encoding=UTF-8
- Type=Application
- Name=Volumes_Close
- Terminal=true
- Exec=${HOME}/bin/volumes_close.sh
- EOF!
+```
+mkdir ~/bin
+cat <<-EOF! > ~/bin/volumes_open.sh
+#!/bin/bash
+sudo losetup /dev/loop0 /media/Windows/Wallet/ws.vol
+sudo losetup /dev/loop1 /media/Windows/Wallet/jtb.vol
+EOF!
+cat <<-EOF! > ~/bin/volumes_close.sh
+#!/bin/bash
+sudo losetup -d /dev/loop0
+sudo losetup -d /dev/loop1
+EOF!
+chmod +x ~/bin/volumes_open.sh
+chmod +x ~/bin/volumes_close.sh
+cat <<-EOF! > ~/Desktop/Volumes_Open.desktop
+[Desktop Entry]
+Encoding=UTF-8
+Type=Application
+Name=Volumes_Open
+Icon=gcr-key
+Exec=${HOME}/bin/volumes_open.sh
+Terminal=true
+EOF!
+cat <<-EOF! > ~/Desktop/Volumes_Close.desktop
+[Desktop Entry]
+Encoding=UTF-8
+Type=Application
+Name=Volumes_Close
+Icon=gcr-key
+Exec=${HOME}/bin/volumes_close.sh
+Terminal=true
+EOF!
+```
 
 == Utilities ==
 
