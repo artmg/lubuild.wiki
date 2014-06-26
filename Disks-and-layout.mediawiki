@@ -4,6 +4,13 @@
  # Rename USB drive or flash / SD card to change label:
  # help > https://help.ubuntu.com/community/RenameUSBDrive
 
+===Align partitions on flash===
+
+Gnome disk utility does not currently create partitions that are automatically aligned. This causes performance issues, even on Flash/SSD media.
+* fdisk and parted apparently DO - http://superuser.com/a/700554 
+* extensive help with fdisk http://www.thomas-krenn.com/en/wiki/Partition_Alignment
+* params for parted http://unix.stackexchange.com/a/49274
+
 ===Media devices using MTP===
 
 13.10 includes support for MTP devices (''via GVFS?''), but by default devices appear in PCManFM under  the '''mtp:''' protocol, e.g. ''mtp://\[usb:001,003\]/Card'', however they also appear under a ''real'' filesystem location under...
