@@ -1,5 +1,21 @@
 ==Encrypted Volumes==
 
+=== Privilege ===
+
+```
+# Add users to following groups to avoid privileged authentication for:
+# * fuse - "Authentication is required to unlock the encrypted device"
+# * disk - sudo (execute as root on) losetup
+USER_NAME=yourusername
+sudo adduser $USER_NAME disk
+sudo adduser $USER_NAME fuse
+groups $USER_NAME
+# alternatives to adding to "disk" include:
+# 1 adding udev rule to allow losetup without sudo
+# 2 automount via fstab - http://forum.osdev.org/viewtopic.php?f=13&t=24712
+# 3 using pmount - http://pmount.alioth.debian.org/
+```
+
 ===Using Existing Volumes===
 
  # current instructions are
@@ -15,13 +31,13 @@
 mkdir ~/bin
 cat <<-EOF! > ~/bin/volumes_open.sh
 #!/bin/bash
-sudo losetup /dev/loop0 /media/Windows/Wallet/ws.vol
-sudo losetup /dev/loop1 /media/Windows/Wallet/jtb.vol
+losetup /dev/loop0 /media/Windows/Wallet/ws.vol
+losetup /dev/loop1 /media/Windows/Wallet/jtb.vol
 EOF!
 cat <<-EOF! > ~/bin/volumes_close.sh
 #!/bin/bash
-sudo losetup -d /dev/loop0
-sudo losetup -d /dev/loop1
+losetup -d /dev/loop0
+losetup -d /dev/loop1
 EOF!
 chmod +x ~/bin/volumes_open.sh
 chmod +x ~/bin/volumes_close.sh
