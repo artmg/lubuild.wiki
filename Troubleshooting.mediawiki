@@ -69,20 +69,31 @@ cat /etc/hostname
 
 ==Troubleshooting Hardware==
 
-=== CPU hardware ===
+=== CPU ===
  # check hardware details
  cat /proc/cpuinfo
- cat /proc/meminfo
  # count processor cores
  grep -c processor /proc/cpuinfo
  # credit &gt; http://www.cyberciti.biz/faq/ubuntu-cpu-information/
  # display more detail...
- sudo lshw
+ sudo lshw | less
+
+=== RAM ===
+ # check hardware details
+ cat /proc/meminfo
+ # count processor cores
+ sudo dmidecode -t memory
+ # display more detail...
+ sudo lshw | less
 
 === BIOS Version ===
  
  # check the BIOS version
  sudo dmidecode -s bios-version
+ # check more detail
+ sudo dmidecode -s bios-vendor && sudo dmidecode -s bios-version && sudo dmidecode -s bios-release-date
+ # even more
+ sudo dmidecode -t bios
  
  # help - https://wiki.ubuntu.com/BIOSandUbuntu
  # quote - A buggy BIOS can cause many different and subtle problems to Linux, 
