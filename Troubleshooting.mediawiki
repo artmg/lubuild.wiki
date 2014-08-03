@@ -7,6 +7,9 @@
  lsb_release
  # lsb_release -sr
  
+ # on a LiveUSB you can check without booting by opening the file README.diskdefines in the root of the media
+
+
 ===OS Architecture===
  
  # Detect Processor Arch
