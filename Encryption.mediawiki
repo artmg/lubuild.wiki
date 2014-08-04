@@ -20,21 +20,12 @@ groups $USER_NAME
 
 ===Using Existing Volumes===
 
- # current instructions are
- #  cryptsetup -c aes-xts-plain -s 512 luksFormat
- # for new volumes consider
- # PBKDF2-sha256 aes-xts
-
- # plain dm-crypt might not be so useful - see plain vs LUKS section
- # http://code.google.com/p/cryptsetup/wiki/FrequentlyAskedQuestions
- # 
-
 ```
 mkdir ~/bin
 cat <<-EOF! > ~/bin/volumes_open.sh
 #!/bin/bash
-losetup /dev/loop0 /media/Windows/Wallet/ws.vol
-losetup /dev/loop1 /media/Windows/Wallet/jtb.vol
+losetup /dev/loop0 /mount/path/vol1
+losetup /dev/loop1 /mount/path/vol2
 EOF!
 cat <<-EOF! > ~/bin/volumes_close.sh
 #!/bin/bash
@@ -61,6 +52,33 @@ Icon=gcr-key
 Exec=lxterminal -e "${HOME}/bin/volumes_close.sh"
 Terminal=false
 EOF!
+```
+
+=== Create New Volumes ===
+
+```
+# cryptsetup luksFormat defaults are often close to optimum
+# e.g. 1.6.0 defaults to --cipher=aes-xts-plain64 for luks
+cryptsetup --help
+# some people suggest increasing the key length although it slows I/O
+# see the difference between aes-xts 256 and 512 bits
+cryptsetup benchmark
+# or number of iterations on the password which increases the time to unlock
+# a more complex hash which can be iterated fewer times in the same duration
+
+# if you do the luksFormat then luksDump you will see the resulting defaults 
+
+# you could choose to increase
+# key length                   -s 512
+# iteration time in mSeconds   -i 5000
+# more complex hash            -h sha256
+# a different cipher           -c twofish-xts
+
+# but remember to balance security with usability
+# and consider that many diverse attack vectors exist
+
+# see also http://code.google.com/p/cryptsetup/wiki/FrequentlyAskedQuestions
+# and https://wiki.archlinux.org/index.php/Dm-crypt/Device_encryption
 ```
 
 == Utilities ==
