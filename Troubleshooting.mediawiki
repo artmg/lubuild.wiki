@@ -173,13 +173,21 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
 
 
 === Drivers ===
- ### Detect Video ###
- lspci -k | grep -A3 VGA
- # credit - http://ubuntuforums.org/showthread.php?t=2173550&p=12784913#post12784913
- 
- ### Detect Wifi ###
- lspci -k | grep -iA3 wireless
- # 
+```
+### Detect Video ###
+lspci -k | grep -A3 VGA
+# credit - http://ubuntuforums.org/showthread.php?t=2173550&p=12784913#post12784913
+
+### Detect Wifi ###
+lspci -k | grep -iA3 wireless
+# 
+```
+To update to proprietary drivers use Start / Preferences / Additional Drivers to detect and install
+* either the base package 
+* or the updates 
+
+To check the details of the driver use
+ modinfo drivername 
 
 ==Troubleshooting Apps==
 ===Check Application version===
@@ -269,7 +277,7 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
 # restart lxpanel
 killall lxpanel && lxpanel --profile default &
 # not perfect but may get you out of a jam
-
+```
 
 == Multimedia ==
 
@@ -466,6 +474,7 @@ see [[Troubleshooting#BIOS_Version]]
  # see also https://bugs.launchpad.net/ubuntu/+source/ubuntu-docs/+bug/1241786
 
 some log items indicate screen driver issues - check whether on open source or proprietary drivers
+See '''Drivers - Graphics''' section for details 
 
 ====Other diagnostic suggestions====
  # credit - http://ubuntuforums.org/showthread.php?t=2173550&p=12784913#post12784913
