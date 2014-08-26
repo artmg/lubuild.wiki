@@ -81,11 +81,9 @@ sudo apt-get autoremove -y    # remove unneeded packages and old kernel versions
 
 # any third party drivers may need manual updating
 ```
-
 ==== Latest Mainline ====
 Some driver issues recommend installing the latest mainline kernel as the issue may already have been fixed upstream (help - https://wiki.ubuntu.com/Kernel/MainlineBuilds ). Be aware that these are unsupported, and for diagnostics. You can however install these kernels side-by-side and only use them for specific tests.
-* Browse to 
- http://kernel.ubuntu.com/~kernel-ppa/mainline/?C=N;O=D
+* Browse to http://kernel.ubuntu.com/~kernel-ppa/mainline/?C=N;O=D
 * open the latest folder
 * download 3 .deb files (generic unless you use low latency):
 ** headers for your arch
@@ -94,6 +92,9 @@ Some driver issues recommend installing the latest mainline kernel as the issue 
 * install the .debs
  sudo dpkg -i *.deb
 * reboot into new upstream kernel from grub
+
+===== Remove unwanted kernels =====
+To remove any kernels you no longer need see https://help.ubuntu.com/community/Lubuntu/Documentation/RemoveOldKernels
 
 ==Troubleshooting Hardware==
 
