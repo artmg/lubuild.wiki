@@ -258,6 +258,7 @@ To check the details of the driver use
 
 ====...are currently selected alternatives?====
 
+ # see all <names> that currently have alternatives configured in /etc/alternatives/
  update-alternatives --get-selections
  
  # check what is available in a specific <name> group
