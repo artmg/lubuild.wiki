@@ -171,10 +171,11 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
 === HIDs (Human Input Devices) ===
 
 ==== Keyboard ====
+ 
  # simple list of input devices
  xinput -list
  # credit - http://superuser.com/questions/75817/two-keyboards-on-one-computer-when-i-write-with-a-i-want-a-us-keyboard-layout
-  
+ 
  # test the input (using the id)
  xinput test 14
  # credit - http://stackoverflow.com/a/21819422
