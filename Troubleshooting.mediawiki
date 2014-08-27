@@ -32,7 +32,7 @@
  # help > http://paste.ubuntu.com/1606498/
 
 ===Resource utilisation===
-
+ 
  # CLI...
  top
  # htop as alternative, showing process hierarchy - needs installing
@@ -48,7 +48,7 @@
  # see more at - https://sites.google.com/site/easylinuxtipsproject/speed
 
 ===Disk space===
-
+ 
  # check the (spare) capacity on all disks
  df 
  # check the first level folders
@@ -65,10 +65,10 @@
  > /proc/<Pid>/fd/<HandleId>
 
 === Hostname ===
-
-# to check the hostname (works on remotely attached drives)
-cat /etc/hostname
-# to change the hostname see http://askubuntu.com/a/16443
+ 
+ # to check the hostname (works on remotely attached drives)
+ cat /etc/hostname
+ # to change the hostname see http://askubuntu.com/a/16443
 
 === Latest versions ===
 
@@ -142,6 +142,7 @@ To remove any kernels you no longer need see https://help.ubuntu.com/community/L
 === Radios ===
 
 ==== enabled/disabled ====
+ 
  # show the current state of any hardware switch options
  # to enable or disable radios (like wifi or bluetoot)
  rfkill list all
@@ -158,7 +159,7 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
 ==== Bluetooth devices ====
 
 ===== disconnection issues after suspend =====
-
+ 
  cat /var/log/syslog|grep -i blue|tail
  # may show something like...
  # Bluetooth: hci0 link tx timeout
@@ -184,13 +185,12 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
  cat /proc/bus/input/devices
  # check corresponding Handlers 
  cat /proc/bus/input/handlers 
-
+ 
  # other diagnostic info 
  dmesg|tail
  cat /var/log/Xorg.0.log|tail
  lsmod
  # credit - https://wiki.ubuntu.com/DebuggingKeyboardDetection#In_case_your_keyboard_doesn.27t_work_at_all
-
 
 
 ===Printers===
@@ -258,7 +258,7 @@ To check the details of the driver use
  # help - http://www.libre-software.net/change-the-default-application-ubuntu-linux
 
 ====...are currently selected alternatives?====
-
+ 
  # see all <names> that currently have alternatives configured in /etc/alternatives/
  update-alternatives --get-selections
  
