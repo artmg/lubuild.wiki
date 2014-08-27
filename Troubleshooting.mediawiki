@@ -333,7 +333,6 @@ install:
  AutoConnect=true
 
 ====Sound controls====
-
  # Acer One not adjusting volume with Fn VolUp and Fn VolDn keys
  # credit - http://ubuntuforums.org/archive/index.php/t-1977849.html
  # 
@@ -370,14 +369,14 @@ install:
 
  # help - http://kylewilliams.co.za/2009/03/05/getting-the-lenovo-sl300-camera-to-work-on-linux/comment-page-1
  # see also - http://blog.gmane.org/gmane.linux.drivers.uvc.devel
+ 
+ sudo apt-get remove uvcdynctrl
+ # stops PC becoming totally unusable when 
+ # /var/log/uvcdynctrl-udev.log grows to fill disk
+ # credit > https://bugs.launchpad.net/ubuntu/+source/libwebcam/+bug/811604
 
-sudo apt-get remove uvcdynctrl
-# stops PC becoming totally unusable when 
-# /var/log/uvcdynctrl-udev.log grows to fill disk
-# credit > https://bugs.launchpad.net/ubuntu/+source/libwebcam/+bug/811604
 
-
-==Security===
+==Security==
 === Recover password ===
 
 See Desktop & Users / Recover password
@@ -465,7 +464,8 @@ Some of these are old links...
 
 
 ===Suspend Issues===
-====latest==== 
+====latest====
+ 
  # Try adding USB devices to rc.local 
  sudo gedit /etc/rc.local
  # http://askubuntu.com/questions/144932/why-does-my-laptop-resume-immediately-after-suspend
@@ -479,6 +479,7 @@ Some of these are old links...
  # background: https://wiki.ubuntu.com/UnderstandingSuspend
 
 ====Previous notes====
+ 
  # help - https://wiki.ubuntu.com/BIOSandUbuntu
  # quote: A buggy BIOS can cause many different and subtle problems to Linux, 
  # ranging from reboot problems, incorrect battery power readings, 
