@@ -139,6 +139,22 @@ To remove any kernels you no longer need see https://help.ubuntu.com/community/L
  # help - https://help.ubuntu.com/community/BIOSUpdate
  # includes links to using FreeDos disk to run vendors' DOS-based BIOS update utility
 
+=== Disks ===
+for help on disk and partition diagnostics see http://www.howtogeek.com/howto/37659/the-beginners-guide-to-linux-disk-utilities/
+
+==== SMART tests ====
+ 
+ gnome-disks
+ # highlight the drive and check in the Drive Settings menu for SMART Data and Self Tests
+ 
+ # if this is greyed outon External USB devices, you may need a separate utility to send
+ # the SMART ATA commands via the USB interface
+ sudo apt-get install -y smartmontools
+ 
+ sudo smartctl -i /dev/sdX
+ # you may need the -d sat option if the drive is not in the smartctl database
+ # for USB device compatibility see http://www.smartmontools.org/wiki/Supported_USB-Devices 
+
 === Radios ===
 
 ==== enabled/disabled ====
