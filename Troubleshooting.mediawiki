@@ -151,9 +151,14 @@ for help on disk and partition diagnostics see http://www.howtogeek.com/howto/37
  # the SMART ATA commands via the USB interface
  sudo apt-get install -y smartmontools
  
+ # check that SMART is available on the device 
  sudo smartctl -i /dev/sdX
  # you may need the -d sat option if the drive is not in the smartctl database
  # for USB device compatibility see http://www.smartmontools.org/wiki/Supported_USB-Devices 
+ 
+ # check the health
+ sudo smartctl -H /dev/sdX
+ # if you have issues refer to http://blog.shadypixel.com/monitoring-hard-drive-health-on-linux-with-smartmontools/
 
 === Radios ===
 
