@@ -226,6 +226,9 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
 lspci -k | grep -A3 VGA
 # credit - http://ubuntuforums.org/showthread.php?t=2173550&p=12784913#post12784913
 
+### Detailed video config ###
+sudo lshw -C video
+
 ### Detect Wifi ###
 lspci -k | grep -iA3 wireless
 # 
