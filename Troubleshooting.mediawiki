@@ -151,7 +151,6 @@ Quote from [[https://wiki.ubuntu.com/BIOSandUbuntu]]
  A buggy BIOS can cause many different and subtle problems to Linux, ranging from reboot problems, incorrect battery power readings, suspend/resume not working correctly, and strange ACPI issues
 
 You should also bear in mind that system or driver bug reports might get rejected if the BIOS has been superseded. For help with BIOS Upgrades see [[https://help.ubuntu.com/community/BIOSUpdate]], which includes links to using '''FreeDos over USB''' disk to run vendors' DOS-based BIOS update utility
-```
 ===Disks===
 for help on disk and partition diagnostics see http://www.howtogeek.com/howto/37659/the-beginners-guide-to-linux-disk-utilities/
 
@@ -494,8 +493,6 @@ Some of these are old links...
 * try with [[#Latest_mainline_kernel]] or try the alternatives listed at the end of [[https://wiki.ubuntu.com/DebuggingKernelSuspend]]
 * background: [[https://wiki.ubuntu.com/UnderstandingSuspend]]
 * NB System crash bug reports can be rejected if BIOS version has been superseded - strongly consider [[#BIOS_Upgrade]] to latest version
-
-```
 ====Previous notes====
  
  # soak test suspend...
