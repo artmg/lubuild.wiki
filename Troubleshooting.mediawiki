@@ -489,10 +489,10 @@ Some of these are old links...
  # http://askubuntu.com/questions/144932/why-does-my-laptop-resume-immediately-after-suspend
 * Try removing Modules: http://ubuntuforums.org/showthread.php?t=1775514&page=4
 ** other ideas for rc.local changes http://ubuntuforums.org/showthread.php?t=1969615
-* If log items indicate screen driver issues, ensure you are on the default Open Source [[#Drivers]]. Although proprietary drivers are more feature rich, it is not the Ubuntu Community who supports them
-* try with [[#Latest_mainline_kernel]] or try the alternatives listed at the end of [[https://wiki.ubuntu.com/DebuggingKernelSuspend]]
+* If log items indicate screen driver issues, ensure you are on the default Open Source [[Troubleshooting#Drivers]]. Although proprietary drivers are more feature rich, it is not the Ubuntu Community who supports them
+* try with [[Troubleshooting#Latest_mainline_kernel]] or try the alternatives listed at the end of [[https://wiki.ubuntu.com/DebuggingKernelSuspend]]
 * background: [[https://wiki.ubuntu.com/UnderstandingSuspend]]
-* NB System crash bug reports can be rejected if BIOS version has been superseded - strongly consider [[#BIOS_Upgrade]] to latest version
+* NB System crash bug reports can be rejected if BIOS version has been superseded - strongly consider [[Troubleshooting#BIOS_Upgrade]] to latest version
 ====Previous notes====
  
  # soak test suspend...
