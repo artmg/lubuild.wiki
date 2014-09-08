@@ -70,9 +70,9 @@
  cat /etc/hostname
  # to change the hostname see http://askubuntu.com/a/16443
 
-=== Latest versions ===
+===Updates===
 
-Sometimes bringing software to the latest versions can resolve issues
+Sometimes bringing software (both OS and apps) to the latest versions can resolve issues
 ```
 sudo apt-get update           # reread all repo contents
 sudo apt-get upgrade -y       # update all packages
@@ -81,8 +81,8 @@ sudo apt-get autoremove -y    # remove unneeded packages and old kernel versions
 
 # any third party drivers may need manual updating
 ```
-==== Latest Mainline ====
-Some driver issues recommend installing the latest mainline kernel as the issue may already have been fixed upstream (help - https://wiki.ubuntu.com/Kernel/MainlineBuilds ). Be aware that these are unsupported, and for diagnostics. You can however install these kernels side-by-side and only use them for specific tests.
+====Latest mainline kernel====
+Some driver issues recommend installing the latest mainline ('''non-daily''') kernel as the issue may already have been fixed upstream (help - https://wiki.ubuntu.com/Kernel/MainlineBuilds ). Be aware that these are unsupported, and for diagnostics. You can however install these kernels side-by-side and only use them for specific tests.
 * Browse to http://kernel.ubuntu.com/~kernel-ppa/mainline/?C=N;O=D
 * open the latest folder
 * download 3 .deb files (generic unless you use low latency):
@@ -93,8 +93,24 @@ Some driver issues recommend installing the latest mainline kernel as the issue 
  sudo dpkg -i *.deb
 * reboot into new upstream kernel from grub
 
-===== Remove unwanted kernels =====
+
+==== Remove unwanted kernels ====
 To remove any kernels you no longer need see https://help.ubuntu.com/community/Lubuntu/Documentation/RemoveOldKernels
+
+=== Shutdown / reboot ===
+ # Reboot neatly
+ sudo reboot
+ 
+ # neatly shutdown now
+ sudo shutdown now -P
+ 
+ # Immediately pull the plug
+ sudo halt
+
+=== Startup Apps ===
+ # To control what runs at startup, install &amp; use
+ sysv-rc-conf
+
 
 ==Troubleshooting Hardware==
 
@@ -115,59 +131,56 @@ To remove any kernels you no longer need see https://help.ubuntu.com/community/L
  # display more detail...
  sudo lshw | less
 
-=== BIOS Version ===
- 
- # check the BIOS version
- sudo dmidecode -s bios-version
- # check more detail
- sudo dmidecode -s bios-vendor && sudo dmidecode -s bios-version && sudo dmidecode -s bios-release-date
- # even more
- sudo dmidecode -t bios
- 
- # help - https://wiki.ubuntu.com/BIOSandUbuntu
- # quote - A buggy BIOS can cause many different and subtle problems to Linux, 
- # ranging from reboot problems, incorrect battery power readings, 
- # suspend/resume not working correctly, and strange ACPI issues''
- 
- # Install FirmWare Tests
- sudo apt-get install fwts
- # run the automated batch tests
- sudo fwts
- # view the logs appended to a log file "results.log"
- 
- # IF you need to update see...
- # help - https://help.ubuntu.com/community/BIOSUpdate
- # includes links to using FreeDos disk to run vendors' DOS-based BIOS update utility
+===BIOS Version===
+```
+# check the BIOS version
+sudo dmidecode -s bios-version
+# check more detail
+sudo dmidecode -s bios-vendor && sudo dmidecode -s bios-version && sudo dmidecode -s bios-release-date
+# even more
+sudo dmidecode -t bios
 
-=== Disks ===
+# Install FirmWare Tests
+sudo apt-get install fwts
+# run the automated batch tests
+sudo fwts
+# view the logs appended to a log file "results.log"
+```
+====BIOS Upgrade====
+Quote from [[https://wiki.ubuntu.com/BIOSandUbuntu]]
+ A buggy BIOS can cause many different and subtle problems to Linux, ranging from reboot problems, incorrect battery power readings, suspend/resume not working correctly, and strange ACPI issues
+
+You should also bear in mind that system or driver bug reports might get rejected if the BIOS has been superseded. For help with BIOS Upgrades see [[https://help.ubuntu.com/community/BIOSUpdate]], which includes links to using '''FreeDos over USB''' disk to run vendors' DOS-based BIOS update utility
+```
+===Disks===
 for help on disk and partition diagnostics see http://www.howtogeek.com/howto/37659/the-beginners-guide-to-linux-disk-utilities/
 
 ==== SMART tests ====
- 
- gnome-disks
- # highlight the drive and check in the Drive Settings menu for SMART Data and Self Tests
- 
- # if this is greyed outon External USB devices, you may need a separate utility to send
- # the SMART ATA commands via the USB interface
- sudo apt-get install -y smartmontools
- 
- # check that SMART is available on the device 
- sudo smartctl -i /dev/sdX
- # you may need the -d sat option if the drive is not in the smartctl database
- # for USB device compatibility see http://www.smartmontools.org/wiki/Supported_USB-Devices 
- 
- # check the health
- sudo smartctl -H /dev/sdX
- # if you have issues refer to http://blog.shadypixel.com/monitoring-hard-drive-health-on-linux-with-smartmontools/
+```
+gnome-disks
+# highlight the drive and check in the Drive Settings menu for SMART Data and Self Tests
 
+# if this is greyed outon External USB devices, you may need a separate utility to send
+# the SMART ATA commands via the USB interface
+sudo apt-get install -y smartmontools
+
+# check that SMART is available on the device 
+sudo smartctl -i /dev/sdX
+# you may need the -d sat option if the drive is not in the smartctl database
+# for USB device compatibility see http://www.smartmontools.org/wiki/Supported_USB-Devices 
+
+# check the health
+sudo smartctl -H /dev/sdX
+# if you have issues refer to http://blog.shadypixel.com/monitoring-hard-drive-health-on-linux-with-smartmontools/
+```
 === Radios ===
 
-==== enabled/disabled ====
- 
- # show the current state of any hardware switch options
- # to enable or disable radios (like wifi or bluetoot)
- rfkill list all
-  
+====enabled/disabled====
+```
+# show the current state of any hardware switch options
+# to enable or disable radios (like wifi or bluetoot)
+rfkill list all
+```
 ==== Wifi won't turn on====
 NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, which is now resolved by a shortcut to '''nmcli'''
 
@@ -469,47 +482,21 @@ Some of these are old links...
 
 == Troubleshooting Startup / Shutdown ==
 
-=== Shutdown / reboot ===
- # Reboot neatly
- sudo reboot
- 
- # neatly shutdown now
- sudo shutdown now -P
- 
- # Immediately pull the plug
- sudo halt
+===Issues with Hibernate or Suspend===
 
-=== Startup Apps ===
- # To control what runs at startup, install &amp; use
- sysv-rc-conf
-
-
-===Issues with hibernate or suspend===
-
-
-===Suspend Issues===
 ====latest====
- 
- # Try adding USB devices to rc.local 
+* Try adding USB devices to rc.local 
  sudo gedit /etc/rc.local
  # http://askubuntu.com/questions/144932/why-does-my-laptop-resume-immediately-after-suspend
- 
- # Try removing Modules: http://ubuntuforums.org/showthread.php?t=1775514&page=4
- # other ideas for rc.local changes http://ubuntuforums.org/showthread.php?t=1969615
- 
- # try with latest non-daily mainline kernel  https://wiki.ubuntu.com/DebuggingKernelSuspend
- # or try the alternatives listed at the end
- 
- # background: https://wiki.ubuntu.com/UnderstandingSuspend
+* Try removing Modules: http://ubuntuforums.org/showthread.php?t=1775514&page=4
+** other ideas for rc.local changes http://ubuntuforums.org/showthread.php?t=1969615
+* If log items indicate screen driver issues, ensure you are on the default Open Source [[#Drivers]]. Although proprietary drivers are more feature rich, it is not the Ubuntu Community who supports them
+* try with [[#Latest_mainline_kernel]] or try the alternatives listed at the end of [[https://wiki.ubuntu.com/DebuggingKernelSuspend]]
+* background: [[https://wiki.ubuntu.com/UnderstandingSuspend]]
+* NB System crash bug reports can be rejected if BIOS version has been superseded - strongly consider [[#BIOS_Upgrade]] to latest version
 
+```
 ====Previous notes====
- 
- # help - https://wiki.ubuntu.com/BIOSandUbuntu
- # quote: A buggy BIOS can cause many different and subtle problems to Linux, 
- # ranging from reboot problems, incorrect battery power readings, 
- # suspend/resume not working correctly, and strange ACPI issues
- 
-see [[Troubleshooting#BIOS_Version]]
  
  # soak test suspend...
  sudo fwts s3 --s3-multiple=20
@@ -525,9 +512,6 @@ see [[Troubleshooting#BIOS_Version]]
  sudo gdbus call -y -d org.freedesktop.login1 -o /org/freedesktop/login1 -m org.freedesktop.login1.Manager.Suspend true
 
  # see also https://bugs.launchpad.net/ubuntu/+source/ubuntu-docs/+bug/1241786
-
-some log items indicate screen driver issues - check whether on open source or proprietary drivers
-See '''Drivers - Graphics''' section for details 
 
 ====Other diagnostic suggestions====
  # credit - http://ubuntuforums.org/showthread.php?t=2173550&p=12784913#post12784913
