@@ -120,6 +120,12 @@ cryptsetup benchmark
  # enter your passphrase and store SECURELY the key it generates 
  ecryptfs-unwrap-passphrase
 
+ # or explicity specifying the passphrase file to unlock...
+ #
+
+To access the folder contents later see https://help.ubuntu.com/community/EncryptedPrivateDirectory#Live_CD_method_of_opening_a_encrypted_home_directory
+
+
 
 ===Research Notes===
 ====Safe User====
