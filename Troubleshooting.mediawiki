@@ -537,9 +537,28 @@ Some of these are old links...
  # 400-500KB/s is reasonable over wifi, 1MB/s is possible over ethernet
  # or try germany...
  wget 'http://mirror.skylink-datacenter.de/ubuntu-releases/13.10/ubuntu-13.10-desktop-amd64.iso' -O /dev/null
-
+ 
  # quite a close sever for browser-based testing
  x-www-browser http://speedtest.uk.net/
+ 
+ # or an HTML5 (flash-free) server...
+ x-www-browser http://speedof.me/
+
+==== What's using my bandwidth ? ==== 
+
+These are linux utilities to display network traffic per process per remote host...
+
+Candidates:
+* iftop (see cli options)
+* nethogs
+* lsof -i
+* netactview (GUI)
+
+Sources:
+* http://serverfault.com/questions/248223/how-do-i-know-what-processes-are-using-the-network
+* http://www.reddit.com/r/linux/comments/r1v5x/is_there_an_app_in_linux_that_shows_perprocess/
+* http://how-to.wikia.com/wiki/How_to_monitor_network_traffic_on_a_Linux_or_Unix_like_OS
+
 
 
 == Troubleshooting Startup / Shutdown ==
