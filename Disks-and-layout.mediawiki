@@ -84,11 +84,24 @@ if that doesn't work use syslinux to install bootloader
 
 ==LiveUSB==
 
+===Creating a LiveUSB startup disk===
+
+for an alternative to usb-creator-gtk, see  
+
+https://help.ubuntu.com/community/mkusb
+
 ====startup disk creator troubleshooting====
 If you are having issues with usb-creator-gtk crashing, 
 then ensure that your FAT partition covers the whole disk 
 (no small empty slice at the beginning)
 or reboot
+
+=== Live Boot Parameters ===
+
+Although this list is specifically for TAILS, it does explain a wide variety of available 
+boot-time settings you can make on a LiveUSB
+
+https://craftedflash.com/info/live-distro-boot-parameters
 
 ===Alternative to Live USB for regular use===
 If you always use a Live USB in the same PC, then there is no advantage. 
