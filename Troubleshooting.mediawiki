@@ -4,11 +4,14 @@
  
  # What version is my system
  uname
- lsb_release
+ lsb_release -a
+ # short version is...
  # lsb_release -sr
  
  # on a LiveUSB you can check without booting by opening the file README.diskdefines in the root of the media
-
+ 
+ # kernel version
+ cat /proc/version
 
 ===OS Architecture===
  
