@@ -115,6 +115,11 @@ cryptsetup benchmark
  # if it shows standard /dev/sdxN then it's not
  #
 
+==== Hibernate issues with encrypted swap ====
+It is worth mentioning that encrypted swap prevents hibernate (a.k.a. suspend to disk), as a key would be required to decrypt swap after resume. 
+Although https://help.ubuntu.com/community/EncryptedHome#Caveats states that versions 9.10 onwards will encrypt swap if the home is encrypted, it is worth checking using the command in the previous section. 
+If you really want to encrypt swap and hibernate the see the workaround https://help.ubuntu.com/community/EnableHibernateWithEncryptedSwap
+ 
 === Keep home folder encryption key for future ===
 
  # enter your passphrase and store SECURELY the key it generates 
