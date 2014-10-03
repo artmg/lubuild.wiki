@@ -234,6 +234,18 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
  # if HP Device Manager not in menu then
  hp-info
 
+===Monitors and Displays===
+
+ # display devices and available modes
+ xrandr
+ 
+ # detailed info on modes
+ xrandr --verbose
+ 
+ # Extended Display Identification Data (EDID)
+ sudo apt-get install -y read-edid
+ sudo get-edid | parse-edid
+
 
 === Drivers ===
 ```
