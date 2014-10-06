@@ -126,6 +126,9 @@ To remove any kernels you no longer need see https://help.ubuntu.com/community/L
 
 ==Troubleshooting Hardware==
 
+ # display computer model number
+ sudo dmidecode -s system-product-name
+
 === CPU ===
  # check hardware details
  cat /proc/cpuinfo
