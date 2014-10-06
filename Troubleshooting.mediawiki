@@ -432,15 +432,16 @@ killall lxpanel && lxpanel --profile default &
 
 == Multimedia ==
 
-====PulseAudio====
- # Restart Audio
- # http://askubuntu.com/questions/230888/is-there-another-way-to-restart-ubuntu-12-04s-sound-system-if-pulseaudio-alsa-d 
- pulseaudio -k && sudo alsa force-reload
- # Troubleshooting help - http://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/PerfectSetup/
-
-
 ===Audio===
-install:
+
+====Basic sound test====
+
+ # play test sound 
+ aplay /usr/share/sounds/alsa/Front_Center.wav
+ # credit - https://help.ubuntu.com/community/SoundTroubleshooting
+
+====install====
+
  pavucontrol pulseaudio
  blueman
  (desktop icon)
@@ -454,6 +455,14 @@ install:
  # credit > http://ubuntuforums.org/showthread.php?t=2069124
  /etc/bluetooth/audio.conf
  AutoConnect=true
+
+====PulseAudio====
+
+ # Restart Audio
+ # http://askubuntu.com/questions/230888/is-there-another-way-to-restart-ubuntu-12-04s-sound-system-if-pulseaudio-alsa-d 
+ pulseaudio -k && sudo alsa force-reload
+ # Troubleshooting help - http://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/PerfectSetup/
+
 
 ====Other Sound issues====
 
