@@ -96,6 +96,15 @@ Some driver issues recommend installing the latest mainline ('''non-daily''') ke
  sudo dpkg -i *.deb
 * reboot into new upstream kernel from grub
 
+==== Choose preferred kernel ====
+
+The GRUB bootloader will normally default to the latest installed kernel, but you may want to choose a different one. You can do this manually upon each boot, or set the default manually:
+ # change default option, based on 0 as first option
+ # e.g.  GRUB_DEFAULT="1>2"
+ # will choose the second option, and the third option from the submenu (quotes required for submenus)
+ sudo leafpad /etc/default/grub
+ sudo update-grub   
+ # help - https://help.ubuntu.com/community/Grub2/Setup#Configuring_GRUB_2
 
 ==== Remove unwanted kernels ====
 To remove any kernels you no longer need see https://help.ubuntu.com/community/Lubuntu/Documentation/RemoveOldKernels
