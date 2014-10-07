@@ -80,10 +80,14 @@
 
 Sometimes bringing software (both OS and apps) to the latest versions can resolve issues
 ```
+# simple update, no risk of breaking packages or dependencies
+sudo dpkg --configure -a      # complete any previously-interrupted installs
 sudo apt-get update           # reread all repo contents
 sudo apt-get upgrade -y       # update all packages
-sudo apt-get dist-upgrade -y  # load any kernel updates
-sudo apt-get autoremove -y    # remove unneeded packages and old kernels
+
+# potential to remove dependencies, but _MOST_ things _unlikely_ to break (!)
+sudo apt-get dist-upgrade -y  # updates including kernels
+sudo apt-get autoremove -y    # remove obsolete packages and kernels
 
 # any third party drivers may need manual updating
 ```
