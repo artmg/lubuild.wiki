@@ -8,7 +8,8 @@
  # short version is...
  # lsb_release -sr
  
- # on a LiveUSB you can check without booting by opening the file README.diskdefines in the root of the media
+ # on a LiveUSB you can check without booting 
+ # by opening the file README.diskdefines in the media's root 
  
  # kernel version
  cat /proc/version
@@ -51,16 +52,18 @@
  # see more at - https://sites.google.com/site/easylinuxtipsproject/speed
 
 ===Disk space===
- 
+
  # check the (spare) capacity on all disks
  df 
  # check the first level folders
  du --max-depth=1
  # sort it
  du --max-depth=1 -a | sort -nr | head
-
- ## If you delete large files but they are still in use in process handles the space cannot be freed
- # until you flush one of these handles - credit - http://unix.stackexchange.com/a/64737
+ 
+ ## If you delete large files but they are still in use 
+ # in process handles the space cannot be freed
+ # until you flush one of these handles - 
+ # credit - http://unix.stackexchange.com/a/64737
  lsof | grep deleted | grep MyBigFile
  # pick one of the pids and check its handles
  ls -l /proc/<Pid>/fd
@@ -68,7 +71,7 @@
  > /proc/<Pid>/fd/<HandleId>
 
 === Hostname ===
- 
+
  # to check the hostname (works on remotely attached drives)
  cat /etc/hostname
  # to change the hostname see http://askubuntu.com/a/16443
@@ -80,10 +83,14 @@ Sometimes bringing software (both OS and apps) to the latest versions can resolv
 sudo apt-get update           # reread all repo contents
 sudo apt-get upgrade -y       # update all packages
 sudo apt-get dist-upgrade -y  # load any kernel updates
-sudo apt-get autoremove -y    # remove unneeded packages and old kernel versions
+sudo apt-get autoremove -y    # remove unneeded packages and old kernels
 
 # any third party drivers may need manual updating
 ```
+If you want to understand the difference between ''upgrade'' and ''dist-upgrade'' 
+please read http://askubuntu.com/questions/194651/ or to contrast with
+''do-release-ugrade'' behaviour see http://ubuntuforums.org/showthread.php?t=2113373
+
 ====Latest mainline kernel====
 Some driver issues recommend installing the latest mainline ('''non-daily''') kernel as the issue may already have been fixed upstream (help - https://wiki.ubuntu.com/Kernel/MainlineBuilds ). Be aware that these are unsupported, and for diagnostics. You can however install these kernels side-by-side and only use them for specific tests.
 * Browse to http://kernel.ubuntu.com/~kernel-ppa/mainline/?C=N;O=D
