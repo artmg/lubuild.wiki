@@ -10,6 +10,26 @@ Gnome disk utility does not currently create partitions that are automatically a
 * fdisk and parted apparently DO - http://superuser.com/a/700554 
 * extensive help with fdisk http://www.thomas-krenn.com/en/wiki/Partition_Alignment
 * params for parted http://unix.stackexchange.com/a/49274
+```
+# sample parted commands
+# first set your device and check it
+MYDEVICE=/dev/sdX
+sudo parted -s $MYDEVICE print
+
+# to keep your data safe, make SURE it's the RIGHT device BEFORE you continue!!
+
+sudo parted -a optimal $MYDEVICE unit s mkpart primary fat32 8192 100%  # create
+sudo parted -s $MYDEVICE print                                          # show
+sudo parted $MYDEVICE align-check optimal 1                             # check
+
+# NB if you get issues like "is being used. Are you sure you want to continue?"
+# which prevent the command from working, with -s (script mode) then see the 
+# workaround in https://bugs.launchpad.net/ubuntu/+source/parted/+bug/1270203
+
+# finally you can format the partition
+sudo mkfs.fat -n U50 ${MYDEVICE}1
+
+```
 
 ===Media devices using MTP===
 
