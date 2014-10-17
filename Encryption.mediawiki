@@ -102,9 +102,19 @@ cryptsetup benchmark
  # lrwxrwxrwx 1 username username 38 2011-05-08 18:12 .ecryptfs -> /home/.ecryptfs/username/.ecryptfs
  # lrwxrwxrwx 1 username username 37 2011-05-08 18:12 .Private -> /home/.ecryptfs/username/.Private
  # lrwxrwxrwx 1 username username 52 2011-05-08 18:12 README.txt -> /usr/share/ecryptfs-utils/ecryptfs-mount-private.txt
- #
- #
- #
+
+=== Keep home folder encryption key for future ===
+
+ # enter your passphrase and store SECURELY the key it generates 
+ ecryptfs-unwrap-passphrase
+ 
+ # or explicity specifying the passphrase file to unlock...
+ # ???
+
+To access the folder contents later see https://help.ubuntu.com/community/EncryptedPrivateDirectory#Live_CD_method_of_opening_a_encrypted_home_directory (or http://askubuntu.com/questions/238047/how-do-i-mount-an-encrypted-home-directory-on-another-ubuntu-machine )
+
+=== encrypted swap ===
+
  # Is swap encrypted?
  #
  sudo blkid | grep swap
@@ -119,18 +129,6 @@ cryptsetup benchmark
 It is worth mentioning that encrypted swap prevents hibernate (a.k.a. suspend to disk), as a key would be required to decrypt swap after resume. 
 Although https://help.ubuntu.com/community/EncryptedHome#Caveats states that versions 9.10 onwards will encrypt swap if the home is encrypted, it is worth checking using the command in the previous section. 
 If you really want to encrypt swap and hibernate the see the workaround https://help.ubuntu.com/community/EnableHibernateWithEncryptedSwap
- 
-=== Keep home folder encryption key for future ===
-
- # enter your passphrase and store SECURELY the key it generates 
- ecryptfs-unwrap-passphrase
-
- # or explicity specifying the passphrase file to unlock...
- #
-
-To access the folder contents later see https://help.ubuntu.com/community/EncryptedPrivateDirectory#Live_CD_method_of_opening_a_encrypted_home_directory
-
-
 
 ===Research Notes===
 ====Safe User====
@@ -147,15 +145,15 @@ using pam_mount to encrpyt at a block file with LUKS or alternatively file by fi
 
 Background on Ubuntu Encryption - mentions some of the folders that may contain sensitive data outside of the home folder - https://help.ubuntu.com/community/EncryptedFilesystemHowto
 
-To later see the contents of the encrypted home from elsewhere...
- http://askubuntu.com/questions/238047/how-do-i-mount-an-encrypted-home-directory-on-another-ubuntu-machine
- https://help.ubuntu.com/community/EncryptedPrivateDirectory#Live_CD_method_of_opening_a_encrypted_home_directory
-
-See Hardware for enabling hibernate with encrypted swap
-
 ====Ubuntu Live Persisent Encrypted Home====
 
+=====More recent Notes===== 
+Forensic Distro 'Kali' has on option where the entire persistence partition is encrypted (using a LUKS ''nuke'' key): http://www.offensive-security.com/kali-linux/kali-encrypted-usb-persistence/
 
+Here's an example from an old Ubuntu release, which states the way the user got this working fine in later 11.04 release https://bugs.launchpad.net/ubuntu/+source/gdm/+bug/563907
+
+=====Older Notes===== 
+```
 Q? Can the new user have a mount passphrase without needing a user login password?
 
 G?: ecryptfs FAQ
@@ -189,7 +187,6 @@ LOADS ABOUT encrypted homes, put SIMPLY
 
 e.g. How to use F6 Esc to add 'user-setup/encrypt-home=true' during a Full Install 
 
-
  http://askubuntu.com/questions/239503/how-to-log-in-after-logout-in-l-ubuntu-live-persistent-usb
 States that Lubuntu 12.10 used and new user added, and only issue was that couldn't log BACK on with builtin (lubuntu) account unless rebooted
 
@@ -204,9 +201,6 @@ and run 'sudo ecryptfs-recover-private' from LiveUSB to recover data from encryp
 
  https://wiki.ubuntu.com/LiveUsbPendrivePersistent
 explains how to partition USB stick for Persistent Live in early ubuntu versions - may give some ideas if encrypted home cannot go inside casper drive
-
- http://members.iinet.net/~herman546/p19.html
-Blow-by-blow how to install ubuntu to a USB drive with encryption (full installation and full encryption)
 
  http://manpg.es/ecryptfs-setup-swap
 If you want to encrypt swap use  ecryptfs-setup-swap to alter /etc/fstab and /etc/crypttab that ensure your swap space is encrypted at every boot
@@ -223,4 +217,9 @@ Vague mention of issues with password entry when creating users in Ubuntu Oneric
 
  research - http://shallowsky.com/blog/linux/install/ubuntu-persistent-live-cd.html
 Vague mention of issues with password entry when creating users in Ubuntu Oneric
+```
+
+These were not on track for the solution we wanted:
+* Full Install (not Live) and Full Disk Encryption - blow by blow for Ubuntu 12.04 Alternate: http://members.iinet.net/~herman546/p19.html
+* Similar (but much simpler) description of installing Mint with option "use entire disk and set up encrypted LVM": http://www.itninja.com/blog/view/create-a-bootable-encrypted-usb-running-linux-mint-16
 
