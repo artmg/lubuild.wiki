@@ -180,6 +180,46 @@ You should also bear in mind that system or driver bug reports might get rejecte
 ===Disks===
 for help on disk and partition diagnostics see http://www.howtogeek.com/howto/37659/the-beginners-guide-to-linux-disk-utilities/
 
+==== Capcity - disk full? ====
+
+```
+# check available space on mounted disks
+df -H
+
+### Identify space hogs in home folders ###
+baobab &
+
+### Clean up root ###
+
+## local package cache ##
+# display cache size
+du -sh /var/cache/apt/archives
+# credit - http://www.howtogeek.com/howto/28502/
+# purge
+sudo apt-get clean
+
+
+## crash logs ##
+# display cache size
+du -sh /var/log
+# purge
+sudo rm -fR /var/log/*
+
+
+## old kernels ##
+# purge
+sudo apt-get update         # re-read package repositories
+sudo dpkg --configure -a    # complete any installations previously aborted 
+sudo apt-get -f install     # sort out packages not correctly installed due to space issues 
+sudo apt-get -y autoremove  # remove any items no longer required, including kernels
+sudo apt-get clean          # re-purge cache for any items just downloaded
+
+
+# re-check available space on mounted disks
+df -H
+
+```
+
 ==== SMART tests ====
 ```
 gnome-disks
