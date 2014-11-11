@@ -4,7 +4,7 @@
  # Rename USB drive or flash / SD card to change label:
  # help > https://help.ubuntu.com/community/RenameUSBDrive
 
-===Align partitions on flash===
+=== Align partitions ===
 
 Gnome disk utility does not currently create partitions that are automatically aligned. This causes performance issues, even on Flash/SSD media.
 ```
@@ -27,6 +27,26 @@ fdisk -l -u /dev/sdX
 
 ```
 
+=== SD card alignment ===
+
+When new SD cards come from the factory, they often have 4MB space at the front, 
+to ensure they are properly aligned, and use Partition ID "0Ch" for maximum compatibility.
+
+```
+# commands to follow....
+# fdisk -c -u /dev/sdX
+
+# n - new
+# start from 8192
+
+# t - change type
+# c ( = 0Ch )
+
+# w - write
+```
+
+===do it with parted===
+as an alternative
 ```
 # help - fdisk and parted apparently DO align properly - http://superuser.com/a/700554 
 # help - params for parted http://unix.stackexchange.com/a/49274
