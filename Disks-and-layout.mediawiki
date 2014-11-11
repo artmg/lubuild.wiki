@@ -7,10 +7,29 @@
 ===Align partitions on flash===
 
 Gnome disk utility does not currently create partitions that are automatically aligned. This causes performance issues, even on Flash/SSD media.
-* fdisk and parted apparently DO - http://superuser.com/a/700554 
-* extensive help with fdisk http://www.thomas-krenn.com/en/wiki/Partition_Alignment
-* params for parted http://unix.stackexchange.com/a/49274
 ```
+# credit - http://www.thomas-krenn.com/en/wiki/Partition_Alignment
+
+# ensure you're using at least v2.17.1
+fdisk -v
+
+# fdisk commands to use ...
+# p - print
+# n - new
+# p - print
+# w - write and exit
+
+# use sectors as units and don't use DOS compatibility mode
+fdisk -c -u /dev/sdX
+
+# ensure your partitions are all aligned
+fdisk -l -u /dev/sdX
+
+```
+
+```
+# help - fdisk and parted apparently DO align properly - http://superuser.com/a/700554 
+# help - params for parted http://unix.stackexchange.com/a/49274
 # sample parted commands
 # first set your device and check it
 MYDEVICE=/dev/sdX
