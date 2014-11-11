@@ -43,6 +43,9 @@ to ensure they are properly aligned, and use Partition ID "0Ch" for maximum comp
 # c ( = 0Ch )
 
 # w - write
+
+# then format
+# mkfs.fat /dev/sdX1 -n LABEL
 ```
 
 ===do it with parted===
