@@ -1,5 +1,9 @@
 ==Disks==
 
+===List devices===
+
+ lsblk
+
 ===Rename USB===
  # Rename USB drive or flash / SD card to change label:
  # help > https://help.ubuntu.com/community/RenameUSBDrive
