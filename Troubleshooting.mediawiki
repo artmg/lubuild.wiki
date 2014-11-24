@@ -478,10 +478,24 @@ sudo apt-get install fglrx
 
 === LXPanel menu bar === 
 
+==== Simple restart ====
+
+ lxpanelctl restart
+
+==== kill and restart =====
 ```
 # restart lxpanel
 killall lxpanel && lxpanel --profile default &
 # not perfect but may get you out of a jam
+```
+
+==== reset all panel settings =====
+```
+# Reset the user's panel to default
+# credit - http://ubuntuforums.org/showthread.php?t=1490938&p=9557050#post9557050
+sudo cp /usr/share/lxpanel/profile/Lubuntu/panels/panel ~/.config/lxpanel/Lubuntu/panels
+sudo chown $USER:$USER  ~/.config/lxpanel/Lubuntu/panels/panel
+lxpanelctl restart
 ```
 
 == Multimedia ==
