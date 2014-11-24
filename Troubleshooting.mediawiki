@@ -496,6 +496,9 @@ killall lxpanel && lxpanel --profile default &
 sudo cp /usr/share/lxpanel/profile/Lubuntu/panels/panel ~/.config/lxpanel/Lubuntu/panels
 sudo chown $USER:$USER  ~/.config/lxpanel/Lubuntu/panels/panel
 lxpanelctl restart
+
+# NB do not attempt to back up the old file into the same folder
+# as the file with the incorrect settings will clash with the refreshed version!
 ```
 
 == Multimedia ==
