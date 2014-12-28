@@ -293,9 +293,24 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
 
 
 ===Printers===
-====HP====
- # if HP Device Manager not in menu then
- hp-info
+ Try connecting to the local CUPS console: http://127.0.0.1:631/
+ See: https://wiki.ubuntu.com/DebuggingPrintingProblems
+
+==== HP ====
+```
+# check installed version of hplip
+dpkg -l hplip
+# see if the version is old
+x-www-browser http://hplipopensource.com/hplip-web/gethplip.html
+
+# validate installation
+hp-check -r
+
+# check your device is set up properly using HP Device Manager 
+hp-info
+# and if not set it up
+hp-setup
+```
 
 ===Monitors and Displays===
 
