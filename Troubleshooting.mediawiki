@@ -50,25 +50,8 @@
  # some performance tweaks, including swapiness
  cat /proc/sys/vm/swappiness
  # see more at - https://sites.google.com/site/easylinuxtipsproject/speed
-
-===Disk space===
-
- # check the (spare) capacity on all disks
- df 
- # check the first level folders
- du --max-depth=1
- # sort it
- du --max-depth=1 -a | sort -nr | head
  
- ## If you delete large files but they are still in use 
- # in process handles the space cannot be freed
- # until you flush one of these handles - 
- # credit - http://unix.stackexchange.com/a/64737
- lsof | grep deleted | grep MyBigFile
- # pick one of the pids and check its handles
- ls -l /proc/<Pid>/fd
- # flush the relevant handle by sending it 'nothing' 
- > /proc/<Pid>/fd/<HandleId>
+See also Troubleshooting Hardware below for checking Disk Utilisation 
 
 === Hostname ===
 
@@ -135,7 +118,7 @@ To remove any kernels you no longer need see https://help.ubuntu.com/community/L
  sysv-rc-conf
 
 
-==Troubleshooting Hardware==
+== Troubleshooting Hardware ==
 
  # display computer model number
  sudo dmidecode -s system-product-name
@@ -177,8 +160,30 @@ Quote from [[https://wiki.ubuntu.com/BIOSandUbuntu]]
  A buggy BIOS can cause many different and subtle problems to Linux, ranging from reboot problems, incorrect battery power readings, suspend/resume not working correctly, and strange ACPI issues
 
 You should also bear in mind that system or driver bug reports might get rejected if the BIOS has been superseded. For help with BIOS Upgrades see [[https://help.ubuntu.com/community/BIOSUpdate]], which includes links to using '''FreeDos over USB''' disk to run vendors' DOS-based BIOS update utility
-===Disks===
-for help on disk and partition diagnostics see http://www.howtogeek.com/howto/37659/the-beginners-guide-to-linux-disk-utilities/
+
+=== Disks ===
+
+The '''gnome-disks''' utility is a handy GUI for most diagnostics
+
+If you need to do full check on a filesystem that is in use, 
+reboot to a Live USB so they are not mounted.
+
+For help on disk and partition diagnostics see 
+http://www.howtogeek.com/howto/37659/the-beginners-guide-to-linux-disk-utilities/
+
+==== Basics ====
+
+ # see which partitions are currently in use and check how full
+ df
+ 
+ # view details of disk partitioning
+ sudo fdisk -l
+ 
+ # provided the filesystem is UNMOUNTED, check it
+ sudo umount /dev/sdbX
+ sudo fsck -t ext4 /dev/sdbX 
+
+ # sudo badblocks /dev/sdbX
 
 ==== Capcity - disk full? ====
 
@@ -186,9 +191,18 @@ for help on disk and partition diagnostics see http://www.howtogeek.com/howto/37
 # check available space on mounted disks
 df -H
 
-### Identify space hogs in home folders ###
-baobab &
+# check the first level folders
+du --max-depth=1
+# sort it
+du --max-depth=1 -a | sort -nr | head
 
+### GUI to identify space hogs (esp in home folders) ###
+baobab &
+```
+
+==== Specifics to clean up ====
+
+```
 ### Clean up root ###
 
 ## local package cache ##
@@ -204,6 +218,17 @@ sudo apt-get clean
 du -sh /var/log
 # purge
 sudo rm -fR /var/log/*
+
+
+## If you delete large files but they are still in use 
+# in process handles the space cannot be freed
+# until you flush one of these handles - 
+# credit - http://unix.stackexchange.com/a/64737
+lsof | grep deleted | grep MyBigFile
+# pick one of the pids and check its handles
+ls -l /proc/<Pid>/fd
+# flush the relevant handle by sending it 'nothing' 
+> /proc/<Pid>/fd/<HandleId>
 
 
 ## old kernels ##
@@ -240,7 +265,7 @@ sudo smartctl -H /dev/sdX
 ```
 === Radios ===
 
-====enabled/disabled====
+==== enabled/disabled ====
 ```
 # show the current state of any hardware switch options
 # to enable or disable radios (like wifi or bluetoot)
@@ -292,7 +317,8 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
  # credit - https://wiki.ubuntu.com/DebuggingKeyboardDetection#In_case_your_keyboard_doesn.27t_work_at_all
 
 
-===Printers===
+=== Printers ===
+
  Try connecting to the local CUPS console: http://127.0.0.1:631/
  See: https://wiki.ubuntu.com/DebuggingPrintingProblems
 
@@ -312,7 +338,7 @@ hp-info
 hp-setup
 ```
 
-===Monitors and Displays===
+=== Monitors and Displays ===
 
  # display devices and available modes
  xrandr
@@ -528,7 +554,7 @@ Also see http://wiki.lxde.org/en/LXPanel
 and https://wiki.archlinux.org/index.php/LXDE
 but bear in mind that the "session" config folder name is likely to be Lubuntu not LXDE
 
-== Multimedia ==
+==Troubleshooting Multimedia options==
 
 ===Audio===
 
@@ -594,7 +620,7 @@ but bear in mind that the "session" config folder name is likely to be Lubuntu n
  # credit > https://bugs.launchpad.net/ubuntu/+source/libwebcam/+bug/811604
 
 
-==Security==
+==Security Troubleshooting==
 === Recover password ===
 
 See Desktop & Users / Recover password
