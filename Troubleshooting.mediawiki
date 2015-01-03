@@ -92,16 +92,23 @@ Some driver issues recommend installing the latest mainline ('''non-daily''') ke
 
 ==== Choose preferred kernel ====
 
-The GRUB bootloader will normally default to the latest installed kernel, but you may want to choose a different one. You can do this manually upon each boot, or set the default manually:
+The GRUB bootloader will normally default to the latest installed kernel, but you may want to choose a different one. For instance, if you have installed the latest mainline kernel, you may wish to revert to the supported kernel version.
+
+* momentarily: 
+** choose from grub menu at cold boot
+* temporarily: 
  # change default option, based on 0 as first option
  # e.g.  GRUB_DEFAULT="1>2"
  # will choose the second option, and the third option from the submenu (quotes required for submenus)
+ # credit - https://help.ubuntu.com/community/Grub2/Submenus
  sudo leafpad /etc/default/grub
  sudo update-grub   
  # help - https://help.ubuntu.com/community/Grub2/Setup#Configuring_GRUB_2
-
-==== Remove unwanted kernels ====
-To remove any kernels you no longer need see https://help.ubuntu.com/community/Lubuntu/Documentation/RemoveOldKernels
+* permanently:
+ # check https://help.ubuntu.com/community/Lubuntu/Documentation/RemoveOldKernels
+ dpkg-query -W -f '${db:Status-Abbrev}\t${Package}\t${Version}\n' linux-image-* | grep -E '^ii'
+ # choose which to remove
+ sudo apt-get autoremove -y linux-image-W.X.Y-Z-generic
 
 === Shutdown / reboot ===
  # Reboot neatly
