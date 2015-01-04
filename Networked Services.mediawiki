@@ -3,7 +3,21 @@
 
 =Networked Services=
 
+== Local Autodiscovery ==
+
+ ### NAME RESOLUTION ###
+ # enable mDNS '.local' name resolution (only needed on Lubuntu, is already enabled on Ubuntu)
+ # credit - http://superuser.com/a/725533
+  
+ sudo apt-get install -y libnss-mdns
+ # this also auto-adds the mdns entries to /etc/nsswitch.conf
+ # later perhaps consider the full Avihi / ZeroConf stack
+ 
 == SSH - (remote) Secure SHell ==
+
+The examples below use the 'default' choice of OpenSSH-Server.
+
+You should configure SSH to work ONLY with Certificates, to remove the risk of attacking passwords with brute-force, and this should render it reasonably secure, even when accessible from the public internet. If you wanted to go a step further you could use Port Knocking (see https://help.ubuntu.com/community/PortKnocking), but don't forget that obscurity is not a replacement for true security.  
 
 === Private and Public Keys ===
 
@@ -42,6 +56,8 @@ ssh-keygen -t rsa -b 4096
 
 ==== generate keys on Windows ====
 
+Use PuttyGen to import and convert it to a PPK file - credit - http://linux-sxs.org/networking/openssh.putty.html
+
 * Run PuttyGen 
 * Accept SSH-2 RSA default keytype 
 * Enter 4096 as number of bits 
@@ -77,11 +93,18 @@ sudo gnome-text-editor /etc/ssh/sshd_config
 # Choose a non-default port
 #Port 22
 Port 2200
+# use multiple entries, each on separate lines, to open multiple ports
+
+# Sudo should give you all the root access you need 
+PermitRootLogin no
 
 # strict Authentication
 PubkeyAuthentication yes
+
+RSAAuthentication no
 PasswordAuthentication no
 UsePAM no
+
 
 # new keyfile location in case of encrypted home (see below)
 AuthorizedKeysFile    /etc/ssh/%u/authorized_keys
@@ -102,6 +125,10 @@ REMOTEUSER=<username>
 sudo mkdir -p /etc/ssh/$REMOTEUSER
 sudo cp /etc/ssh/$REMOTEUSER/authorized_keys{,.backup_`date +%y%m%d.%H%M%S`}
 cat id_rsa.pub | sudo tee -a /etc/ssh/$REMOTEUSER/authorized_keys
+
+# For additional security you can prepend authorized_keys entries with command= or other restrictive options
+# help - https://help.ubuntu.com/community/SSH/OpenSSH/Keys#Where_to_From_Here.3F
+
 ```
 
 ==== restart to read new config ====
@@ -140,6 +167,107 @@ ssh user@computer
 see ...
 * https://help.ubuntu.com/community/SSH/OpenSSH/Keys#Troubleshooting
 * https://help.ubuntu.com/community/SSH/OpenSSH/Configuring#Troubleshooting
+
+=================
+
+== Remote Desktop Server ==
+
+=== Vino ====
+
+Ubuntu now incorporates '''vino''' by befault - see https://help.ubuntu.com/community/VNC/Servers#vino
+
+=== Starting VNC over SSH ===
+
+Using SSH tunnelling is recommended as a more secure way to allow VNC over the internet.<br />
+
+* If you only want people to VNC to your visible desktop then see https://help.ubuntu.com/community/VNC#Let_other_people_view_your_desktop
+
+Configure your SSH client (e.g. putty) with:
+
+<pre>Hostname: &lt;remote IP or DynDNS&gt;
+Connection Type: SSH
+Port: 22 (default)
+Connection - Data - username: &lt;case sensitive username on remote system&gt;
+Connection - SSH - Preferred protocol: 2 only 
+Connection - SSH - Auth - Private Key: &lt;PPK file created in PuttyGen&gt;
+Connection - SSH - Tunnels - Forwarded Ports: 5900 -&gt; localhost:5900 
+Session - Save as &quot;SSH Session&quot;</pre>
+Either open the session to connect via secure shell and execute the following command or
+
+<pre>x11vnc -safer -localhost -nopw -once -display :0</pre>
+Alternatively load the &quot;SSH Session&quot; you saved and add this as the  
+
+<pre>Connection - SSH - Remote Command:</pre>
+before saving the session as &quot;VNC Session&quot; <br /><br />Now you can start your VNC client connection to '''localhost::5900'''
+
+=== Debugging SSH connections ===
+
+If Putty gives you the error:
+
+<pre>Network error: Connection refused</pre>
+then first of all ensure that your destination IP address is still valid (e.g. no IP duplication or accidental changes due to missing reservations)<br /><br />If you have other issues with your Putty connection, try the following...
+
+* Remember usernames on linux are case SENSITIVE
+* Choose SSH type 2-only and try removing extra options (GSSetc?)
+* Try setting in LogLevel VERBOSE or DEBUG in /etc/ssh/sshd_config and restart daemon before checking /var/log/auth.log
+* It will not work if your home directory is encrypted (as the system cannot read the keys) - if so change the ssh config file to uncomment and use the following alternative path:
+
+<pre>AuthorizedKeysFile /etc/ssh/%u/authorized_keys</pre>
+* Try ensuring the permissions are correct on the .ssh folder and items
+
+<pre>chmod go-w ~/
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys</pre>
+help &gt; https://help.ubuntu.com/community/SSH/OpenSSH/Configuring<br />help &gt; https://help.ubuntu.com/community/SSH/OpenSSH/Keys
+
+=== Debugging VNC over SSH ===
+
+If you get the error &quot;<code>XOpenDisplay failed</code>&quot; then try replacing <code>-display :0</code> with <code>-find</code> instead<br />help &gt; http://www.karlrunge.com/x11vnc/faq.html#faq-xperms<br />If that doesn't work you will need to work out the location of your XAuthority 'MIT cookie file' and add that as an -auth option, e.g. (for lightdm):
+
+<pre>-auth /var/run/lightdm/root/:0 </pre>
+<br /><br />
+
+==== Others ====
+
+credit &gt; [https://help.ubuntu.com/community/VNC/Servers https://help.ubuntu.com/community/VNC/Servers]
+
+sudo apt-get install x11vnc
+
+sudo x11vnc -storepasswd
+
+Add the following to your startup applications
+
+x11vnc -safer -allow 192.168.3. -usepw -ncache
+
+or
+
+echo '[Desktop Entry]
+
+Name=VNC server
+
+Exec=x11vnc -safer -allow 192.168.3. -usepw -ncache' &gt;~/.config/autostart/x11vnc.desktop
+
+chmod +x ~/.config/autostart/x11vnc.desktop
+
+===== old Ubuntu =====
+
+Credit &gt; http://ubuntuforums.org/showthread.php?t=1068793
+
+sudo apt-get install vino
+
+vino-preferences
+
+Allow view &amp; control
+
+Set password &amp; note hostname
+
+Configure network to accept
+
+Always display icon
+
+then add to your startup
+
+/usr/lib/vino vino-server
 
 
 
@@ -219,13 +347,7 @@ see ...
 
 ====Access them====
 
- ### NAME RESOLUTION ###
- # enable mDNS '.local' name resolution (only needed on Lubuntu, is already enabled on Ubuntu)
- # credit - http://superuser.com/a/725533
-  
- sudo apt-get install -y libnss-mdns
- # this also auto-adds the mdns entries to /etc/nsswitch.conf
- # later perhaps consider the full Avihi / ZeroConf stack
+See Name Resolution above for dependencies on mDNS
  
  ### GUI Access
  # help - https://help.ubuntu.com/community/Lubuntu/PCManFM#Browse_Windows_PCs_with_Samba
