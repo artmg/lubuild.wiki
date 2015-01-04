@@ -179,6 +179,9 @@ ps -A | grep ssh
 # try running manually 
 sudo sshd -t
 
+# or
+sudo /usr/sbin/sshd -Dd
+
 ==== more ====
 
 see ...
