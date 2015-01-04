@@ -161,6 +161,26 @@ ssh user@computer
 
 === Troubleshooting ===
 
+==== startup issues ====
+
+# start the service with
+sudo /etc/init.d/ssh start
+# or 
+sudo service ssh start
+
+# check the status with
+sudo /etc/init.d/ssh status
+# or 
+sudo service ssh status
+
+# If you get no response, see if the daemon has started...
+ps -A | grep ssh
+
+# try running manually 
+sudo sshd -t
+
+==== more ====
+
 see ...
 * https://help.ubuntu.com/community/SSH/OpenSSH/Keys#Troubleshooting
 * https://help.ubuntu.com/community/SSH/OpenSSH/Configuring#Troubleshooting
