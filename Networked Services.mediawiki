@@ -1,18 +1,15 @@
-
-
-
 =Networked Services=
 
 == Local Autodiscovery ==
-
- ### NAME RESOLUTION ###
- # enable mDNS '.local' name resolution (only needed on Lubuntu, is already enabled on Ubuntu)
- # credit - http://superuser.com/a/725533
-  
- sudo apt-get install -y libnss-mdns
- # this also auto-adds the mdns entries to /etc/nsswitch.conf
- # later perhaps consider the full Avihi / ZeroConf stack
+```
+### NAME RESOLUTION ###
+# enable mDNS '.local' name resolution (only needed on Lubuntu, is already enabled on Ubuntu)
+# credit - http://superuser.com/a/725533
  
+sudo apt-get install -y libnss-mdns
+# this also auto-adds the mdns entries to /etc/nsswitch.conf
+# later perhaps consider the full Avihi / ZeroConf stack
+```
 == SSH - (remote) Secure SHell ==
 
 The examples below use the 'default' choice of OpenSSH-Server.
