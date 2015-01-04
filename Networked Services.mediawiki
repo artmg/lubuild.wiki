@@ -5,11 +5,147 @@
 
 == SSH - (remote) Secure SHell ==
 
+=== Private and Public Keys ===
+
+==== Recommendations ====
+
+* Realms 
+** Use a different key for each administrative boundary you wish to maintain. 
+** Use the same key for all servers within that realm 
+** Of course, ONLY distribute the public key, NEVER the private key! 
+* Passphrase 
+** Might you ever copy or insert this key into a non-secure location? 
+*** If so consider a passphrase. 
+** Of course if the machine you run it from has malware, it may be leylogged anyhow, but... 
+* Algorithm 
+** Use RSA algorithm with 4096 bit strength 
+** As recommended by:
+*** Microsoft - http://technet.microsoft.com/en-us/library/cc740209%28v=ws.10%29.aspx
+*** Apache - http://www.apache.org/dev/release-signing Apache
+
+==== Generate a keypair ====
+
+```
+# Usually done on client, before the public key is securely transferred to the server
+
+# credit https://help.ubuntu.com/community/SSH/OpenSSH/Keys#Generating_RSA_Keys
+mkdir ~/.ssh
+chmod 700 ~/.ssh
+
+ssh-keygen -t rsa -b 4096
+
+# Enter to accept the default location. 
+# You may choose NOT to enter a passphrase, 
+# but then you must keep your keys stored securely. 
+# if you need no passphrase then just Enter Enter
+```
+
+==== generate keys on Windows ====
+
+* Run PuttyGen 
+* Accept SSH-2 RSA default keytype 
+* Enter 4096 as number of bits 
+* Click Generate and wiggle the mouse for randomness 
+* Enter a comment indicating your Identity and the Realm of this key 
+* Consider entering a passhrase (as per recommendations above) 
+* Click Save Private Key as .ppk following Identity and Realm names in comment 
+* Click Save Public Key as .pub using same name 
+* From the menu choose Conversions / Export OpenSSH key and save with same name but no extension 
+
+
+=== set up server ===
+
+```
+# Install SSH Server
+# credit https://help.ubuntu.com/12.04/serverguide/openssh-server.html
+
+sudo apt-get install -Y openssh-server
+
+# Back up the original config
+sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.original
+sudo chmod a-w /etc/ssh/sshd_config.original
+
+sudo gnome-text-editor /etc/ssh/sshd_config
+
+## help - 
+# man sshd_config
+```
+
+==== sshd_config Recommendations ====
+
+```
+# Choose a non-default port
+#Port 22
+Port 2200
+
+# strict Authentication
+PubkeyAuthentication yes
+PasswordAuthentication no
+UsePAM no
+
+# new keyfile location in case of encrypted home (see below)
+AuthorizedKeysFile    /etc/ssh/%u/authorized_keys
+```
+
+==== install keys ====
+
+```
+## if you SSH to the machine you can use...
+# ssh-copy-id "<username>@<host> -p <port_nr>"
+## otherwise 
+
+# you can copy the PUBLIC key directly using physical or network media
+
+# in case user folder is encrypted move the keys to a non-encrypted location
+# https://help.ubuntu.com/community/SSH/OpenSSH/Keys#Generating_RSA_Keys
+REMOTEUSER=<username>
+sudo mkdir -p /etc/ssh/$REMOTEUSER
+sudo cp /etc/ssh/$REMOTEUSER/authorized_keys{,.backup_`date +%y%m%d.%H%M%S`}
+cat id_rsa.pub | sudo tee -a /etc/ssh/$REMOTEUSER/authorized_keys
+```
+
+==== restart to read new config ====
+
+ sudo /etc/init.d/ssh restart
+
+==== set server start ====
+
+```
+# If you want manual start instead of automatic,
+sudo mv /etc/init/ssh.conf /etc/init/ssh.conf.disabled
+# credit http://askubuntu.com/questions/56753/
+
+# alternative suggested by http://unix.stackexchange.com/questions/53671/
+# echo 'manual' > /etc/init/mysqld.override
+```
+
+=== connecting from client ===
+
+```
+# # This should normally be installed by default on Ubuntu distros
+# sudo apt-get install openssh-client
+
+# # if it was not already there
+# # copy your PRIVATE key to local ssh folder
+# mkdir -p ~/.ssh
+# cp id_rsa ~/.ssh/id_rsa
+
+ssh user@computer
+
+# see also https://help.ubuntu.com/community/SSH/OpenSSH/ConnectingTo
+```
+
+=== Troubleshooting ===
+
+see ...
+* https://help.ubuntu.com/community/SSH/OpenSSH/Keys#Troubleshooting
+* https://help.ubuntu.com/community/SSH/OpenSSH/Configuring#Troubleshooting
+
 
 
 ==Sharing Folders==
 
-====Locally====
+===Locally===
  # to share folders locally use bindfs to mount a location in different places
  sudo apt-get install bindfs
  # help > https://help.ubuntu.com/community/Bindfs-SharedDirectoryLocalUsers
@@ -18,9 +154,9 @@
  # .e.g. ...
  ln -s -T /home/shared /home/username/Documents/Pictures
 
-====Across LAN====
+===Across LAN===
 
-=====Prepare=====
+====Prepare====
 
  ## FIRST Ensure underlying disks are mounted at logon
  ##  - via GUI using Disks program
@@ -33,7 +169,7 @@
  # sudo mkdir /mnt/Label1
  # sudo mount -a
 
-=====Choices=====
+====Choices====
 ; Samba
 : Heavier | Windows compatible | ??Secure?? | common | simple from client
 ; STFP (FTP over SSH)
@@ -44,7 +180,7 @@
 ; Avahi - Giver
 : Push only!
 
-=====Share with Samba=====
+====Share with Samba====
 
  ### SAMBA ### 
  sudo apt-get install -y samba
@@ -81,7 +217,7 @@
  # sudo smbd reload
  # sudo service smbd restart
 
-=====Access them=====
+====Access them====
 
  ### NAME RESOLUTION ###
  # enable mDNS '.local' name resolution (only needed on Lubuntu, is already enabled on Ubuntu)
