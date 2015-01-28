@@ -90,6 +90,18 @@ Some driver issues recommend installing the latest mainline ('''non-daily''') ke
  sudo dpkg -i *.deb
 * reboot into new upstream kernel from grub
 
+==== Kernel versions ====
+
+ # check exact kernel version signature
+ cat /proc/version_signature
+ # credit http://ubuntuforums.org/showthread.php?t=1872537
+ # latest linux kernel
+ x-www-browser https://www.kernel.org/
+ # find specific kernel versions
+ x-www-browser http://kernel.ubuntu.com/~kernel-ppa/mainline/
+ 
+what is not currently clear is where to find which is the latest kernel release for a specific ubuntu version!
+
 ==== Choose preferred kernel ====
 
 The GRUB bootloader will normally default to the latest installed kernel, but you may want to choose a different one. For instance, if you have installed the latest mainline kernel, you may wish to revert to the supported kernel version.
