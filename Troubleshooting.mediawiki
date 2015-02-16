@@ -59,7 +59,12 @@ See also Troubleshooting Hardware below for checking Disk Utilisation
  cat /etc/hostname
  # to change the hostname see http://askubuntu.com/a/16443
 
-===Updates===
+=== Installation date ===
+```
+# ouptut first 3 words of install log (i.e. date install started)
+sudo cat /var/log/installer/syslog | head -1 | cut -f 1-3 -d " "
+```
+=== Updates ===
 
 Sometimes bringing software (both OS and apps) to the latest versions can resolve issues
 ```
