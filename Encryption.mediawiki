@@ -114,9 +114,17 @@ e.g.
  
  # help - https://help.ubuntu.com/community/SettingUpLVM-WithoutACleanInstall
 
+=== issues ===
+
+if the installer fails with "Unsafe swap space detected" then try 
+ sudo swapoff -a
+before restarting the installer
+
 
 
 == Encrypted Home Folders ==
+
+Encrypted Home Folders is more secure than no encryption at all, and has a place where multiple users share a single device (where sharing a boot decyption password is less convenient)
 
 ===Detect if Home is encrypted===
  # credit - http://askubuntu.com/a/53244
