@@ -44,6 +44,16 @@
  # You can set the default session by putting the name from the .desktop file into the command:
  sudo /usr/lib/lightdm/lightdm-set-defaults -s New-Session-Name
 
+==User Sessions==
+
+===Other users logged in===
+
+ # see who else is loged in
+ who
+ 
+ # force other user's session to end
+ sudo pkill -KILL -u username
+ 
 
 ==From Collector==
 
