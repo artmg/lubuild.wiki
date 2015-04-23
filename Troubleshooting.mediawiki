@@ -320,6 +320,8 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
 === HIDs (Human Input Devices) ===
 
 ==== Keyboard ====
+
+===== devices =====
  
  # simple list of input devices
  xinput -list
@@ -340,6 +342,22 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
  lsmod
  # credit - https://wiki.ubuntu.com/DebuggingKeyboardDetection#In_case_your_keyboard_doesn.27t_work_at_all
 
+===== layouts =====
+
+ # to get an on screen keyboard under Menu / Universal Access
+ sudo apt-get install -y onboard
+ 
+ # to check you current layout
+ cat /etc/default/keyboard
+ 
+ # to check what symbols are available under your layout
+ cd /usr/share/X11/xkb/symbols
+ cat <your layout code e.g. fr>
+ # 
+
+ # compose key
+ # by default it is ALT GR (right alt) then RELEASE
+ # to change see http://askubuntu.com/questions/73903/compose-key-in-lxde
 
 === Printers ===
 
