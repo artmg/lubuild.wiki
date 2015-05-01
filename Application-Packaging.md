@@ -10,7 +10,6 @@ It does not cover packaging of _Click_ or _Snappy_ applications, only .DEB packa
 
 * [Introduction to PPAs](http://developer.ubuntu.com/en/publish/other-forms-of-submitting-apps/ppa/) 
 
-
 If you want to go further and submit the package for inclusion in the Ubuntu Software Centre, then start from http://developer.ubuntu.com/en/publish/other-forms-of-submitting-apps/my-apps-packages/
 
 
@@ -20,6 +19,15 @@ These links are still to be combed through for potential value...
 
 
 ## Steps
+
+### code into Launchpad
+
+According to https://answers.launchpad.net/launchpad/+question/250434 your code MUST be in Launchpad for it to build. You can either Upload it with **dput** or request an import...
+
+* build your source package - https://help.launchpad.net/Packaging/PPA/BuildingASourcePackage
+* dput - https://help.launchpad.net/Packaging/PPA/Uploading
+
+
 
 ### Choose between GitHub and Launchpad 'extras'
 
