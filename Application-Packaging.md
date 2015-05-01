@@ -10,23 +10,24 @@ It does not cover packaging of _Click_ or _Snappy_ applications, only .DEB packa
 
 * [Introduction to PPAs](http://developer.ubuntu.com/en/publish/other-forms-of-submitting-apps/ppa/) 
 
-If you want to go further and submit the package for inclusion in the Ubuntu Software Centre, then start from http://developer.ubuntu.com/en/publish/other-forms-of-submitting-apps/my-apps-packages/
-
 
 ### to be checked
 
 These links are still to be combed through for potential value...
 
+* mopidy's recipes and practices for building nightlies from GitHub into PPA https://github.com/mopidy/mopidy/issues/560
+* setting up automatic import in Launchpad http://askubuntu.com/questions/237342/how-to-set-up-launchpad-to-import-from-github
 
 ## Steps
 
 ### code into Launchpad
 
-According to https://answers.launchpad.net/launchpad/+question/250434 your code MUST be in Launchpad for it to build. You can either Upload it with **dput** or request an import...
+According to https://answers.launchpad.net/launchpad/+question/250434 your code MUST be in Launchpad for it to build. _This article also gives example commands to help with the build and code for build debian package_. You can either Upload it with **dput** or request an import...
 
 * build your source package - https://help.launchpad.net/Packaging/PPA/BuildingASourcePackage
 * dput - https://help.launchpad.net/Packaging/PPA/Uploading
 
+* import - see to be checked above and find 'official doc'
 
 
 ### Choose between GitHub and Launchpad 'extras'
@@ -40,9 +41,18 @@ How do you choose which site to use for these? If you DON'T own the GitHub repo,
 1. ensure that the Launchpad features explicitly direct users to the GitHub features
 2. consider using Launchpad features ONLY for packaging relating documentation
 
+## Later steps
+
+### submit for 'official' software centre
+
+Once you have stable packages, you may choose to go further and submit the package for inclusion in the Ubuntu Software Centre, then start from http://developer.ubuntu.com/en/publish/other-forms-of-submitting-apps/my-apps-packages/
+
+See also other comments about the process http://askubuntu.com/questions/217177/how-does-the-ppa-fit-into-the-scenario-of-publishing-an-application-to-the-ubunt
+
+
 ## Other Notes
 
-### Launchpad for code
+### Launchpad as code repo
 
 If you had source code versions ALSO hosted on Launchpad, these articles may be of interest...
 * To keep GitHub code versions mirrored into Launchpad http://design.canonical.com/2015/01/auto-syncing-revision-history-from-github-to-launchpad/
