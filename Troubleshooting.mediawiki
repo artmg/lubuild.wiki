@@ -478,6 +478,22 @@ sudo apt-get install fglrx
 # credit - http://forums.linuxmint.com/viewtopic.php?f=49&t=134112
 
 ```
+==Troubleshooting Networking==
+
+===Name Resolution===
+
+The Avahi (Bonjour/Zeroconf) service can broadcast names across your network, using Multicast DNS (mDNS). Unfortunately some routers can block these multicast packets, so the first thing to make sure is that you really are on the same network. If you are trying to resolve to a wired device, plug in a wire - if your remote device is on wifi, then go wireless too.
+
+Next step is to see what the remote device is sending out. From the cli use
+
+ avahi-browse -a 
+
+or the cli
+
+ avahi-discover
+
+
+
 ==Troubleshooting Apps==
 ===Check Application version===
 
