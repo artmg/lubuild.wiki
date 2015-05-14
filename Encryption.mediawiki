@@ -90,15 +90,25 @@ cryptsetup benchmark
 
 == Full Disk Encryption with LVM ==
 
-Encrypted Home folders can have issues, such as swap or hibernate or system temp files being outside the encryption, or even sometimes bugs with the setup. As an alternative Full Disk Encryption with LVM requires a key to unlock the 'whole' disk at boot, then everything in there is encypted and protected. Note that 'whole' disk has exceptions: 1) the Boot partition which must remain unencrypted to allow boot up, 2) any dual boot partitions such as Windows, and 3) optionally data partitions for sharing between dual boot OSes
+Encrypted Home folders can have issues, such as swap or hibernate or system temp files being outside the encryption, or even sometimes bugs with the setup. As an alternative Full Disk Encryption with LVM requires a key to unlock the 'whole' disk at boot, then everything in there is encrypted and protected. Note that 'whole' disk has exceptions: 1) the Boot partition which must remain unencrypted to allow boot up, 2) any dual boot partitions such as Windows, and 3) optionally data partitions for sharing between dual boot OSes
 
 The "ubiquity" installer's option for Full Disk Encryption means full disk, and cannot cater for additional un-encrypted volumes such as dual booting. Therefore you probably still want to "do something else" during install.
 
-Boot partition: you will need a (Logical) Boot partition of between at least 100 MB and maybe 2/300 MB to start. If 'something else' create it as Ext4 and set it to mount as '''/boot'''.
+Boot partition: you will need a (Logical) encrypted Boot partition of between at least 100 MB and maybe as much as 200 MB to start. Choose 'something else' create it as Ext4 and set it to mount as '''/boot'''.
 
 LVM partition: now create a (Logical) partition to hold your system apps and data as '''"Physical Volume for Encryption"''', enter the encryption key twice, and you will see it created under /dev/mapper as /sdxn_crypt
 
 credit - http://www.hecticgeek.com/2012/10/how-to-setup-encrypted-ubuntu-installation/
+
+Note that by default the label is blank, so if you auto mount the volume in another system it will base the mount folder name on the full UUID. If you want to change the label to something friendlier, use the command-line util '''e2label''' /dev/name NewLabel
+
+
+=== issues ===
+
+if the installer fails with "Unsafe swap space detected" then try 
+ sudo swapoff -a
+before restarting the installer
+
 
 === dividing into sub-partitions ===
 
@@ -113,13 +123,6 @@ e.g.
  # credit - http://askubuntu.com/questions/470632/install-lvm-dual-boot-with-windows
  
  # help - https://help.ubuntu.com/community/SettingUpLVM-WithoutACleanInstall
-
-=== issues ===
-
-if the installer fails with "Unsafe swap space detected" then try 
- sudo swapoff -a
-before restarting the installer
-
 
 
 == Encrypted Home Folders ==
