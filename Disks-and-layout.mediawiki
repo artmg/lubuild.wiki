@@ -113,7 +113,10 @@ Install with generic build user, add real users with encrypted homes later
 
 === Flash Drive speed and capacity tests ===
 
-You can test Speed using the gnome-disk utility (Start Menu / Preferences / Disks) to Benchmark the drive speed. Choose the partition (where you must be prepared for data to be overwritten) and Start Benchmark with 2 cycles of 1000 MiB with write benchmark checked. http://www.slashroot.in/linux-file-system-read-write-performance-test has a comprehensive list of other commands and tools to test speed.
+==== built in ====
+
+You can test Speed using the gnome-disk utility (Start Menu / Preferences / Disks) to Benchmark the drive speed. Choose the partition (where you must be prepared for data to be overwritten) and Start Benchmark with 2 cycles of 1000 MiB with write benchmark checked. 
+
 
 To test capacity check the correct device path and number of MiB (not MB) in...
  sudo dd if=/dev/zero of=/dev/sdX1/capacity.test bs=1M count=3500 oflag=direct conv=fdatasync
@@ -125,7 +128,28 @@ If you write to FAT32 over 4GB you will need to write multiples of 4GB. After to
  # and in MB
  df -BMB
 
-The very popular Windows util H2testw is reported to work under Wine. Not sure if the same goes for ChkFlsh or Crystal Disk Mark. Alternative Ubuntu apps (no reference recorded) include: as ssd, iometer, atto
+==== under Wine ====
+
+The very popular Windows util H2testw is reported to work under Wine. 
+
+Not sure if the same goes for Crystal Disk Mark, ChkFlsh or AS SSD. 
+
+==== alternatives ====
+
+Googling around offers the following options:
+Many links to:
+* fio
+    * http://www.storagereview.com/fio_flexible_i_o_tester_synthetic_benchmark
+    * https://www.binarylane.com.au/support/solutions/articles/1000055889-how-to-benchmark-disk-i-o
+* bonnie
+    * http://www.jamescoyle.net/how-to/599-benchmark-disk-io-with-dd-and-bonnie
+* iozone
+    * http://www.slashroot.in/linux-file-system-read-write-performance-test
+        * also covers fio and bonnie
+Others mentioned include
+* iometer
+* atto (?)
+
 
 == Troubleshooting==
 
