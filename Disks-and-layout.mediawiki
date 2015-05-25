@@ -139,13 +139,15 @@ Not sure if the same goes for Crystal Disk Mark, ChkFlsh or AS SSD.
 Googling around offers the following options:
 Many links to:
 * fio
-    * http://www.storagereview.com/fio_flexible_i_o_tester_synthetic_benchmark
     * https://www.binarylane.com.au/support/solutions/articles/1000055889-how-to-benchmark-disk-i-o
+    * http://www.storagereview.com/fio_flexible_i_o_tester_synthetic_benchmark
+    * http://www.bluestop.org/fio/HOWTO.txt
 * bonnie
     * http://www.jamescoyle.net/how-to/599-benchmark-disk-io-with-dd-and-bonnie
 * iozone
     * http://www.slashroot.in/linux-file-system-read-write-performance-test
         * also covers fio and bonnie
+    * http://www.thegeekstuff.com/2011/05/iozone-examples/
 Others mentioned include
 * iometer
 * atto (?)
