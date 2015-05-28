@@ -132,7 +132,7 @@ If you write to FAT32 over 4GB you will need to write multiples of 4GB. After to
 
 The very popular Windows util H2testw is reported to work under Wine. 
 
-Not sure if the same goes for Crystal Disk Mark, ChkFlsh or AS SSD. 
+Not sure if the same goes for Crystal Disk Mark, ChkFlsh or AS SSD. Atto and IoMeter are others commonly used under Windows.
 
 ==== alternatives ====
 
@@ -142,15 +142,15 @@ Many links to:
     * https://www.binarylane.com.au/support/solutions/articles/1000055889-how-to-benchmark-disk-i-o
     * http://www.storagereview.com/fio_flexible_i_o_tester_synthetic_benchmark
     * http://www.bluestop.org/fio/HOWTO.txt
+    * also has GUIs...
+        * fio-vizualiszer (PyQt) https://communities.intel.com/community/itpeernetwork/blog/2015/03/27/how-to-benchmark-ssds-with-fio-visualizer
+        * gfio (gtk)
 * bonnie
     * http://www.jamescoyle.net/how-to/599-benchmark-disk-io-with-dd-and-bonnie
 * iozone
     * http://www.slashroot.in/linux-file-system-read-write-performance-test
         * also covers fio and bonnie
     * http://www.thegeekstuff.com/2011/05/iozone-examples/
-Others mentioned include
-* iometer
-* atto (?)
 
 
 == Troubleshooting==
