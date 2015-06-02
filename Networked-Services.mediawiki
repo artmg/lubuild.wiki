@@ -198,6 +198,7 @@ ssh user@computer
 
 ==== startup issues ====
 
+```
 # start the service with
 sudo /etc/init.d/ssh start
 # or 
@@ -214,8 +215,15 @@ ps -A | grep ssh
 # try running manually 
 sudo sshd -t
 
-# or
+# if you get error
+# Missing privilege separation directory: /var/run/sshd
+sudo mkdir -p /var/run/sshd
+sudo chmod 0755 /var/run/sshd
+# credit http://nixcraft.com/showthread.php/17231-Ubuntu-Linux-OpenSSH-Server-not-working-after-upgrade
+
 sudo /usr/sbin/sshd -Dd
+
+```
 
 ==== more ====
 
