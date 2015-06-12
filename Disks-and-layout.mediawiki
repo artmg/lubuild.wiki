@@ -1,8 +1,4 @@
-==Disks==
-
-===List devices===
-
- lsblk
+== Partitions ==
 
 ===Rename USB===
  # Rename USB drive or flash / SD card to change label:
@@ -77,6 +73,51 @@ sudo mkfs.fat -n U50 ${MYDEVICE}1
 
 ```
 
+===choose Boot Parititon===
+use fdisk to make a partition bootable
+
+e.g.
+ sudo fdisk /dev/sdb
+ # p - print table
+ # a1 - make partition 1 active
+ # p - reprint table
+ # w - write and exit
+
+if that doesn't work use syslinux to install bootloader
+
+ sudo apt-get install syslinux mtools
+
+ syslinux -s /dev/sdc
+
+=== make a partition Bootable ===
+
+use fdisk to make a partition bootable, e.g.
+
+```
+sudo fdisk /dev/sdb
+# p - print table
+# a1 - make partition 1 active
+# p - reprint table
+# w - write and exit
+```
+
+if that doesn't work use syslinux to install bootloader
+
+```
+sudo apt-get install syslinux mtools
+syslinux -s /dev/sdc
+```
+
+
+== Diagnostics and Troubleshooting ==
+
+see '''boot-repair''' for great and powerful GUI
+
+
+===List devices===
+
+ lsblk
+
 ===Media devices using MTP===
 
 13.10 includes support for MTP devices (''via GVFS?''), but by default devices appear in PCManFM under  the '''mtp:''' protocol, e.g. ''mtp://\[usb:001,003\]/Card'', however they also appear under a ''real'' filesystem location under...
@@ -89,29 +130,7 @@ sudo mkfs.fat -n U50 ${MYDEVICE}1
 
 NB: some proprietary MTP implementations (such as Samsung Galaxy S4) may not allow command line access. Perhaps '''go-mtpfs''' might have slightly better support?
 
-==Layouts==
-Here are some sample disk layouts depending on your needs
-
-===ALUT===
-Objectives: 
-* Full App suite install
-* Permanent install (not LiveUSB) to permit use of encrypted home
-* Allow multi-OS media transfers
-
-Using '''32GB flash drive'''
-
-*  8GB Ext4 / root for os & app installs
-*  2GB swap and hibernate
-*  6GB Ext4 /home 
-* 16GB FAT  for media transfer
-
-NB: there is an additional pretty large SWAP on host PC home drive which may be better for hibernate, however may not be available if running on other PCs
-
-Install with generic build user, add real users with encrypted homes later
-
-== Diagnostics ==
-
-=== Flash Drive speed and capacity tests ===
+=== Speed and Capacity tests ===
 
 ==== built in ====
 
@@ -152,27 +171,101 @@ Many links to:
         * also covers fio and bonnie
     * http://www.thegeekstuff.com/2011/05/iozone-examples/
 
+== Flash drives ==
 
-== Troubleshooting==
+Flash memory storage devices, such as SD cards, USB pen drives and SSD drives, sometimes referred to as NAND memory, has very different characterstics from spinning magnetic hard disk drives (HDD). The devices have built-in controllers to make them 'more efficient and durable' but these sometimes increase the complications for using them effectively for specific purposes. 
 
-see '''boot-repair''' for great and powerful GUI
+If you want to get a low-level picture of this see https://lwn.net/Articles/428584/
 
-===choose Boot Parititon===
-use fdisk to make a partition bootable
+For some specific ideas on optimisation see http://linuxonflash.blogspot.co.uk/2014/10/optimizing-system-performance-of-flash.html
 
-e.g.
- sudo fdisk /dev/sdb
- # p - print table
- # a1 - make partition 1 active
- # p - reprint table
- # w - write and exit
 
-if that doesn't work use syslinux to install bootloader
+Check the the partitions are aligned - see above - SD card alignment 
 
- sudo apt-get install syslinux mtools
+ADD:
 
- syslinux -s /dev/sdc
+OPTIMISE between HDD and Flash?
 
+CHECK:
+https://wiki.archlinux.org/index.php/Solid_State_Drives
+
+http://superuser.com/questions/376274/check-the-physical-health-of-a-usb-stick-in-linux
+
+
+
+Avoid excessive writes:
+* choose journaling FS like EXT4
+* turn of access time stamps 
+ - noatime option in fstab
+* reduce swapiness?
+     echo -e "vm.swappiness=1" | sudo tee -a /etc/sysctl.conf
+
+==== Trimming ====
+
+Ubuntu 14.04+ will automatically tell SSDs to trim the data no longer used
+on a weekly cron job. See articles below if you consider this needs doing more 
+frequently.  
+
+==== Overprovision ====
+
+Here we assume the SSD vendor has already overprovisioned by say, 7%. 
+There should, therefore, be no value to leaving part of the disk unpartitioned. 
+However it may be wise to avoid filling the disk (or any partitions?) 
+beyond, say, 80% 
+
+==== Firmware ====
+We also assume your SSD was supplied by an OEM and therefore
+the BIOS and SSD firmware is already configured optimally
+
+Further info - see...
+https://sites.google.com/site/easylinuxtipsproject/ssd
+http://www.leaseweblabs.com/2013/07/5-crucial-optimizations-for-ssd-usage-in-ubuntu-linux/
+
+
+==Layouts==
+Here are some sample disk layouts depending on your needs
+
+===LVM===
+Objectives: 
+* Full desktop install including apps
+* ALL data and config protected by strong encryption
+* Permanent install (not LiveUSB) to permit use of encryption
+
+We're choosing to use a Boot partitions to enable Encryption via LVM, 
+but it will also be required on GPT disks and under UEFI.
+
+Although some sizing recommendations for Boot partitions (the unencrypted bit) 
+go up to 1GB most recommendations are 200-300MB, which my experience so far  
+deems sufficient. See also https://help.ubuntu.com/community/DiskSpace
+
+Some layouts use separate home partitions to preserve data between 
+rebuilds(*), however the usable data volume of your drive will be created
+as encrypted, so you have to move your data in manually post build
+therefore a single root parition filling the encrypted volume makes
+most sense
+
+(*) anyhow, experience of maintaining home folders between two distinct distro versions
+shows that version differences in hidden config files makes it impractical to 
+truly share a single home folder between them. 
+
+For full instructions see #full encryption using LVM in Encryption page
+
+===ALUT===
+Objectives: 
+* Full App suite install
+* Permanent install (not LiveUSB) to permit use of encrypted home
+* Allow multi-OS media transfers
+
+Using '''32GB flash drive'''
+
+*  8GB Ext4 / root for os & app installs
+*  2GB swap and hibernate
+*  6GB Ext4 /home 
+* 16GB FAT  for media transfer
+
+NB: there is an additional pretty large SWAP on host PC home drive which may be better for hibernate, however may not be available if running on other PCs
+
+Install with generic build user, add real users with encrypted homes later
 
 ==LiveUSB==
 
