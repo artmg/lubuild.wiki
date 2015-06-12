@@ -177,8 +177,7 @@ Flash memory storage devices, such as SD cards, USB pen drives and SSD drives, s
 
 If you want to get a low-level picture of this see https://lwn.net/Articles/428584/
 
-
-=== Using flash as additional storage
+=== Using flash as additional storage ===
 
 Check the the partitions are aligned - see above - SD card alignment 
 
@@ -233,11 +232,16 @@ http://www.leaseweblabs.com/2013/07/5-crucial-optimizations-for-ssd-usage-in-ubu
 ==Layouts==
 Here are some sample disk layouts depending on your needs
 
-===LVM===
+===full encryption using LVM===
 Objectives: 
 * Full desktop install including apps
 * ALL data and config protected by strong encryption
 * Permanent install (not LiveUSB) to permit use of encryption
+
+The solution uses a small unencrypted /boot partition, and a larger
+"LVM" partition which is encrypted using LUKS and contains the root,
+home and swap, all of which are protected with a single boot-time
+password
 
 We're choosing to use a Boot partitions to enable Encryption via LVM, 
 but it will also be required on GPT disks and under UEFI.
@@ -256,7 +260,8 @@ most sense
 shows that version differences in hidden config files makes it impractical to 
 truly share a single home folder between them. 
 
-For full instructions see #full encryption using LVM in Encryption page
+For simple step-by-step instructions on what to change during your Ubuntu install see "full encryption using LVM" in Encryption page https://github.com/artmg/lubuild/wiki/Encryption#Full_Disk_Encryption_with_LVM
+
 
 ===ALUT===
 Objectives: 
