@@ -177,20 +177,28 @@ Flash memory storage devices, such as SD cards, USB pen drives and SSD drives, s
 
 If you want to get a low-level picture of this see https://lwn.net/Articles/428584/
 
-For some specific ideas on optimisation see http://linuxonflash.blogspot.co.uk/2014/10/optimizing-system-performance-of-flash.html
 
+=== Using flash as additional storage
 
 Check the the partitions are aligned - see above - SD card alignment 
 
-ADD:
 
-OPTIMISE between HDD and Flash?
+=== Issues arising later with flash drives ===
+
+Remember that most flash drives not sold as SSDs are simply low cost consumables, and you might consider pragmatism when troubleshooting older drives. Are you better off spending a little money on a new drive rather than loads of time fixing an older one? 
+
+http://superuser.com/questions/376274/check-the-physical-health-of-a-usb-stick-in-linux
+
+
+=== Optimising OS installed on flash ===
+
+How to set up your linux OS to work best when running from flash media, as opposed to HDD.
+
 
 CHECK:
 https://wiki.archlinux.org/index.php/Solid_State_Drives
 
-http://superuser.com/questions/376274/check-the-physical-health-of-a-usb-stick-in-linux
-
+For some specific ideas on optimisation see http://linuxonflash.blogspot.co.uk/2014/10/optimizing-system-performance-of-flash.html
 
 
 Avoid excessive writes:
