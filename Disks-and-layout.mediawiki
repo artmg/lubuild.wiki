@@ -196,16 +196,27 @@ How to set up your linux OS to work best when running from flash media, as oppos
 
 CHECK:
 https://wiki.archlinux.org/index.php/Solid_State_Drives
+https://wiki.debian.org/SSDOptimization
+https://sites.google.com/site/easylinuxtipsproject/ssd
+http://askubuntu.com/questions/352131/put-swap-on-ssd-or-hdd
 
 For some specific ideas on optimisation see http://linuxonflash.blogspot.co.uk/2014/10/optimizing-system-performance-of-flash.html
 
 
-Avoid excessive writes:
-* choose journaling FS like EXT4
-* turn of access time stamps 
- - noatime option in fstab
+Avoid excessive writes by:
+* choosing a journaling FS like EXT4
+* turning off access time stamps 
+ ** '''noatime''' option in fstab (or relatime if noatime causes app issues)
 * reduce swapiness?
      echo -e "vm.swappiness=1" | sudo tee -a /etc/sysctl.conf
+
+You could avoid Swap altogether, but this might make the device laggy. Alternatively you could consider ''swapspace'', a dynamic swap space manager. 
+
+Are these good or bad advice?
+* Should tmp go onto a separate volume with tmpfs? Would it really wear better? 
+* Should hibernate be avoided, as regularly writing multiple GBs of data might shorten a flash drive's life?  
+* Should TRIM be allowed (using the '''discard''' option in fstab?)
+
 
 ==== Trimming ====
 
