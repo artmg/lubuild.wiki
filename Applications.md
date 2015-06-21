@@ -4,11 +4,15 @@
 
 Log onto your minecraft account then ... 
 ```
-LUBUILD_MINECRAFT_FOLDER=$HOME/bin/minecraft
+LUBUILD_MINECRAFT_BIN_FOLDER=$HOME/.minecraft
+# updater seems to insist on that location
+# LUBUILD_MINECRAFT_BIN_FOLDER=$HOME/bin/minecraft
+LUBUILD_MINECRAFT_SHORTCUT_FOLDER=$HOME/.local/share/applications
+LUBUILD_MINECRAFT_DOWNLOAD_URL=s3.amazonaws.com/Minecraft.Download/launcher/Minecraft.jar
 
-mkdir -p $LUBUILD_MINECRAFT_FOLDER
-cd $LUBUILD_MINECRAFT_FOLDER
-wget -q www.minecraft.net/download/minecraft.jar
+mkdir -p $LUBUILD_MINECRAFT_BIN_FOLDER
+cd $LUBUILD_MINECRAFT_BIN_FOLDER
+wget -q $LUBUILD_MINECRAFT_DOWNLOAD_URL
 
 
 # credit - http://www.minecraftforum.net/forums/mapping-and-modding/minecraft-tools/1261334-install-ubuntu-minecraft-installer-update-2-0
@@ -16,13 +20,13 @@ wget -q http://www.minecraft.net/favicon.png
 mv favicon.png icon.png
 
 # create the Start Menu shortcut / launcher
-mkdir -p ~/.local/share/applications
-cat > ~/.local/share/applications/dropbox.desktop<<EOF!
+mkdir -p $LUBUILD_MINECRAFT_SHORTCUT_FOLDER
+cat > $LUBUILD_MINECRAFT_SHORTCUT_FOLDER/Minecraft.desktop<<EOF!
 [Desktop Entry]
 Name=Minecraft
 Comment=Build with cubes in a free-roaming game
-Exec=java -jar $LUBUILD_MINECRAFT_FOLDER/minecraft.jar
-Icon=$LUBUILD_MINECRAFT_FOLDER/icon.png
+Exec=java -jar $LUBUILD_MINECRAFT_BIN_FOLDER/minecraft.jar
+Icon=$LUBUILD_MINECRAFT_BIN_FOLDER/icon.png
 Categories=Game
 Type=Application
 Terminal=false
