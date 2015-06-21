@@ -1,6 +1,6 @@
 # Minecraft 
 
-## download and install ##
+## Client - download and install ##
 
 Log onto your minecraft account then ... 
 ```
@@ -123,3 +123,8 @@ OptiFine Lite - http://www.minecraftforum.net/forums/mapping-and-modding/minecra
 
 still laggy? - for more ideas see optimise - http://www.makeuseof.com/tag/7-steps-install-optimize-minecraft-linux/
 
+## Server ##
+
+URL example: https://s3.amazonaws.com/Minecraft.Download/versions/1.8.7/minecraft_server.1.8.7.jar
+
+Mojang server download page recommends the following instructions: http://minecraft.gamepedia.com/Setting_up_a_server
