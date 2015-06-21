@@ -6,6 +6,7 @@ Log onto your minecraft account then ...
 ```
 LUBUILD_MINECRAFT_FOLDER=$HOME/bin/minecraft
 
+mkdir -p $LUBUILD_MINECRAFT_FOLDER
 cd $LUBUILD_MINECRAFT_FOLDER
 wget -q www.minecraft.net/download/minecraft.jar
 
