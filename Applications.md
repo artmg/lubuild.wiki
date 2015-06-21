@@ -68,25 +68,28 @@ performance may increase when using Oracle's closed code Java Runtime Environmen
 Notes:
 * you may have more that one type of JRE installed at the same time (if you really want), and more than one version too
 
- # check the current JRE(s) installed
- dpkg --get-selections | grep jre
- 
- # check the version of the default JRE
- java -version
- 
+```
+# check the current JRE(s) installed
+dpkg --get-selections | grep jre
+
+# check the version of the default JRE
+java -version
+```
+
 Oracle Java is no longer in an officially supported Ubuntu repository. If you want to install it, 
 a common choice is to download it directly from Oracle. You may alternatively use the WebUpd8 PPA. 
 This is a very simple technique, but the PPA does NOT contain Oracle binaries, 
 it simply contains a wrapper which downloads Java from Oracle and keeps it updated. 
 You can find more about Java and about the choices at https://help.ubuntu.com/community/Java
 
- # http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html
- sudo add-apt-repository ppa:webupd8team/java
- sudo apt-get update
- echo oracle-java8-installer shared/accepted-oracle-license-v1-1 select true | sudo /usr/bin/debconf-set-selections
- sudo apt-get install oracle-java8-installer
- # NB this installs JRE &JDK
-
+```
+# http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html
+sudo add-apt-repository ppa:webupd8team/java
+sudo apt-get update
+echo oracle-java8-installer shared/accepted-oracle-license-v1-1 select true | sudo /usr/bin/debconf-set-selections
+sudo apt-get install oracle-java8-installer
+# NB this installs JRE &JDK
+```
 
 ### graphics driver
 
