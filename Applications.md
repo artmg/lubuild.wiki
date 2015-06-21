@@ -27,6 +27,10 @@ Categories=Game
 Type=Application
 Terminal=false
 EOF!
+
+# refresh menu
+lxpanelctl restart
+
 ```
 
 ## Performance ##
