@@ -301,6 +301,43 @@ NB: there is an additional pretty large SWAP on host PC home drive which may be 
 
 Install with generic build user, add real users with encrypted homes later
 
+=== OpenELEC multiboot ===
+
+If you want a really fast-loading media player which has a browser available, 
+then you could have OpenELEC as an additional GRUB option on your multi-boot menu
+
+==== prepare ====
+
+credit - http://wiki.openelec.tv/index.php/Dual_Boot
+
+For flexibility these can be Logical in an Extended Partition
+
+* OE_SYS (bootable) EXT4 500MB - holds KERNEL and SYSTEM
+* OE_DATA EXT4 4GB+
+
+Kernel and System are aparently all there is to the OpenELEC build, 
+so the size of data depends on your usage. 
+
+
+==== download OpenELEC ==== 
+
+http://openelec.tv/get-openelec
+
+circa 150MB
+
+Open the archive and copy the files to the SYS partition
+
+
+==== add to GRUB ==== 
+
+see Dual Boot article
+
+
+====  install Browser ==== 
+
+Opera - http://mymediaexperience.com/how-to-install-xbmc-linux-in-15-minutes-with-openelec/
+
+
 ==LiveUSB==
 
 ===Creating a LiveUSB startup disk===
