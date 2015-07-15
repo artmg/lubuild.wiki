@@ -315,6 +315,15 @@ then ensure that your FAT partition covers the whole disk
 (no small empty slice at the beginning)
 or reboot
 
+=== only check systems on USB ===
+
+#if you are installing to a 'portable'
+#usb drive and want to ignore 'local' drives...
+#http://ubuntuforums.org/showthread.php?t=1412654&page=2
+
+echo "GRUB_DISABLE_OS_PROBER=true" | sudo tee -a /etc/default/grub
+
+
 === Live Boot Parameters ===
 
 Although this list is specifically for TAILS, it does explain a wide variety of available 
