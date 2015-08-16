@@ -431,4 +431,22 @@ Once CDROM is remounted as RW add to File Mgr as Places
  /cdrom		ALLP root
  /cdrom/Media/In.various		ALLP.IN
 
+== Multiboot ISOs ==
 
+Here are some articles explaining how to take ISOs for multiple linux distros, 
+and create Grub menus to allow you to boot directly into whichever you prefer. 
+This assumes the ISOs are created for Live boot and run - this technique might not 
+support persistence of settings or data.
+
+* simple - http://www.circuidipity.com/multi-boot-usb.html
+* generic - http://ubuntuforums.org/showthread.php?t=2276498
+* extensive - https://wiki.archlinux.org/index.php/Multiboot_USB_drive
+* other ISOBOOT samples - https://help.ubuntu.com/community/Grub2/ISOBoot/Examples
+
+=== Grub reference ===
+
+* archwiki Grub reference - https://wiki.archlinux.org/index.php/GRUB
+* GNU GRUB full manual - http://www.gnu.org/software/grub/manual/
+ 
+
+ 
