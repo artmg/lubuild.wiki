@@ -144,15 +144,33 @@ Encrypted Home Folders is more secure than no encryption at all, and has a place
  # lrwxrwxrwx 1 username username 37 2011-05-08 18:12 .Private -> /home/.ecryptfs/username/.Private
  # lrwxrwxrwx 1 username username 52 2011-05-08 18:12 README.txt -> /usr/share/ecryptfs-utils/ecryptfs-mount-private.txt
 
-=== Keep home folder encryption key for future ===
+=== Access encrypted home drive ===
 
- # enter your passphrase and store SECURELY the key it generates 
+Your home folder encryption key is different from your login passphrase. 
+You can keep it for future reference 
+
+ # enter your passphrase and SECURELY store the key it generates 
  ecryptfs-unwrap-passphrase
- 
- # or explicity specifying the passphrase file to unlock...
- # ???
 
-To access the folder contents later see https://help.ubuntu.com/community/EncryptedPrivateDirectory#Live_CD_method_of_opening_a_encrypted_home_directory (or http://askubuntu.com/questions/238047/how-do-i-mount-an-encrypted-home-directory-on-another-ubuntu-machine )
+Alternatively, if you later want to access an encrypted home folder later 
+(e.g. you access the storage media from another device or distro) 
+you can recover the passphrase by locating the folder and file named below:
+
+ # ensure you have the prereqs installed
+ sudo apt-get install ecryptfs-utils
+ 
+ # enter your login passphrase to see your encryption passphrase
+ ecryptfs-unwrap-passphrase /path/to/the/file/.ecryptfs/wrapped-passphrase 
+ # credit - http://askubuntu.com/questions/238047/
+ 
+ # paste that encryption passphrase after running the following command 
+ # and note the SECOND signature output by it
+ sudo ecryptfs-add-passphrase --fnek
+ 
+ # now mount the home folder
+ sudo mount -t ecryptfs /path/to/the/folder/.Private /path/to/mount/into/
+ # help - https://help.ubuntu.com/community/EncryptedPrivateDirectory#Live_CD_method_of_opening_a_encrypted_home_directory
+
 
 === encrypted swap ===
 
