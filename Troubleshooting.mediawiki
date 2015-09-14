@@ -369,6 +369,8 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
  See: https://wiki.ubuntu.com/DebuggingPrintingProblems
 
 ==== HP ====
+The simplest way to use HP devices on linux is with **HPLIP**. See this [http://hplipopensource.com/node/128 Technical Overview] and [http://hplipopensource.com/hplip-web/tech_docs/man_pages/index.html list of commands].
+
 ```
 # check installed version of hplip
 dpkg -l hplip
@@ -382,6 +384,9 @@ hp-check -r
 hp-info
 # and if not set it up
 hp-setup
+
+# check ink levels
+hp-levels
 ```
 
 === Monitors and Displays ===
