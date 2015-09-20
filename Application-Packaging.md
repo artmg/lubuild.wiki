@@ -8,12 +8,26 @@ It does not cover packaging of _Click_ or _Snappy_ applications, only .DEB packa
 
 ### PPAs ###
 
-Personal Package Archives, according to the [Introduction to PPAs](http://developer.ubuntu.com/en/publish/other-forms-of-submitting-apps/ppa/), are a location
-
+Personal Package Archives (PPAs), according to the [Introduction to PPAs](http://developer.ubuntu.com/en/publish/other-forms-of-submitting-apps/ppa/), are a location you can use to _"distribute software and updates directly to Ubuntu users. Create your source package, upload it and Launchpad will build binaries (.deb files) and then host them in your own apt repository. That means Ubuntu users can install your packages in just the same way they install standard Ubuntu packages and they'll automatically receive updates as and when you make them."_
 
 ### Launchpad build farm ###
 
-According to https://answers.launchpad.net/launchpad/+question/250434 Launchpad's build farm cannot access GitHub directly, so the source must be cloned across from GitHub to Launchpad before the build is requested.
+According to https://answers.launchpad.net/launchpad/+question/250434 Launchpad's build farm cannot access GitHub directly, so the source must be imported across from GitHub to Launchpad before the build is requested.
+
+### Import GitHub source into Launchpad ###
+
+The direct way to Upload source is with **[dput](https://help.launchpad.net/Packaging/PPA/Uploading)** and the [above article](https://answers.launchpad.net/launchpad/+question/250434) gives example commands to help with the build and code for build debian package
+
+You can also set up an [automatic import in Launchpad](http://askubuntu.com/questions/237342/how-to-set-up-launchpad-to-import-from-github)
+
+### Debian Source files (.dsc) ###
+
+* You can use tools in a Vagrant VM to perform the build and transfer, such as https://github.com/alphagov/packager which creates the debian source packages (.dsc) files ready for upload and building into .deb packages. 
+
+
+### Build ###
+
+* build your source package - https://help.launchpad.net/Packaging/PPA/BuildingASourcePackage
 
 ## Research
 
@@ -23,20 +37,6 @@ According to https://answers.launchpad.net/launchpad/+question/250434 Launchpad'
 These links are still to be combed through for potential value...
 
 * mopidy's recipes and practices for building nightlies from GitHub into PPA https://github.com/mopidy/mopidy/issues/560
-* setting up automatic import in Launchpad http://askubuntu.com/questions/237342/how-to-set-up-launchpad-to-import-from-github
-
-## Steps
-
-### code into Launchpad
-
-_The above article https://answers.launchpad.net/launchpad/+question/250434 also gives example commands to help with the build and code for build debian package_. You can either Upload it with **dput** or request an import...
-
-* build your source package - https://help.launchpad.net/Packaging/PPA/BuildingASourcePackage
-* dput - https://help.launchpad.net/Packaging/PPA/Uploading
-
-* import - see to be checked above and find 'official doc'
-
-* You can use tools in a Vagrant VM to perform the build and transfer, such as https://github.com/alphagov/packager which creates the debian source packages (.dsc) files ready for upload and building into .deb packages. 
 
 ### Choose between GitHub and Launchpad 'extras'
 
