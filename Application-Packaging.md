@@ -10,6 +10,8 @@ It does not cover packaging of _Click_ or _Snappy_ applications, only .DEB packa
 
 Personal Package Archives (PPAs), according to the [Introduction to PPAs](http://developer.ubuntu.com/en/publish/other-forms-of-submitting-apps/ppa/), are a location you can use to _"distribute software and updates directly to Ubuntu users. Create your source package, upload it and Launchpad will build binaries (.deb files) and then host them in your own apt repository. That means Ubuntu users can install your packages in just the same way they install standard Ubuntu packages and they'll automatically receive updates as and when you make them."_
 
+Despite the word _Personal_ in PPA, you can also [create Team PPAs](https://help.launchpad.net/Teams/CreatingAndRunning) for collaboration, so that multiple members are authorised to upload sources to build. 
+
 ### Launchpad build farm ###
 
 According to https://answers.launchpad.net/launchpad/+question/250434 Launchpad's build farm cannot access GitHub directly, so the source must be imported across from GitHub to Launchpad before the build is requested.
