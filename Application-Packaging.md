@@ -6,9 +6,16 @@ Specifically, it focusses on taking code in an existing **GitHub** repository, a
 
 It does not cover packaging of _Click_ or _Snappy_ applications, only .DEB packages.
 
-## Research
+### PPAs ###
 
-* [Introduction to PPAs](http://developer.ubuntu.com/en/publish/other-forms-of-submitting-apps/ppa/) 
+Personal Package Archives, according to the [Introduction to PPAs](http://developer.ubuntu.com/en/publish/other-forms-of-submitting-apps/ppa/), are a location
+
+
+### Launchpad build farm ###
+
+According to https://answers.launchpad.net/launchpad/+question/250434 Launchpad's build farm cannot access GitHub directly, so the source must be cloned across from GitHub to Launchpad before the build is requested.
+
+## Research
 
 
 ### to be checked
@@ -22,13 +29,14 @@ These links are still to be combed through for potential value...
 
 ### code into Launchpad
 
-According to https://answers.launchpad.net/launchpad/+question/250434 your code MUST be in Launchpad for it to build. _This article also gives example commands to help with the build and code for build debian package_. You can either Upload it with **dput** or request an import...
+_The above article https://answers.launchpad.net/launchpad/+question/250434 also gives example commands to help with the build and code for build debian package_. You can either Upload it with **dput** or request an import...
 
 * build your source package - https://help.launchpad.net/Packaging/PPA/BuildingASourcePackage
 * dput - https://help.launchpad.net/Packaging/PPA/Uploading
 
 * import - see to be checked above and find 'official doc'
 
+* You can use tools in a Vagrant VM to perform the build and transfer, such as https://github.com/alphagov/packager which creates the debian source packages (.dsc) files ready for upload and building into .deb packages. 
 
 ### Choose between GitHub and Launchpad 'extras'
 
