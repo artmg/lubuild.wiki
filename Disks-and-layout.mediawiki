@@ -342,9 +342,22 @@ Opera - http://mymediaexperience.com/how-to-install-xbmc-linux-in-15-minutes-wit
 
 ===Creating a LiveUSB startup disk===
 
-for an alternative to usb-creator-gtk, see  
+If you find the (L)ubuntu built-in ''Startup Disk Creator'' does not reliably create bootable live usb drives, try the alternative mkusb script
+```
+# NB: mkusb will REPARTITION your flash drive
+# you may wish to note the original vendor optimised formatting layout
+# (especially the start sector) before wiping it out
 
-https://help.ubuntu.com/community/mkusb
+fdisk -l
+
+# help https://help.ubuntu.com/community/mkusb
+sudo add-apt-repository -Y ppa:mkusb/ppa
+sudo apt-get update
+sudo apt-get install mkusb
+
+# specify an ISO file and (optionally) add persistence (casper-rw) volume using the blank space on the drive 
+sudo mkusb -H path/to/imagefile.ISO p
+```
 
 ====startup disk creator troubleshooting====
 If you are having issues with usb-creator-gtk crashing, 
