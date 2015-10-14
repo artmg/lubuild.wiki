@@ -22,7 +22,7 @@ According to https://answers.launchpad.net/launchpad/+question/250434 Launchpad'
 
 The direct way to Upload source is with **[dput](https://help.launchpad.net/Packaging/PPA/Uploading)** and the [above article](https://answers.launchpad.net/launchpad/+question/250434) gives example commands to help with the build and code for build debian package
 
-You can also set up an [automatic import in Launchpad](http://askubuntu.com/questions/237342/how-to-set-up-launchpad-to-import-from-github)
+The technique we will use below for source code mirroring in Launchpad, based on the contents of a GitHub repo is setting up an automatic import. Importing Code in this way is almost like registering a branch that is available in an external location (like a remote).
 
 ### Debian Source files (.dsc) ###
 
@@ -52,15 +52,6 @@ Assuming the code is in GitHub, and packages are in Launchpad, what about all th
 How do you choose which site to use for these? If you DON'T own the GitHub repo, then this makes your choice easier (i.e. you have no choice), but you might want to:
 1. ensure that the Launchpad features explicitly direct users to the GitHub features
 2. consider using Launchpad features ONLY for packaging relating documentation
-
-## Later steps
-
-### submit for 'official' software centre
-
-Once you have stable packages, you may choose to go further and submit the package for inclusion in the Ubuntu Software Centre, then start from http://developer.ubuntu.com/en/publish/other-forms-of-submitting-apps/my-apps-packages/
-
-See also other comments about the process http://askubuntu.com/questions/217177/how-does-the-ppa-fit-into-the-scenario-of-publishing-an-application-to-the-ubunt
-
 
 # Instructions
 
@@ -110,22 +101,60 @@ _Note: Many of the "Create Xxxxx" options in Launchpad use generic URLs, rather 
     * Project: nixnote2
     * Branch: artemgy_head
         * once baumgarr repo contains any required pulls we can redo for just "head"
-    * Git repo: https://github.com/artmg/Nixnote2
+    * Git repo: https://github.com/artmg/Nixnote2.git
+        * just as with git commands, you must suffix your repo URL with **.git**
     * Request Import
 
 
 
   
 
-# to be filed
+# Other Notes
 
-## Other Notes
+## Later steps
+
+### as the project progresses
+
+* import a branch other than HEAD ? [e.g.](https://bugs.launchpad.net/launchpad/+bug/1000852) [and](http://askubuntu.com/a/484788)
+* create a [mailing list](https://help.launchpad.net/Teams/MailingLists)
+* 
+
+### build dependencies ###
+
+You can define PPA dependencies directly in the PPA configuration
+
+https://www.debian.org/doc/manuals/maint-guide/dreq.en.html
+explains the Build-Depends directive in the debian control file
+
+
+### testing ###
+
+#### autopilot test cases ####
+
+see https://wiki.edubuntu.org/Touch/CoreApps/Testing/ContributeAutopilotTestcase
+
+
+### submit for 'official' software centre
+
+Once you have stable packages, you may choose to go further and submit the package for inclusion in the Ubuntu Software Centre, then start from http://developer.ubuntu.com/en/publish/other-forms-of-submitting-apps/my-apps-packages/
+
+See also other comments about the process http://askubuntu.com/questions/217177/how-does-the-ppa-fit-into-the-scenario-of-publishing-an-application-to-the-ubunt
+
+## to be filed
+
+### further reading
+
+Handy [single page walkthrough of most of the steps in developing apps for ubuntu](http://packaging.ubuntu.com/singlehtml/). Also, OpenStack have a useful [Project Creator's Guide](http://docs.openstack.org/infra/manual/creators.html) that gives some useful tips in structuring your project well.
+
+See also how to [upload source from .DEBs from other distros](https://help.launchpad.net/Packaging/PPA/Uploading#Using_packages_from_other_distributions)
+
+See list of 'stuff' needed for local builds
+https://xpressrazor.wordpress.com/2013/05/09/creating-ubuntu-packages/
+
 
 ### Launchpad as code repo
 
 If you had source code versions ALSO hosted on Launchpad, these articles may be of interest...
 * To keep GitHub code versions mirrored into Launchpad http://design.canonical.com/2015/01/auto-syncing-revision-history-from-github-to-launchpad/
 * Some ideas about syncing versions back from Launchpad to GitHub: http://stackoverflow.com/questions/10072713/launchpad-and-github-sync
-
-
 
