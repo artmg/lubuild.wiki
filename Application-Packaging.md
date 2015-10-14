@@ -6,6 +6,8 @@ Specifically, it focusses on taking code in an existing **GitHub** repository, a
 
 It does not cover packaging of _Click_ or _Snappy_ applications, only .DEB packages.
 
+This first section explains some of the concepts ... if you just want to get cracking then skip down to **Instructions**. 
+
 ### PPAs ###
 
 Personal Package Archives (PPAs), according to the [Introduction to PPAs](http://developer.ubuntu.com/en/publish/other-forms-of-submitting-apps/ppa/), are a location you can use to _"distribute software and updates directly to Ubuntu users. Create your source package, upload it and Launchpad will build binaries (.deb files) and then host them in your own apt repository. That means Ubuntu users can install your packages in just the same way they install standard Ubuntu packages and they'll automatically receive updates as and when you make them."_
@@ -59,6 +61,63 @@ Once you have stable packages, you may choose to go further and submit the packa
 
 See also other comments about the process http://askubuntu.com/questions/217177/how-does-the-ppa-fit-into-the-scenario-of-publishing-an-application-to-the-ubunt
 
+
+# Instructions
+
+This is a step-by-step guide to importing GitHub source code into a Launchpad project and automatically compiling it to build .DEB packages for installing on Ubuntu and derivatives. By way of example, this takes us through creating a Team, Project and PPA for the NixNote2 source published by Randy Baumgarte, to help Evernote users sync their data to Linux client systems.
+
+## preparation
+
+### on Launchpad
+
+* Created Launchpad account
+* Uploaded PGP key to Sign the Code of Conduct (see [help for creating PPA](https://developer.ubuntu.com/en/publish/other-forms-of-submitting-apps/ppa/))
+
+### on GitHub
+
+You may need to make tweaks to the source code, to ensure Lanuchpad compiles and builds it smoothly. You can later issue Pull Requests to the original project, to integrate them into the main code head, but first you will need to
+
+* Fork the main repo (e.g. https://github.com/baumgarr/Nixnote2) into your own account, so you can modify your own private copy
+
+## Create the Launchpad Entities
+
+
+
+_Note: Many of the "Create Xxxxx" options in Launchpad use generic URLs, rather than sub-URLs of any user / site / repo you may already be browsed to._
+
+* Log into Launchpad
+    *  https://launchpad.net/+login
+* Create a Team: [_help_](https://help.launchpad.net/Teams/CreatingAndRunning)
+    * https://launchpad.net/people/+newteam
+    * Name: nixnote
+    * Display name and title: NixNote
+    * Summary and description: 
+    * Membership policy: Moderated
+* Create ('activate') a PPA
+    * Name: nixnote2-daily
+* Create a new project: [_help_](https://help.launchpad.net/Projects/Registering)
+    * https://launchpad.net/projects/+new
+    * Display name and title: NixNote2
+    * URL: nixnote2
+    * Summary: Launchpad project for re-publishing NixNote2 to Ubuntu and derivative distros, NOT for code or issues.
+    * Description: This is a Launchpad project created simply for building and publishing NixNote2 packages. Note that source, issues, knowledge etc are all maintained in GitHub, NOT here. See https://github.com/baumgarr/Nixnote2 
+    * Homepage: https://github.com/baumgarr/Nixnote2
+    * Licenses: GNU GPL v2
+    * Maintainer: nixnote
+* Request a code import: [introduction](https://help.launchpad.net/Code/Imports) and [detail](https://help.launchpad.net/VcsImports) 
+    * https://code.launchpad.net/+code-imports/+new
+    * Owner: NixNote
+    * Project: nixnote2
+    * Branch: artemgy_head
+        * once baumgarr repo contains any required pulls we can redo for just "head"
+    * Git repo: https://github.com/artmg/Nixnote2
+    * Request Import
+
+
+
+  
+
+# to be filed
 
 ## Other Notes
 
