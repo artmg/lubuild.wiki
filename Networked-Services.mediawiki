@@ -86,6 +86,8 @@ ssh-keygen -t rsa -b 4096
 # if you need no passphrase then just Enter Enter
 ```
 
+Please see also the section on [https://github.com/artmg/lubuild/wiki/Networked-Services#managing-encryption-keys Managing Encryption Keys] below
+
 ==== generate keys on Windows ====
 
 Use PuttyGen to import and convert it to a PPK file - credit - http://linux-sxs.org/networking/openssh.putty.html
@@ -231,7 +233,29 @@ see ...
 * https://help.ubuntu.com/community/SSH/OpenSSH/Keys#Troubleshooting
 * https://help.ubuntu.com/community/SSH/OpenSSH/Configuring#Troubleshooting
 
-=================
+
+=== Managing Encryption Keys ===
+
+```
+#### Create ring and pair
+
+# To create a new GPG key pair (& ring) following see - https://help.launchpad.net/YourAccount/ImportingYourPGPKey
+ 
+#### Back up ring
+
+# put your secure backup folder path here
+cd .
+
+# Export all keys incl Private to this folder
+gpg --fingerprint > GPG.KeyList.txt
+gpg --export-secret-keys --armor --output GPG.Private.Export.txt
+gpg --export --armor --output GPG.Public.Export.txt
+
+# copy entire keyring for good measure
+cp -R ~/.gnupg ./gnupg
+
+#### Restore an old key ring
+```
 
 == Remote Desktop Server ==
 
