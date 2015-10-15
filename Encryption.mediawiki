@@ -1,3 +1,9 @@
+== Introduction ==
+
+This article is mostly about _encryption at rest_, in other words when data is being stored on a medium such as a hard disk drive or a flash drive.
+
+For encryption of network traffic (e.g. using SSH) and managing encryption keys, please see https://github.com/artmg/lubuild/wiki/Networked-Services
+
 ==Encrypted Volumes==
 
 === Privilege ===
