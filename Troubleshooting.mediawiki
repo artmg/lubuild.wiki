@@ -704,10 +704,15 @@ but bear in mind that the "session" config folder name is likely to be Lubuntu n
 
 ====PulseAudio====
 
- # Restart Audio
- # http://askubuntu.com/questions/230888/is-there-another-way-to-restart-ubuntu-12-04s-sound-system-if-pulseaudio-alsa-d 
- pulseaudio -k && sudo alsa force-reload
- # Troubleshooting help - http://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/PerfectSetup/
+```
+# Restart Audio
+# http://askubuntu.com/questions/230888/is-there-another-way-to-restart-ubuntu-12-04s-sound-system-if-pulseaudio-alsa-d 
+# Troubleshooting help - http://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/PerfectSetup/
+
+pulseaudio -k && sudo alsa force-reload
+
+# Now you should reboot and try again
+```
 
 =====Bluetooth Audio Sink=====
 
@@ -738,6 +743,10 @@ Older notes...
  #  and fn key vol?
  # what about pavucontrol?
  # help > https://help.ubuntu.com/community/Lubuntu/Setup#Sound
+
+==== detailed troubleshooting steps ====
+
+See the [https://help.ubuntu.com/community/SoundTroubleshootingProcedure]
 
 ===Webcam===
 
