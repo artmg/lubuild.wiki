@@ -47,6 +47,8 @@ sudo apt-get install -y cups-pdf
 sudo apt-get install -y cifs-utils       # is this needed? libnss-mdns is already in there
 sudo apt-get install -y tuxtype ktouch   # touch typing practice apps
 sudo apt-get install -y python3-pyqt4    # hplip (incl xsane) is installed but need QT4 to fix GUI
+# alternatives
+# sudo apt-get install -y vlc
 # not used for now...
 # rosegarden - alternative to LMMS
 # lilypond - alternative to musescore 
