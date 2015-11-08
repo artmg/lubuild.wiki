@@ -42,6 +42,7 @@ EOF
 
 #### installs
 sudo apt-get install -y ubuntu-restricted-extras   # apparently is slightly more up to date than xub..
+sudo apt-get install -y gstreamer0.10    # media codecs for listening to or watching mpeg / dvd etc
 sudo apt-get install -y cups-pdf
 sudo apt-get install -y cifs-utils       # is this needed? libnss-mdns is already in there
 sudo apt-get install -y tuxtype ktouch   # touch typing practice apps
