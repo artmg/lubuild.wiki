@@ -267,9 +267,13 @@ password
 We're choosing to use a Boot partitions to enable Encryption via LVM, 
 but it will also be required on GPT disks and under UEFI.
 
-Although some sizing recommendations for Boot partitions (the unencrypted bit) 
-go up to 1GB most recommendations are 200-300MB, which my experience so far  
-deems sufficient. See also https://help.ubuntu.com/community/DiskSpace
+Some sizing recommendations for Boot partitions (the unencrypted bit) 
+state that 200 or 300MB is sufficient, and this is certainly enough for 
+a kernel or two plus other boot files. However, if you upgrade your system as per 
+best practice, but do not always remember to '''autoremove''' superseded kernel versions, 
+then creating a boot partition just big enough may lead to errors during updates. 
+If you can easily afford it, then '''allowing a 1GB partition for /boot''' will 
+save you from later pain. See also https://help.ubuntu.com/community/DiskSpace
 
 Some layouts use separate home partitions to preserve data between 
 rebuilds(*), however the usable data volume of your drive will be created
