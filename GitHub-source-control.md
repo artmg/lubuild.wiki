@@ -50,6 +50,43 @@ git push
 # credit [commiting to git from linux command-line](http://blog.udacity.com/2015/06/a-beginners-git-github-tutorial.html)
 ```
 
+### working with upstream
+
+#### add upstream remote
+
+If you have forked a repo, then first you should declare it in your local repo as the upstream remote:
+
+```
+# credit https://help.github.com/articles/configuring-a-remote-for-a-fork/
+# check the existing remotes
+git remote -v
+
+# add the upstream remote
+git remote add upstream https://github.com/ORIGINAL_OWNER/ORIGINAL_REPOSITORY.git
+
+# verify the new upstream remote
+git remote -v 
+```
+
+#### sync your fork
+
+providing you have already added the upstream remote you can 
+
+```
+# credit - https://help.github.com/articles/syncing-a-fork/
+# fetch upstream changes into upstream/master
+git fetch upstream
+
+# check out your fork's master
+git checkout master
+
+# merge upstream into your fork
+git merge upstream/master
+
+# push these changes into your fork's github repo
+git push
+
+```
 
 ### editing GitHub wiki locally ###
 
