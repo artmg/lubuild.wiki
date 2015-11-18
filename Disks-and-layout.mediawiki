@@ -352,7 +352,7 @@ If you find the (L)ubuntu built-in ''Startup Disk Creator'' does not reliably cr
 # you may wish to note the original vendor optimised formatting layout
 # (especially the start sector) before wiping it out
 
-fdisk -l
+sudo fdisk -l
 
 # help https://help.ubuntu.com/community/mkusb
 sudo add-apt-repository -y ppa:mkusb/ppa
@@ -360,7 +360,7 @@ sudo apt-get update
 sudo apt-get install mkusb
 
 # specify an ISO file and (optionally) add persistence (casper-rw) volume using the blank space on the drive 
-sudo mkusb -H path/to/imagefile.ISO p
+sudo -H mkusb path/to/imagefile.ISO p
 ```
 
 ====startup disk creator troubleshooting====
