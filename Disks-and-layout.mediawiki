@@ -355,7 +355,7 @@ If you find the (L)ubuntu built-in ''Startup Disk Creator'' does not reliably cr
 fdisk -l
 
 # help https://help.ubuntu.com/community/mkusb
-sudo add-apt-repository -Y ppa:mkusb/ppa
+sudo add-apt-repository -y ppa:mkusb/ppa
 sudo apt-get update
 sudo apt-get install mkusb
 
