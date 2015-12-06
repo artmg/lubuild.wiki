@@ -35,24 +35,6 @@
  # help - https://help.ubuntu.com/community/Boot-Repair
  # help > http://paste.ubuntu.com/1606498/
 
-===Resource utilisation===
- 
- # CLI...
- top
- # htop as alternative, showing process hierarchy - needs installing
- # consider respected CLI 'glances' tool - http://askubuntu.com/a/293447
- 
- # GUI (or via System Tools menu)
- lxtask
- # or in Ubuntu...
- gnome-system-monitor
-
- # some performance tweaks, including swapiness
- cat /proc/sys/vm/swappiness
- # see more at - https://sites.google.com/site/easylinuxtipsproject/speed
- 
-See also Troubleshooting Hardware below for checking Disk Utilisation 
-
 === Hostname ===
 
  # to check the hostname (works on remotely attached drives)
@@ -64,6 +46,57 @@ See also Troubleshooting Hardware below for checking Disk Utilisation
 # ouptut first 3 words of install log (i.e. date install started)
 sudo cat /var/log/installer/syslog | head -1 | cut -f 1-3 -d " "
 ```
+
+===Resource utilisation===
+```
+# CLI...
+top
+# htop as alternative, showing process hierarchy - needs installing
+# consider respected CLI 'glances' tool - http://askubuntu.com/a/293447
+
+# GUI (or via System Tools menu)
+lxtask
+# or in Ubuntu...
+gnome-system-monitor
+
+# some performance tweaks, including swapiness
+cat /proc/sys/vm/swappiness
+# see more at - https://sites.google.com/site/easylinuxtipsproject/speed
+```
+See also Troubleshooting Hardware below for checking Disk Utilisation 
+
+===Diagnostic Log Files===
+ # Check the log
+ dmesg | tail
+
+logs are in
+ /var/log/
+
+if you want to force rotation then check there is a .conf file in
+ /etc/logrotate.d/
+and run (e.g.)
+ logrotate -df /etc/logrotate.d/rsyslog
+to see what would happen then
+ sudo logrotate -f /etc/logrotate.d/rsyslog
+to force rotation
+
+=== Performance and Tuning ===
+Some of these are old links...
+```
+# Check the top CPU consuming processes:
+top
+
+# Check if anything is swapping heavily
+sudo apt-get install sysstat
+iostat -k 5
+
+# 10 ways to make Linux boot faster (July 24th, 2008 - Jack Wallen)
+# http://blogs.techrepublic.com.com/10things/?p=387
+
+# Make Linux faster, lighter and more powerful -
+# http://www.techradar.com/news/computing/pc/make-linux-faster-lighter-and-more-powerful-641317?artc_pg=1
+```
+
 === Updates ===
 
 Sometimes bringing software (both OS and apps) to the latest versions can resolve issues
@@ -500,6 +533,8 @@ sudo apt-get install fglrx
 
 ==Troubleshooting Networking==
 
+see also [https://github.com/artmg/lubuild/wiki/Networked-Services Networked Services]
+
 ===Name Resolution===
 
 The Avahi (Bonjour/Zeroconf) service can broadcast names across your network, using Multicast DNS (mDNS). Unfortunately some routers can block these multicast packets, so the first thing to make sure is that you really are on the same network. If you are trying to resolve to a wired device, plug in a wire - if your remote device is on wifi, then go wireless too.
@@ -512,7 +547,34 @@ or the cli
 
  avahi-discover
 
+====Network download speed====
 
+ # the fastest ubuntu mirror seems to be kent for the moment
+ wget 'http://www.mirrorservice.org/sites/cdimage.ubuntu.com/cdimage/lubuntu/releases/13.10/release/lubuntu-13.10-desktop-amd64.iso' -O /dev/null
+ # 400-500KB/s is reasonable over wifi, 1MB/s is possible over ethernet
+ # or try germany...
+ wget 'http://mirror.skylink-datacenter.de/ubuntu-releases/13.10/ubuntu-13.10-desktop-amd64.iso' -O /dev/null
+ 
+ # quite a close sever for browser-based testing
+ x-www-browser http://speedtest.uk.net/
+ 
+ # or an HTML5 (flash-free) server...
+ x-www-browser http://speedof.me/
+
+==== What's using my bandwidth ? ==== 
+
+These are linux utilities to display network traffic per process per remote host...
+
+Candidates:
+* iftop (see cli options)
+* nethogs
+* lsof -i
+* netactview (GUI)
+
+Sources:
+* http://serverfault.com/questions/248223/how-do-i-know-what-processes-are-using-the-network
+* http://www.reddit.com/r/linux/comments/r1v5x/is_there_an_app_in_linux_that_shows_perprocess/
+* http://how-to.wikia.com/wiki/How_to_monitor_network_traffic_on_a_Linux_or_Unix_like_OS
 
 == Application and Package Management ==
 
@@ -779,84 +841,21 @@ See Desktop & Users / Recover password
 
 ===Scan for Viruses===
 ''gather disparate parts from around doc''
+```
+# credit > https://help.ubuntu.com/community/ClamAV
+sudo apt-get install clamav 
+sudo freshclam
 
- # credit > https://help.ubuntu.com/community/ClamAV
- sudo apt-get install clamav 
- sudo freshclam
+clamscan -r -i /media/MyDrive/
 
- clamscan -r -i /media/MyDrive/
+# AVG Free Linux DEB 
+# search on site and install .deb
+# credit > http://forums.avg.com/gb-en/avg-forums?sec=thread&act=show&id=218426
 
+sudo avgupdate
 
- # AVG Free Linux DEB 
- # search on site and install .deb
- # credit > http://forums.avg.com/gb-en/avg-forums?sec=thread&act=show&id=218426
-
- sudo avgupdate
-
- sudo avgscan /media/MyDrive -a -H -c --ignerrors
-
-
-==Troubleshooting Diagnostics==
-===Log Files===
- # Check the log
- dmesg | tail
-
-logs are in
- /var/log/
-
-if you want to force rotation then check there is a .conf file in
- /etc/logrotate.d/
-and run (e.g.)
- logrotate -df /etc/logrotate.d/rsyslog
-to see what would happen then
- sudo logrotate -f /etc/logrotate.d/rsyslog
-to force rotation
-
-=== Performance and Tuning ===
-Some of these are old links...
- # Check the top CPU consuming processes:
- top
- # Check if anything is swapping heavily
- sudo apt-get install sysstat
- iostat -k 5
-
- # 10 ways to make Linux boot faster (July 24th, 2008 - Jack Wallen)
- # http://blogs.techrepublic.com.com/10things/?p=387
- 
- # Make Linux faster, lighter and more powerful -
- # http://www.techradar.com/news/computing/pc/make-linux-faster-lighter-and-more-powerful-641317?artc_pg=1
-
-
-====Network download speed====
-
- # the fastest ubuntu mirror seems to be kent for the moment
- wget 'http://www.mirrorservice.org/sites/cdimage.ubuntu.com/cdimage/lubuntu/releases/13.10/release/lubuntu-13.10-desktop-amd64.iso' -O /dev/null
- # 400-500KB/s is reasonable over wifi, 1MB/s is possible over ethernet
- # or try germany...
- wget 'http://mirror.skylink-datacenter.de/ubuntu-releases/13.10/ubuntu-13.10-desktop-amd64.iso' -O /dev/null
- 
- # quite a close sever for browser-based testing
- x-www-browser http://speedtest.uk.net/
- 
- # or an HTML5 (flash-free) server...
- x-www-browser http://speedof.me/
-
-==== What's using my bandwidth ? ==== 
-
-These are linux utilities to display network traffic per process per remote host...
-
-Candidates:
-* iftop (see cli options)
-* nethogs
-* lsof -i
-* netactview (GUI)
-
-Sources:
-* http://serverfault.com/questions/248223/how-do-i-know-what-processes-are-using-the-network
-* http://www.reddit.com/r/linux/comments/r1v5x/is_there_an_app_in_linux_that_shows_perprocess/
-* http://how-to.wikia.com/wiki/How_to_monitor_network_traffic_on_a_Linux_or_Unix_like_OS
-
-
+sudo avgscan /media/MyDrive -a -H -c --ignerrors
+```
 
 == Troubleshooting Startup / Shutdown ==
 
