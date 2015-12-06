@@ -432,7 +432,7 @@ then add to your startup
  # sudo smbd reload
  # sudo service smbd restart
 
-====Access them====
+====Access them from Linux====
 
 See Name Resolution above for dependencies on mDNS
  
@@ -451,3 +451,19 @@ See Name Resolution above for dependencies on mDNS
  # NB this is TEST ONLY MODE with dry run
  rsync --dry-run -av --modify-window=3605 /media/mylocalmount/ /media/localdrive/localcopy/ 
  
+==== Troubleshooting =====
+
+* Device not showing in Windows browse lists
+    * From device running Samba try
+ smbclient -L localhost
+    * Does the Workgroup setting on the clients match Samba config Workgroup?
+    * Does NMB service need to be running too?
+    * In some cases you may need to modify settings on the Windows client, e.g.
+        * Network and Sharing Center / Advanced sharing settings (on left-hand pane)
+            * All Networks / File sharing connections / **check** Enable file sharing for 40 & 56 bit encryption
+        * Network Connections / (right-click network adapter) / Properties / 
+        * Internet Protocol Version 4 / Advanced... / WINS / Enable NetBios over TCP/IP = TRUE
+        * Check the firewall allows traffic on the specific network including "File and Printer Sharing (LLMNR-UDP-In)"
+        * flush caches for DNS / NetBIOS / ARP from **Admin** command prompt with
+ ipconfig /flushdns & nbtstat -R & arp -d *
+
