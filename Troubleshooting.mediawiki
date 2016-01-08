@@ -552,9 +552,9 @@ avahi-discover
 
 The Avahi (Bonjour/Zeroconf) service can broadcast names across your network, using Multicast DNS (mDNS). Unfortunately some routers can block these multicast packets, so the first thing to make sure is that you really are on the same network. If you are trying to resolve to a wired device, plug in a wire - if your remote device is on wifi, then go wireless too.
 
-===== Name Resolution =====
+For more on ''Name Resolution'' see ''Networked Services'' page.
 
-==== Topology Map
+==== Topology Map ====
 
 How to build up an idea of your network topology and devices
 
@@ -571,6 +571,7 @@ The first step is the simplest, quickest and least aggressive, but may not work 
 If you choose to try such steps then one of the most popular and fully functioned tools is '''nmap''' and it's handy GUI '''zenmap'''. On the other hand, if you own the network, and want to discover who is doing this kind of scan, then '''Wireshark''' is a good starting point as a traffic analyser :)
 
 ===== nmap CLI =====
+
 ```
 sudo apt-get install -y nmap
 
@@ -629,7 +630,7 @@ wget 'http://www.mirrorservice.org/sites/cdimage.ubuntu.com/cdimage/lubuntu/rele
 # 400-500KB/s is reasonable over wifi, 1MB/s is possible over ethernet
 # or try germany...
 wget 'http://mirror.skylink-datacenter.de/ubuntu-releases/13.10/ubuntu-13.10-desktop-amd64.iso' -O /dev/null
-``` 
+```
 
 ==== Internal bandwidth tests ====
 
