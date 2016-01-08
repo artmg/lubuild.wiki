@@ -2,8 +2,6 @@
 
 == Autodiscovery ==
 
-=== Allow ===
-
 To set allow basic local autodiscovery of services on your device...
 
 ```
@@ -16,34 +14,7 @@ sudo apt-get install -y libnss-mdns
 # later perhaps consider the full Avihi / ZeroConf stack
 ```
 
-=== discover ===
-
-```
-# command line Avahi browser
-sudo apt-get install -y avahi-browse
-
-# GUI Avahi browser
-sudo apt-get install -y avahi-discover
-```
-
-=== advanced ===
-
-Even when hosts are not explicitly advertising their services for autodiscovery, you may be able to identify hosts and services using the following order of steps.
-
-* ping sweep 
-** follow up with reverse DNS lookup
-** ARP check after the scan 
-* TCP SYN scan
-* full port scan
-
-The first step is the simplest, quickest and least aggressive, but may not work on some networks. As you work down this list, although you are more likely to get results, each option becomes more time consuming, and importantly such actions can be considered signs of aggression. On a securely managed network, you, the discoverer, may find yourself being "discovered" by administrators, and potentially even banned!
-
-If you choose to try such steps then one of the most popular and fully functioned tools is '''nmap''' and it's handy GUI '''zenmap'''. 
-
- sudo apt-get install -y zenmap
-
-On the other hand, if you own the network, and want to discover who is doing this kind of scan, then '''Wireshark''' is a good starting point as a traffic analyser :)
-
+For information about discovering services see https://github.com/artmg/lubuild/wiki/Troubleshooting#troubleshooting-networking
 
 == SSH - (remote) Secure SHell ==
 
