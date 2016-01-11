@@ -653,9 +653,9 @@ Sources:
 * http://www.reddit.com/r/linux/comments/r1v5x/is_there_an_app_in_linux_that_shows_perprocess/
 * http://how-to.wikia.com/wiki/How_to_monitor_network_traffic_on_a_Linux_or_Unix_like_OS
 
-== Application and Package Management ==
+==Troubleshooting Apps==
 
-=== Check Application version ===
+Applications and Package Management
 
 === Which version of XYZ is installed? ===
  
@@ -667,46 +667,54 @@ Sources:
 
 === Which Applications ... ===
 
- # list all installed packages
- dpkg --get-selections
+====...are installed? ====
+```
+# list all installed packages
+dpkg --get-selections
 
- # find if certain applications are installed:
- dpkg --get-selections | grep searchterm
+# find if certain applications are installed:
+dpkg --get-selections | grep searchterm
 
- # output a list of all application commands from the start menus into Downloads folder
- # credit - https://help.ubuntu.com/community/Lubuntu/Setup#Applications
- sed -nrs '/^\[Desktop Entry\]/d;/^(\[|Name=|Exec=)/p;${g;p}' /usr/share/applications/*.desktop > ~/Downloads/Names-n-Commands.txt 
+# output a list of all application commands from the start menus into Downloads folder
+# credit - https://help.ubuntu.com/community/Lubuntu/Setup#Applications
+sed -nrs '/^\[Desktop Entry\]/d;/^(\[|Name=|Exec=)/p;${g;p}' /usr/share/applications/*.desktop > ~/Downloads/Names-n-Commands.txt 
 
- # list packages in ascending order of size
- dpkg-query -W --showformat='${Installed-Size;10}\t${Package}\n' | sort -k1,1n
- # credit - http://ubuntuforums.org/showpost.php?p=5846974&amp;postcount=2
+# list packages in ascending order of size
+dpkg-query -W --showformat='${Installed-Size;10}\t${Package}\n' | sort -k1,1n
+# credit - http://ubuntuforums.org/showpost.php?p=5846974&amp;postcount=2
 
- # list files and locations from package
- dpkg -L gedit
- # credit - UBUNTU HACKS by Jonathan Oxer, Kyle Rankin &amp; Bill Childers (O'Reilly ISBN 0-596-52720-9)
- # source - http://ubuntuforums.org/showpost.php?p=1666921&amp;postcount=5
+# list files and locations from package
+dpkg -L gedit
+# credit - UBUNTU HACKS by Jonathan Oxer, Kyle Rankin &amp; Bill Childers (O'Reilly ISBN 0-596-52720-9)
+# source - http://ubuntuforums.org/showpost.php?p=1666921&amp;postcount=5
+```
 
 ====...are default file handlers?====
 
- gnome-text-editor ~/.local/share/applications/mimeapps.list
- # If firefox does not recognise the file type it will also use this file to choose the default handler
- # credit - https://bugs.launchpad.net/ubuntu/+source/firefox/+bug/918019/comments/12
- # also - http://forums.opensuse.org/showthread.php/477775
- # help - http://askubuntu.com/a/223921
- # help - http://www.libre-software.net/change-the-default-application-ubuntu-linux
+```
+gnome-text-editor ~/.local/share/applications/mimeapps.list
+# If firefox does not recognise the file type it will also use this file to choose the default handler
+# credit - https://bugs.launchpad.net/ubuntu/+source/firefox/+bug/918019/comments/12
+# also - http://forums.opensuse.org/showthread.php/477775
+# help - http://askubuntu.com/a/223921
+# help - http://www.libre-software.net/change-the-default-application-ubuntu-linux
+```
 
 ====...are currently selected alternatives?====
- 
- # see all <names> that currently have alternatives configured in /etc/alternatives/
- update-alternatives --get-selections
- 
- # check what is available in a specific <name> group
- # in ascending order of detail returned...
- update-alternatives --list <name>
- update-alternatives --display <name>
- update-alternatives --query <name>
+
+```
+# see all <names> that currently have alternatives configured in /etc/alternatives/
+update-alternatives --get-selections
+
+# check what is available in a specific <name> group
+# in ascending order of detail returned...
+update-alternatives --list <name>
+update-alternatives --display <name>
+update-alternatives --query <name>
+```
 
 ==== ...depend on this one? ====
+
  apt-cache rdepends packagename
 
 === Executables ===
@@ -787,8 +795,6 @@ sudo sed -i.bak -r 's/(archive|security).ubuntu.com/old-releases.ubuntu.com/g' /
 # sudo sed -i -e 's/archive.ubuntu.com\|security.ubuntu.com/old-releases.ubuntu.com/g' /etc/apt/sources.list
 # help - http://unix.stackexchange.com/a/149588
 ```
-
-==Troubleshooting Apps==
 
 ===Specific App Issues===
 
