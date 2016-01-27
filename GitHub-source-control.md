@@ -6,7 +6,8 @@
 
 #### install
 ```
-sudo apt-get install -y git-core
+sudo apt-get install -y git
+# no longer require git-core, see - http://askubuntu.com/a/5935
 ```
 
 #### clone 
