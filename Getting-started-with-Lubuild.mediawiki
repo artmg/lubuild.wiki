@@ -1,6 +1,6 @@
 Assuming you are going to be contributing at the same time as using the '''lubuild''' then it's easiest to use git...
 
- sudo apt-get install git-core
+ sudo apt-get install git
  ## optionally...
  # git config --global user.name "NewUser"
  # git config --global user.email newuser@example.com
