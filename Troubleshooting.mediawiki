@@ -404,7 +404,7 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
  # by default it is ALT GR (right alt) then RELEASE
  # to change see http://askubuntu.com/questions/73903/compose-key-in-lxde
 
-=== Printers ===
+=== Printers and Scanners ===
 
  Try connecting to the local CUPS console: http://127.0.0.1:631/
  See: https://wiki.ubuntu.com/DebuggingPrintingProblems
@@ -428,7 +428,14 @@ hp-setup
 
 # check ink levels
 hp-levels
+
+#### Scanners
+# troubleshooting for HP Scanners
+x-www-browser http://hplipopensource.com/node/333
+# more about the SANE linux scanning subsystem
+x-www-browser https://wiki.archlinux.org/index.php/SANE
 ```
+
 
 === Monitors and Displays ===
 

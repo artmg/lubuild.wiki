@@ -71,10 +71,10 @@ sudo pkill -KILL -u username
   echo "
   [Desktop Entry]
   # etc ...
-  " > ~/.local/share/applications/dropbox.desktop
+  " > ~/.local/share/applications/myprog.desktop
  #
  # OR...
-  cat > ~/.local/share/applications/dropbox.desktop<<EOF
+  cat > ~/.local/share/applications/myprog.desktop<<EOF
   [Desktop Entry]
   # etc ...
   EOF
@@ -101,9 +101,9 @@ sudo pkill -KILL -u username
 
 if should be for all users...
  cd /usr/share/applications/
- sudo mv ~/.local/share/applications/dropbox.desktop ./
- sudo chown --reference=defaults.list dropbox.desktop
- # sudo chgrp --reference=defaults.list dropbox.desktop
+ sudo mv ~/.local/share/applications/myprog.desktop ./
+ sudo chown --reference=defaults.list myprog.desktop
+ # sudo chgrp --reference=defaults.list myprog.desktop
 
 
 ===Sessions & Users===
