@@ -350,18 +350,34 @@ NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, 
 ==== Bluetooth devices ====
 
 (see also Audio section below for Audio Bluetooth issues) 
+``` 
+##### basic diagnostics
 
-===== disconnection issues after suspend =====
- 
- cat /var/log/syslog|grep -i blue|tail
- # may show something like...
- # Bluetooth: hci0 link tx timeout
- # Bluetooth: hci0 killing stalled connection 10:73:00:00:06:02
+# check if the radios are switched off
+rfkill list all
 
- # reset the adapter
- sudo hciconfig hci0 reset
- # credit - https://help.ubuntu.com/community/BluetoothSetup
+dmesg | grep -i blue
 
+# if you are not sure what adapter you have look in devices
+# be aware it might _not_ say bluetooth if, for example it is combined with a PCI wireless radio
+lsusb
+lspci
+
+# display a list of bluetooth device mac addresses
+hcitool dev
+
+##### disconnection issues after suspend #####
+
+cat /var/log/syslog|grep -i blue|tail
+
+# may show something like...
+# Bluetooth: hci0 link tx timeout
+# Bluetooth: hci0 killing stalled connection 10:73:00:00:06:02
+
+# reset the adapter
+sudo hciconfig hci0 reset
+# credit - https://help.ubuntu.com/community/BluetoothSetup
+```
 === HIDs (Human Input Devices) ===
 
 ==== Keyboard ====
