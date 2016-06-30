@@ -58,7 +58,7 @@ sudo /usr/lib/lightdm/lightdm-set-defaults -s New-Session-Name
 # see who else is loged in
 who
 
-# force other user's session to end
+# log off / logout other user session (force to them end)
 sudo pkill -KILL -u username
 ```
 
