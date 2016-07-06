@@ -133,72 +133,92 @@ Some driver issues recommend installing the latest mainline ('''non-daily''') ke
 
 ==== Kernel versions ====
 
- # check exact kernel version signature
- cat /proc/version_signature
- # credit http://ubuntuforums.org/showthread.php?t=1872537
- # latest linux kernel
- x-www-browser https://www.kernel.org/
- # find specific kernel versions
- x-www-browser http://kernel.ubuntu.com/~kernel-ppa/mainline/
- 
+```
+# check exact kernel version signature in use
+cat /proc/version_signature
+# credit http://ubuntuforums.org/showthread.php?t=1872537
+
+# check versions installed
+dpkg-query -W -f '${db:Status-Abbrev}\t${Package}\t${Version}\n' linux-image-* | grep -E '^ii'
+# credit https://help.ubuntu.com/community/Lubuntu/Documentation/RemoveOldKernels
+
+# latest linux kernel
+x-www-browser https://www.kernel.org/
+# find specific kernel versions
+x-www-browser http://kernel.ubuntu.com/~kernel-ppa/mainline/
+``` 
 what is not currently clear is where to find which is the latest kernel release for a specific ubuntu version!
 
 ==== Choose preferred kernel ====
 
 The GRUB bootloader will normally default to the latest installed kernel, but you may want to choose a different one. For instance, if you have installed the latest mainline kernel, you may wish to revert to the supported kernel version.
 
-* momentarily: 
-** choose from grub menu at cold boot
-* temporarily: 
- # change default option, based on 0 as first option
- # e.g.  GRUB_DEFAULT="1>2"
- # will choose the second option, and the third option from the submenu (quotes required for submenus)
- # credit - https://help.ubuntu.com/community/Grub2/Submenus
- sudo leafpad /etc/default/grub
- sudo update-grub   
- # help - https://help.ubuntu.com/community/Grub2/Setup#Configuring_GRUB_2
-* permanently:
- # check https://help.ubuntu.com/community/Lubuntu/Documentation/RemoveOldKernels
- dpkg-query -W -f '${db:Status-Abbrev}\t${Package}\t${Version}\n' linux-image-* | grep -E '^ii'
- # choose which to remove
- sudo apt-get autoremove -y linux-image-W.X.Y-Z-generic
+```
+# change kernel version...
 
+##### momentarily: 
+# choose from grub menu at cold boot
+
+##### temporarily: 
+# change default option, based on 0 as first option
+# e.g.  GRUB_DEFAULT="1>2"
+# will choose the second option, and the third option from the submenu (quotes required for submenus)
+# credit - https://help.ubuntu.com/community/Grub2/Submenus
+sudo leafpad /etc/default/grub
+sudo update-grub   
+# help - https://help.ubuntu.com/community/Grub2/Setup#Configuring_GRUB_2
+
+##### permanently:
+# check https://help.ubuntu.com/community/Lubuntu/Documentation/RemoveOldKernels
+dpkg-query -W -f '${db:Status-Abbrev}\t${Package}\t${Version}\n' linux-image-* | grep -E '^ii'
+# choose which to remove
+sudo apt-get autoremove -y linux-image-W.X.Y-Z-generic
+```
 === Shutdown / reboot ===
- # Reboot neatly
- sudo reboot
- 
- # neatly shutdown now
- sudo shutdown now -P
- 
- # Immediately pull the plug
- sudo halt
+```
+# Reboot neatly
+sudo reboot
+
+# neatly shutdown now
+sudo shutdown now -P
+
+# Immediately pull the plug
+sudo halt
+```
 
 === Startup Apps ===
- # To control what runs at startup, install &amp; use
- sysv-rc-conf
 
+```
+# To control what runs at startup, install &amp; use
+sysv-rc-conf
+```
 
 == Troubleshooting Hardware ==
-
- # display computer model number
- sudo dmidecode -s system-product-name
+```
+# display computer model number
+sudo dmidecode -s system-product-name
+```
 
 === CPU ===
- # check hardware details
- cat /proc/cpuinfo
- # count processor cores
- grep -c processor /proc/cpuinfo
- # credit &gt; http://www.cyberciti.biz/faq/ubuntu-cpu-information/
- # display more detail...
- sudo lshw | less
+```
+# check hardware details
+cat /proc/cpuinfo
+# count processor cores
+grep -c processor /proc/cpuinfo
+# credit &gt; http://www.cyberciti.biz/faq/ubuntu-cpu-information/
+# display more detail...
+sudo lshw | less
+```
 
 === RAM ===
- # check hardware details
- cat /proc/meminfo
- # count processor cores
- sudo dmidecode -t memory
- # display more detail...
- sudo lshw | less
+```
+# check hardware details
+cat /proc/meminfo
+# count processor cores
+sudo dmidecode -t memory
+# display more detail...
+sudo lshw | less
+```
 
 ===BIOS Version===
 
@@ -234,18 +254,19 @@ For help on disk and partition diagnostics see
 http://www.howtogeek.com/howto/37659/the-beginners-guide-to-linux-disk-utilities/
 
 ==== Basics ====
+```
+# see which partitions are currently in use and check how full
+df
 
- # see which partitions are currently in use and check how full
- df
- 
- # view details of disk partitioning
- sudo fdisk -l
- 
- # provided the filesystem is UNMOUNTED, check it
- sudo umount /dev/sdbX
- sudo fsck -t ext4 /dev/sdbX 
+# view details of disk partitioning
+sudo fdisk -l
 
- # sudo badblocks /dev/sdbX
+# provided the filesystem is UNMOUNTED, check it
+sudo umount /dev/sdbX
+sudo fsck -t ext4 /dev/sdbX 
+
+# sudo badblocks /dev/sdbX
+```
 
 ==== Capcity - disk full? ====
 
@@ -340,13 +361,13 @@ rfkill list all
 ==== Wifi won't turn on====
 
 NB: this is separate from the Wifi issue upon restoring from suspend/hibernate, which is now resolved by a shortcut to '''nmcli'''
-
-; Wifi appears blocked by hardware key
-: NB: this was an issue with a specific model (HP Mini 110) that was NOT using the proprietary Broadcom driver 
- sudo rm /var/lib/NetworkManager/NetworkManager.state
- sudo reboot
- # credit - http://ubuntuforums.org/showthread.php?t=1793994
-
+```
+# Wifi appears blocked by hardware key
+# - NB: this was an issue with a specific model (HP Mini 110) that was NOT using the proprietary Broadcom driver 
+sudo rm /var/lib/NetworkManager/NetworkManager.state
+sudo reboot
+# credit - http://ubuntuforums.org/showthread.php?t=1793994
+```
 ==== Bluetooth devices ====
 
 (see also Audio section below for Audio Bluetooth issues) 
@@ -383,43 +404,44 @@ sudo hciconfig hci0 reset
 ==== Keyboard ====
 
 ===== devices =====
- 
- # simple list of input devices
- xinput -list
- # credit - http://superuser.com/questions/75817/two-keyboards-on-one-computer-when-i-write-with-a-i-want-a-us-keyboard-layout
- 
- # test the input (using the id)
- xinput test 14
- # credit - http://stackoverflow.com/a/21819422
- 
- # list intput device details
- cat /proc/bus/input/devices
- # check corresponding Handlers 
- cat /proc/bus/input/handlers 
- 
- # other diagnostic info 
- dmesg|tail
- cat /var/log/Xorg.0.log|tail
- lsmod
- # credit - https://wiki.ubuntu.com/DebuggingKeyboardDetection#In_case_your_keyboard_doesn.27t_work_at_all
+``` 
+# simple list of input devices
+xinput -list
+# credit - http://superuser.com/questions/75817/two-keyboards-on-one-computer-when-i-write-with-a-i-want-a-us-keyboard-layout
+
+# test the input (using the id)
+xinput test 14
+# credit - http://stackoverflow.com/a/21819422
+
+# list intput device details
+cat /proc/bus/input/devices
+# check corresponding Handlers 
+cat /proc/bus/input/handlers 
+
+# other diagnostic info 
+dmesg|tail
+cat /var/log/Xorg.0.log|tail
+lsmod
+# credit - https://wiki.ubuntu.com/DebuggingKeyboardDetection#In_case_your_keyboard_doesn.27t_work_at_all
+```
 
 ===== layouts =====
+```
+# to get an on screen keyboard under Menu / Universal Access
+sudo apt-get install -y onboard
 
- # to get an on screen keyboard under Menu / Universal Access
- sudo apt-get install -y onboard
- 
- # to check you current layout
- cat /etc/default/keyboard
- 
- # to check what symbols are available under your layout
- cd /usr/share/X11/xkb/symbols
- cat <your layout code e.g. fr>
- # 
+# to check you current layout
+cat /etc/default/keyboard
 
- # compose key
- # by default it is ALT GR (right alt) then RELEASE
- # to change see http://askubuntu.com/questions/73903/compose-key-in-lxde
+# to check what symbols are available under your layout
+cd /usr/share/X11/xkb/symbols
+cat <your layout code e.g. fr>
+# 
 
+# compose key
+# by default it is ALT GR (right alt) then RELEASE
+# to change see http://askubuntu.com/questions/73903/compose-key-in-lxde
+```
 === Printers and Scanners ===
 
  Try connecting to the local CUPS console: http://127.0.0.1:631/
@@ -454,17 +476,17 @@ x-www-browser https://wiki.archlinux.org/index.php/SANE
 
 
 === Monitors and Displays ===
+```
+# display devices and available modes
+xrandr
 
- # display devices and available modes
- xrandr
- 
- # detailed info on modes
- xrandr --verbose
- 
- # Extended Display Identification Data (EDID)
- sudo apt-get install -y read-edid
- sudo get-edid | parse-edid
+# detailed info on modes
+xrandr --verbose
 
+# Extended Display Identification Data (EDID)
+sudo apt-get install -y read-edid
+sudo get-edid | parse-edid
+```
 
 === Drivers ===
 
@@ -590,6 +612,7 @@ see also:
  # consider the tweaks for swapiness under OS troubleshooting
 
 ====Geany====
+
  # ''Geany tried to access the Unix Domain socket of another instance running as another user''
  # credit - http://forum.tinycorelinux.net/index.php?topic=7072.0
  rm ~/.config/geany/geany_socket*
@@ -639,10 +662,11 @@ but bear in mind that the "session" config folder name is likely to be Lubuntu n
 ===Audio===
 
 ====Basic sound test====
-
- # play test sound 
- aplay /usr/share/sounds/alsa/Front_Center.wav
- # credit - https://help.ubuntu.com/community/SoundTroubleshooting
+```
+# play test sound 
+aplay /usr/share/sounds/alsa/Front_Center.wav
+# credit - https://help.ubuntu.com/community/SoundTroubleshooting
+```
 
 ====PulseAudio====
 
@@ -659,60 +683,61 @@ pulseaudio -k && sudo alsa force-reload
 =====Bluetooth Audio Sink=====
 
 If you get "Stream Setup Failed" when connecting to Audio Sink...
+```
+# assuming you already have the following installed
+# pavucontrol pulseaudio blueman (desktop icon)
+sudo apt-get install pulseaudio-module-bluetooth
+pactl load-module module-bluetooth-discover # save yourself a restart
+# credit - https://zach-adams.com/2014/07/bluetooth-audio-sink-stream-setup-failed/
+# screenshots with mw600 - http://myrek.pl/?p=1283
 
- # assuming you already have the following installed
- # pavucontrol pulseaudio blueman (desktop icon)
- sudo apt-get install pulseaudio-module-bluetooth
- pactl load-module module-bluetooth-discover # save yourself a restart
- # credit - https://zach-adams.com/2014/07/bluetooth-audio-sink-stream-setup-failed/
- # screenshots with mw600 - http://myrek.pl/?p=1283
+# Older notes...
 
-Older notes...
+/etc/pulse/system.pa
+### add at the end of the file
+### Automatically redirect to newly available sinks
+load-module module-switch-on-connect
 
- /etc/pulse/system.pa
- ### add at the end of the file
- ### Automatically redirect to newly available sinks
- load-module module-switch-on-connect
- 
- # credit > http://ubuntuforums.org/showthread.php?t=2069124
- /etc/bluetooth/audio.conf
- AutoConnect=true
+# credit > http://ubuntuforums.org/showthread.php?t=2069124
+/etc/bluetooth/audio.conf
+AutoConnect=true
+```
 
 ====Other Sound issues====
-
- pulseaudio
- # gets volume control in panel
- #  and fn key vol?
- # what about pavucontrol?
- # help > https://help.ubuntu.com/community/Lubuntu/Setup#Sound
-
+```
+pulseaudio
+# gets volume control in panel
+#  and fn key vol?
+# what about pavucontrol?
+# help > https://help.ubuntu.com/community/Lubuntu/Setup#Sound
+```
 ==== detailed troubleshooting steps ====
 
 See the [https://help.ubuntu.com/community/SoundTroubleshootingProcedure]
 
 ===Webcam===
+```
+~/.config/guvcview/video0
+# force use of PulseAudio (sound API: 0- Portaudio  1- Pulseaudio)
+snd_api=1
+# see also - http://www.ideasonboard.org/uvc/
 
- ~/.config/guvcview/video0
- # force use of PulseAudio (sound API: 0- Portaudio  1- Pulseaudio)
- snd_api=1
- # see also - http://www.ideasonboard.org/uvc/
+# for other ideas on troubleshooting odd webcam behaviour google for
+uvcvideo quirks 
 
- # for other ideas on troubleshooting odd webcam behaviour google for
- uvcvideo quirks 
+# some systemwide settings can be changed using modprobe
+# e.g. 
+echo 'options uvcvideo quirks=2' | sudo tee -a /etc/modprobe.d/uvcvideo.conf
+# credit - http://ubuntuhandboo k.org/index.php/2013/10/disable-laptop-camera-ubuntu-13-10-saucy/
 
- # some systemwide settings can be changed using modprobe
- # e.g. 
- echo 'options uvcvideo quirks=2' | sudo tee -a /etc/modprobe.d/uvcvideo.conf
- # credit - http://ubuntuhandboo k.org/index.php/2013/10/disable-laptop-camera-ubuntu-13-10-saucy/
+# help - http://kylewilliams.co.za/2009/03/05/getting-the-lenovo-sl300-camera-to-work-on-linux/comment-page-1
+# see also - http://blog.gmane.org/gmane.linux.drivers.uvc.devel
 
- # help - http://kylewilliams.co.za/2009/03/05/getting-the-lenovo-sl300-camera-to-work-on-linux/comment-page-1
- # see also - http://blog.gmane.org/gmane.linux.drivers.uvc.devel
- 
- sudo apt-get remove uvcdynctrl
- # stops PC becoming totally unusable when 
- # /var/log/uvcdynctrl-udev.log grows to fill disk
- # credit > https://bugs.launchpad.net/ubuntu/+source/libwebcam/+bug/811604
-
+sudo apt-get remove uvcdynctrl
+# stops PC becoming totally unusable when 
+# /var/log/uvcdynctrl-udev.log grows to fill disk
+# credit > https://bugs.launchpad.net/ubuntu/+source/libwebcam/+bug/811604
+```
 
 ==Security Troubleshooting==
 === Recover password ===
@@ -752,27 +777,28 @@ sudo avgscan /media/MyDrive -a -H -c --ignerrors
 * background: [[https://wiki.ubuntu.com/UnderstandingSuspend]]
 * NB System crash bug reports can be rejected if BIOS version has been superseded - strongly consider [[Troubleshooting#BIOS_Upgrade]] to latest version
 ====Previous notes====
+``` 
+# soak test suspend...
+sudo fwts s3 --s3-multiple=20
  
- # soak test suspend...
- sudo fwts s3 --s3-multiple=20
+# HOW TO DEBUG...
+# help - https://wiki.ubuntu.com/DebuggingKernelSuspend
+#
  
- # HOW TO DEBUG...
- # help - https://wiki.ubuntu.com/DebuggingKernelSuspend
- #
- 
- # credit - https://bugs.launchpad.net/ubuntu/+source/lubuntu-default-settings/+bug/961122
- sudo pm-hibernate
+# credit - https://bugs.launchpad.net/ubuntu/+source/lubuntu-default-settings/+bug/961122
+sudo pm-hibernate
 
- # https://bugs.launchpad.net/ubuntu/+source/systemd-shim/+bug/1184262
- sudo gdbus call -y -d org.freedesktop.login1 -o /org/freedesktop/login1 -m org.freedesktop.login1.Manager.Suspend true
+# https://bugs.launchpad.net/ubuntu/+source/systemd-shim/+bug/1184262
+sudo gdbus call -y -d org.freedesktop.login1 -o /org/freedesktop/login1 -m org.freedesktop.login1.Manager.Suspend true
 
- # see also https://bugs.launchpad.net/ubuntu/+source/ubuntu-docs/+bug/1241786
-
+# see also https://bugs.launchpad.net/ubuntu/+source/ubuntu-docs/+bug/1241786
+```
 ====Other diagnostic suggestions====
- # credit - http://ubuntuforums.org/showthread.php?t=2173550&p=12784913#post12784913
- cat cat /var/log/pm-suspend.log
- cat /var/log/syslog | grep PM:
-
+```
+# credit - http://ubuntuforums.org/showthread.php?t=2173550&p=12784913#post12784913
+cat cat /var/log/pm-suspend.log
+cat /var/log/syslog | grep PM:
+```
 
 ===Issues after waking from hibernate or suspend===
 Network wake up now sorted via shortcut 
