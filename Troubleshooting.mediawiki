@@ -1,45 +1,50 @@
 ==Troubleshooting the OS==
 
 ===OS Version===
- 
- # What version is my system
- uname
- lsb_release -a
- # short version is...
- # lsb_release -sr
- 
- # on a LiveUSB you can check without booting 
- # by opening the file README.diskdefines in the media's root 
- 
- # kernel version
- cat /proc/version
+``` 
+# What version is my system
+uname
+lsb_release -a
+# short version is...
+# lsb_release -sr
+
+# on a LiveUSB you can check without booting 
+# by opening the file README.diskdefines in the media's root 
+
+# kernel version
+cat /proc/version
+```
 
 ===OS Architecture===
- 
- # Detect Processor Arch
- uname -m
- # i686 = 32-bit
- # x86_64 = 64-bit
+``` 
+# Detect Processor Arch
+uname -m
+# i686 = 32-bit
+# x86_64 = 64-bit
+```
 
 ===Shell===
- 
- # which shell and version?
- which $0 && $0 --version
- # http://wiki.ubuntu-it.org/Programmazione/LinguaggioBash
+``` 
+# which shell and version?
+which $0 && $0 --version
+# http://wiki.ubuntu-it.org/Programmazione/LinguaggioBash
+```
 
 ===OS Boot Repair===
- 
- # if you are having trouble with booting, 
- # or wish to return from using GRUB to the original Windows MBR, see ...
- #
- # help - https://help.ubuntu.com/community/Boot-Repair
- # help > http://paste.ubuntu.com/1606498/
+``` 
+# if you are having trouble with booting, 
+# or wish to return from using GRUB to the original Windows MBR, see ...
+#
+# help - https://help.ubuntu.com/community/Boot-Repair
+# help > http://paste.ubuntu.com/1606498/
+```
 
 === Hostname ===
-
- # to check the hostname (works on remotely attached drives)
- cat /etc/hostname
- # to change the hostname see http://askubuntu.com/a/16443
+```
+# to check the hostname (works on remotely attached drives)
+cat /etc/hostname
+# to change the hostname see http://askubuntu.com/a/16443
+```
 
 === Installation date ===
 ```
@@ -66,19 +71,21 @@ cat /proc/sys/vm/swappiness
 See also Troubleshooting Hardware below for checking Disk Utilisation 
 
 ===Diagnostic Log Files===
- # Check the log
- dmesg | tail
+```
+# Check the log
+dmesg | tail
 
-logs are in
- /var/log/
+# logs are in
+#  /var/log/
 
-if you want to force rotation then check there is a .conf file in
- /etc/logrotate.d/
-and run (e.g.)
- logrotate -df /etc/logrotate.d/rsyslog
-to see what would happen then
- sudo logrotate -f /etc/logrotate.d/rsyslog
-to force rotation
+# if you want to force rotation then check there is a .conf file in
+#  /etc/logrotate.d/
+# and run (e.g.)
+logrotate -df /etc/logrotate.d/rsyslog
+# to see what would happen then
+sudo logrotate -f /etc/logrotate.d/rsyslog
+# to force rotation
+```
 
 === Performance and Tuning ===
 Some of these are old links...
@@ -112,6 +119,7 @@ sudo apt-get autoremove -y    # remove obsolete packages and kernels
 
 # any third party drivers may need manual updating
 ```
+
 If you want to understand the difference between ''upgrade'' and ''dist-upgrade'' 
 please read http://askubuntu.com/questions/194651/ or to contrast with
 ''do-release-ugrade'' behaviour see http://ubuntuforums.org/showthread.php?t=2113373
@@ -146,7 +154,7 @@ dpkg-query -W -f '${db:Status-Abbrev}\t${Package}\t${Version}\n' linux-image-* |
 x-www-browser https://www.kernel.org/
 # find specific kernel versions
 x-www-browser http://kernel.ubuntu.com/~kernel-ppa/mainline/
-``` 
+```
 what is not currently clear is where to find which is the latest kernel release for a specific ubuntu version!
 
 ==== Choose preferred kernel ====
@@ -174,6 +182,7 @@ dpkg-query -W -f '${db:Status-Abbrev}\t${Package}\t${Version}\n' linux-image-* |
 # choose which to remove
 sudo apt-get autoremove -y linux-image-W.X.Y-Z-generic
 ```
+
 === Shutdown / reboot ===
 ```
 # Reboot neatly
