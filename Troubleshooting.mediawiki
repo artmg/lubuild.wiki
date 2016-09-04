@@ -254,7 +254,7 @@ You should also bear in mind that system or driver bug reports might get rejecte
 
 === Disks ===
 
-see [[https://github.com/artmg/lubuild/help/configure/Disks-and-layout.md]]
+see [[https://github.com/artmg/lubuild/blob/master/help/configure/Disks-and-layout.md]]
 
 === Radios ===
 
