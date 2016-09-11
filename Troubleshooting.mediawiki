@@ -327,6 +327,31 @@ sudo smartctl -H /dev/sdX
 # if you have issues refer to http://blog.shadypixel.com/monitoring-hard-drive-health-on-linux-with-smartmontools/
 ```
 
+==== Low level disk check ====
+
+```
+# start basic tests
+sudo smartctl --test=short /dev/sdX
+# check results after a while
+sudo smartctl -l selftest /dev/sdX
+
+sudo smartctl --test=long /dev/sdX
+
+sudo badblocks -v /dev/sdX
+# for destructive test -wsv  
+# can also store in file   -o ~/badblocks.txt
+# see https://wiki.archlinux.org/index.php/badblocks
+# you can exclude these badblocks from filesystems
+# sudo e2fsck -l ~/badblocks.txt /dev/sdX
+
+# low level erase  (move OUT to ???)
+# use hdparam to set secure-erase-password then erase
+# see http://askubuntu.com/a/498797
+
+# alternatively dd with ignore errors
+
+```
+
 === Radios ===
 
 ==== enabled/disabled ====
