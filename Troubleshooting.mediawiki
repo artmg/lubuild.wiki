@@ -375,38 +375,9 @@ cat <your layout code e.g. fr>
 # by default it is ALT GR (right alt) then RELEASE
 # to change see http://askubuntu.com/questions/73903/compose-key-in-lxde
 ```
-=== Printers and Scanners ===
+=== Printers and Scanners
 
- Try connecting to the local CUPS console: http://127.0.0.1:631/
- See: https://wiki.ubuntu.com/DebuggingPrintingProblems
-
-==== HP ====
-The simplest way to use HP devices on linux is with **HPLIP**. See this [http://hplipopensource.com/node/128 Technical Overview] and [http://hplipopensource.com/hplip-web/tech_docs/man_pages/index.html list of commands].
-
-```
-# check installed version of hplip
-dpkg -l hplip
-# see if the version is old
-x-www-browser http://hplipopensource.com/hplip-web/gethplip.html
-
-# validate installation
-hp-check -r
-
-# check your device is set up properly using HP Device Manager 
-hp-info
-# and if not set it up
-hp-setup
-
-# check ink levels
-hp-levels
-
-#### Scanners
-# troubleshooting for HP Scanners
-x-www-browser http://hplipopensource.com/node/333
-# more about the SANE linux scanning subsystem
-x-www-browser https://wiki.archlinux.org/index.php/SANE
-```
-
+see [[https://github.com/artmg/lubuild/blob/master/help/use/Print-and-scan.md]]
 
 === Monitors and Displays ===
 ```
@@ -512,11 +483,11 @@ sudo apt-get install fglrx
 ==Troubleshooting Networking==
 
 see also:
-* General Network troubleshooting - [https://github.com/artmg/lubuild/blob/master/help/diagnose/network.md]
-* If you're trying to make a direct connection to a single device, see [https://github.com/artmg/lubuild/blob/master/help/configure/network-interface.md]
-* If you want to find out more about what is on your local network, see Network Discovery [https://github.com/artmg/lubuild/wiki/Troubleshooting#Discovery]
-* For issues turning radios on and off, see Hardware Troubleshooting [https://github.com/artmg/lubuild/wiki/Troubleshooting#Hardware]
-* For configuring Network Services [https://github.com/artmg/lubuild/wiki/Networked-Services]
+* General Network troubleshooting - [https://github.com/artmg/lubuild/blob/master/help/diagnose/network.md] 
+* If you're trying to make a direct connection to a single device, see [https://github.com/artmg/lubuild/blob/master/help/configure/network-interface.md] 
+* If you want to find out more about what is on your local network, see Discovery / Services in Network Diagnostics [https://github.com/artmg/lubuild/blob/master/help/diagnose/network.md#Discovery] 
+* For issues turning radios on and off, see Hardware Troubleshooting [https://github.com/artmg/lubuild/wiki/Troubleshooting#Hardware] 
+* For configuring Network Services [https://github.com/artmg/lubuild/blob/master/help/configure/Networked-Services.md] 
 
 ==Troubleshooting Apps==
 
