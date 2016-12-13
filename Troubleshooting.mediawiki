@@ -61,42 +61,8 @@ see also:
  
 ==Troubleshooting the Desktop==
 
-=== LXPanel menu bar === 
-
-==== Simple restart ====
-
- lxpanelctl restart
-
-==== kill and restart ====
-```
-# restart lxpanel
-killall lxpanel && lxpanel --profile default &
-# not perfect but may get you out of a jam
-```
-
-==== reset all panel settings ====
-```
-# Reset the user's panel to default
-# credit - http://ubuntuforums.org/showthread.php?t=1490938&p=9557050#post9557050
-sudo cp /usr/share/lxpanel/profile/Lubuntu/panels/panel ~/.config/lxpanel/Lubuntu/panels
-sudo chown $USER:$USER  ~/.config/lxpanel/Lubuntu/panels/panel
-lxpanelctl restart
-
-
-# NB do not attempt to back up the old file into the same folder
-# as the file with the incorrect settings will clash with the refreshed version!
-```
-
-==== help with lxpanel confiuration ====
-```
-# view man pages locally
-man lxpanel.hints
-```
-Or view them at http://manpages.ubuntu.com/manpages/saucy/man5/lxpanel.hints.5.html
-
-Also see http://wiki.lxde.org/en/LXPanel 
-and https://wiki.archlinux.org/index.php/LXDE
-but bear in mind that the "session" config folder name is likely to be Lubuntu not LXDE
+see [[https://github.com/artmg/lubuild/blob/master/help/configure/Desktop.md]] 
+for help with desktop, users and sessions
 
 ==Troubleshooting Multimedia options==
 
