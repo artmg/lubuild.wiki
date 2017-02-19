@@ -1,3 +1,11 @@
+
+see also:
+
+* [general disk configuration](https://github.com/artmg/lubuild/blob/master/help/configure/Disks-and-layout.md)
+* [disk troubleshooting](https://github.com/artmg/lubuild/blob/master/help/configure/Disks-and-layout.md)
+* [about different layouts](https://github.com/artmg/lubuild/blob/master/help/configure/Disks-and-layout.md)
+
+
 == Introduction ==
 
 This article is mostly about _encryption at rest_, in other words when data is being stored on a medium such as a hard disk drive or a flash drive.
@@ -179,75 +187,9 @@ you can recover the passphrase by locating the folder and file named below:
  # help - https://help.ubuntu.com/community/EncryptedPrivateDirectory#Live_CD_method_of_opening_a_encrypted_home_directory
 
 
-=== encrypted swap ===
+== Encrypted Swap
 
- # Is swap encrypted?
- #
- sudo blkid | grep swap
- #
- # e.g. 
- # /dev/mapper/cryptswap1: UUID="95f3d64d-6c46-411f-92f7-867e92991fd0" TYPE="swap" 
- #
- # if it shows standard /dev/sdxN then it's not
- #
-
-==== Hibernate issues with encrypted swap ====
-It is worth mentioning that encrypted swap prevents hibernate (a.k.a. suspend to disk), as a key would be required to decrypt swap after resume. 
-Although https://help.ubuntu.com/community/EncryptedHome#Caveats states that versions 9.10 onwards will encrypt swap if the home is encrypted, it is worth checking using the command in the previous section. 
-If you really want to encrypt swap and hibernate the see the workaround https://help.ubuntu.com/community/EnableHibernateWithEncryptedSwap
-
-=== Other Notes on encrypted swap ===
- 
-# encrypt swap and don't give the message saying hibernate will fail to resume
-sudo ecryptfs-setup-swap -f
-
-add this to https://github.com/artmg/lubuild/wiki/Encryption#encrypted_swap
-mention in https://github.com/artmg/lubuild/wiki/Disks-and-layout#Alternative_to_Live_USB_for_regular_use
-
-14.04 had issues
- - https://bugs.launchpad.net/ubuntu/+source/ecryptfs-utils/+bug/1310058
- - http://ubuntuforums.org/showthread.php?t=2224129
-
-# 14.10 too!
-SWAPDEV=/dev/sdb2
-sudo umount $SWAPDEV
-
-sudo mkswap $SWAPDEV
-# Use the UUID from the previous output...
-SWAPUUID=
-# OR get it from old swap and re-use
-# sudo mkswap --label Ubuntu\ Swap --uuid $SWAPUUID $SWAPDEV
-
-echo "RESUME=UUID=$SWAPUUID" | sudo tee /etc/initramfs-tools/conf.d/resume
-#echo "cryptswap1 $SWAPUUID /dev/urandom swap,cipher=aes-cbc-essiv:sha256" | sudo tee /etc/crypttab
-#echo "cryptswap1 $SWAPUUID /dev/urandom noauto,offset=6,swap,cipher=aes-cbc-essiv:sha256" | sudo tee /etc/crypttab
-#echo "cryptswap1 $SWAPDEV /dev/urandom swap,cipher=aes-cbc-essiv:sha256" | sudo tee /etc/crypttab
-echo "cryptswap1 $SWAPDEV /dev/urandom noauto,offset=6,swap,cipher=aes-cbc-essiv:sha256" | sudo tee /etc/crypttab
-sudo update-initramfs -u
-
-
-
-
-# create upstart script
-sudo tee /etc/init/cryptswap1.conf <<EOF!
-start on started mountall
-script
- /sbin/cryptdisks_start cryptswap1
- /sbin/swapon /dev/mapper/cryptswap1
-end script
-EOF!
-
-# then Modify /etc/fstab changing the line:
-#    /dev/mapper/cryptswap1 none swap sw 0 0
-# to
-#    /dev/mapper/cryptswap1 none swap noauto,sw 0 0
-
-# now reboot and check with...
-free --human
-swapon --summary
-
-interesting article with lots of detail - http://thesimplecomputer.info/encrypt-your-linux-home-folder-2-ways-and-10-steps
-for useful links see also - https://wiki.archlinux.org/index.php/System_Encryption_with_LUKS
+see [general disk configuration](https://github.com/artmg/lubuild/blob/master/help/configure/Disks-and-layout.md)
 
 
 ===Research Notes===
