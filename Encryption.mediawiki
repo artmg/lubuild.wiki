@@ -1,109 +1,18 @@
 
 see also:
 
+* [new encryption article](https://github.com/artmg/lubuild/blob/master/help/use/encryption.md)
+	* moving most OUT from here to there
 * [general disk configuration](https://github.com/artmg/lubuild/blob/master/help/configure/Disks-and-layout.md)
 * [disk troubleshooting](https://github.com/artmg/lubuild/blob/master/help/configure/Disks-and-layout.md)
 * [about different layouts](https://github.com/artmg/lubuild/blob/master/help/configure/Disks-and-layout.md)
 
 
-== Introduction ==
-
-This article is mostly about _encryption at rest_, in other words when data is being stored on a medium such as a hard disk drive or a flash drive.
-
-For encryption of network traffic (e.g. using SSH) and managing encryption keys, please see https://github.com/artmg/lubuild/wiki/Networked-Services
-
-==Encrypted Volumes==
-
-=== Privilege ===
-
-```
-# Add users to following groups to avoid privileged authentication for:
-# * fuse - "Authentication is required to unlock the encrypted device"
-# * disk - sudo (execute as root on) losetup
-USER_NAME=yourusername
-sudo adduser $USER_NAME disk
-sudo adduser $USER_NAME fuse
-groups $USER_NAME
-# alternatives to adding to "disk" include:
-# 1 adding udev rule to allow losetup without sudo
-# 2 automount via fstab - http://forum.osdev.org/viewtopic.php?f=13&t=24712
-# 3 using pmount - http://pmount.alioth.debian.org/
-# to understand risks, pros, cons of various approaches...
-# see https://github.com/artmg/lubuild/wiki/Desktop-and-Users#Policy_Kit 
-```
-
-===Using Existing Volumes===
-
-```
-BIN_FOLDER=.bin
-mkdir ~/$BIN_FOLDER
-cat <<-EOF! > ~/$BIN_FOLDER/volumes_open.sh
-#!/bin/bash
-losetup /dev/loop0 /mount/path/vol1
-losetup /dev/loop1 /mount/path/vol2
-EOF!
-cat <<-EOF! > ~/$BIN_FOLDER/volumes_close.sh
-#!/bin/bash
-losetup -d /dev/loop0
-losetup -d /dev/loop1
-EOF!
-chmod +x ~/$BIN_FOLDER/volumes_open.sh
-chmod +x ~/$BIN_FOLDER/volumes_close.sh
-cat <<-EOF! > ~/Desktop/Volumes_Open.desktop
-[Desktop Entry]
-Encoding=UTF-8
-Type=Application
-Name=Open Volumes
-Icon=gcr-key
-Exec=lxterminal -e "${HOME}/$BIN_FOLDER/volumes_open.sh"
-Terminal=false
-EOF!
-cat <<-EOF! > ~/Desktop/Volumes_Close.desktop
-[Desktop Entry]
-Encoding=UTF-8
-Type=Application
-Name=Close Volumes
-Icon=gcr-key
-Exec=lxterminal -e "${HOME}/$BIN_FOLDER/volumes_close.sh"
-Terminal=false
-EOF!
-```
-
-=== Create New Volumes ===
-
-```
-# cryptsetup luksFormat defaults are often close to optimum
-# e.g. 1.6.0 defaults to --cipher=aes-xts-plain64 for luks
-cryptsetup --help
-# some people suggest increasing the key length although it slows I/O
-# see the difference between aes-xts 256 and 512 bits
-cryptsetup benchmark
-# or number of iterations on the password which increases the time to unlock
-# a more complex hash which can be iterated fewer times in the same duration
-
-# if you do the luksFormat then luksDump you will see the resulting defaults 
-
-# you could choose to increase
-# key length                   -s 512
-# iteration time in mSeconds   -i 5000
-# more complex hash            -h sha256
-# a different cipher           -c twofish-xts
-
-# but remember to balance security with usability
-# and consider that many diverse attack vectors exist
-
-# see also http://code.google.com/p/cryptsetup/wiki/FrequentlyAskedQuestions
-# and https://wiki.archlinux.org/index.php/Dm-crypt/Device_encryption
-```
-
 == Utilities ==
 
-=== Generate Password ===
-
- # generate pwd
- apg -m 16 -s
-
 == Full Disk Encryption with LVM ==
+
+_Move to one of the above, once split out - maybe **Layouts**?_
 
 Encrypted Home folders can have issues, such as swap or hibernate or system temp files being outside the encryption, or even sometimes bugs with the setup. As an alternative Full Disk Encryption with LVM requires a key to unlock the 'whole' disk at boot, then everything in there is encrypted and protected. Note that 'whole' disk has exceptions: 1) the Boot partition which must remain unencrypted to allow boot up, 2) any dual boot partitions such as Windows, and 3) optionally data partitions for sharing between dual boot OSes
 
@@ -189,7 +98,8 @@ you can recover the passphrase by locating the folder and file named below:
 
 == Encrypted Swap
 
-see [general disk configuration](https://github.com/artmg/lubuild/blob/master/help/configure/Disks-and-layout.md)
+Follow instructions to set up Encrypted Swap in 
+[https://github.com/artmg/lubuild/blob/master/help/configure/Disks-and-layout.md#encrypted-swap]
 
 
 ===Research Notes===
