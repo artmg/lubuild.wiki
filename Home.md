@@ -1,1 +1,1 @@
-Welcome to the lubuild wiki!
+Welcome to the lubuild wiki !
